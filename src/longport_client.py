@@ -23,13 +23,69 @@ class LongPortAdapter:
         else:
             raise AttributeError("QuoteContext has neither 'quote' nor 'quote_quote'")
 
-        # 在你的 SDK 里 resp 已经是 list
-        if not isinstance(resp, list):
-            resp = [resp]
+        # 在新的 SDK 中，resp 可能是一个带 quotes/quote_list 的容器
+        def _normalize_quotes(obj: Any) -> List[Any]:
+            if obj is None:
+                return []
+            if isinstance(obj, list):
+                return obj
+            for attr in ("quotes", "quote_list", "items", "data"):
+                if hasattr(obj, attr):
+                    inner = getattr(obj, attr)
+                    if inner is None:
+                        return []
+                    if isinstance(inner, list):
+                        return inner
+                    try:
+                        return list(inner)
+                    except TypeError:
+                        pass
+            try:
+                return list(obj)
+            except TypeError:
+                return [obj]
+
+        resp = _normalize_quotes(resp)
 
         rows: List[Dict[str, Any]] = []
         for r in resp:
-            d = vars(r) if hasattr(r, "__dict__") else {"raw": str(r)}
+            d: Dict[str, Any] = {}
+            if hasattr(r, "to_dict") and callable(getattr(r, "to_dict")):
+                try:
+                    maybe_dict = r.to_dict()
+                    if isinstance(maybe_dict, dict):
+                        d = dict(maybe_dict)
+                except Exception:
+                    d = {}
+            if not d and hasattr(r, "_asdict") and callable(getattr(r, "_asdict")):
+                try:
+                    maybe_dict = r._asdict()
+                    if isinstance(maybe_dict, dict):
+                        d = dict(maybe_dict)
+                except Exception:
+                    d = {}
+            if not d and isinstance(r, dict):
+                d = dict(r)
+            if not d and hasattr(r, "__dict__"):
+                d = dict(vars(r))
+            if not d:
+                fallback_fields = [
+                    "symbol",
+                    "code",
+                    "security",
+                    "last_done",
+                    "last_price",
+                    "price",
+                    "prev_close",
+                    "pre_close",
+                    "turnover",
+                    "change_rate",
+                ]
+                for field in fallback_fields:
+                    if hasattr(r, field):
+                        d[field] = getattr(r, field)
+            if not d:
+                d = {"raw": r}
 
             symbol = d.get("symbol") or d.get("code") or d.get("security")
             last_done = d.get("last_done") or d.get("last_price") or d.get("price")
