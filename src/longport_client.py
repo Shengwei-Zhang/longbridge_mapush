@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import List, Dict, Any, Iterable
 import time
 
-from longport.openapi import Config, HttpClient, QuoteContext
+from longport.openapi import Config, QuoteContext
 import src.config as config
 
 
@@ -18,8 +18,10 @@ class LongPortAdapter:
         """
         if hasattr(self.qc, "quote"):
             resp = self.qc.quote(symbols)
+            # print("quote",resp)
+            
         elif hasattr(self.qc, "quote_quote"):
-            resp = self.qc.quote_quote(symbols)
+            resp = self.qc.static_info(symbols)
         else:
             raise AttributeError("QuoteContext has neither 'quote' nor 'quote_quote'")
 
@@ -28,30 +30,27 @@ class LongPortAdapter:
             resp = [resp]
 
         rows: List[Dict[str, Any]] = []
-        for r in resp:
-            d = vars(r) if hasattr(r, "__dict__") else {"raw": str(r)}
-
-            symbol = d.get("symbol") or d.get("code") or d.get("security")
-            last_done = d.get("last_done") or d.get("last_price") or d.get("price")
-            prev_close = d.get("prev_close") or d.get("pre_close")
-            turnover = d.get("turnover")
-
-            # 计算涨跌幅
-            change_rate = d.get("change_rate")
-            if change_rate is None and last_done is not None and prev_close not in (None, 0):
-                try:
-                    change_rate = (float(last_done) - float(prev_close)) / float(prev_close) * 100.0
-                except Exception:
-                    change_rate = None
-
+        # print("resp",type(resp[0]))
+        for d in resp:
+            # d = vars(r) if hasattr(r, "__dict__") else {"raw": str(r)}
+            
+            symbol = d.symbol or d.get("symbol") or d.get("code") or d.get("security")
+            last_done = d.last_done	or d.get("last_done") or d.get("last_price") or d.get("price")
+            prev_close = d.prev_close or d.get("prev_close") or d.get("pre_close")
+            turnover = d.turnover or d.get("turnover")
+            volume = d.volume or d.get("volume")
+            
+            # print("volume",volume)
+            # break
             rows.append({
                 "symbol": symbol,
                 "last_done": last_done,
                 "prev_close": prev_close,
                 "turnover": turnover,
-                "change_rate": change_rate,
+                "volume": volume,
                 **d,  # 保留原始字段
             })
+           
         return rows
 
 

@@ -37,6 +37,7 @@ def run():
     if quotes:
         from pprint import pprint
         pprint(quotes[0])
+        breakpoint()
 
     # 4) 筛选（把依赖行情的过滤放这里）
     cli_filter   = _build_cli_filter(

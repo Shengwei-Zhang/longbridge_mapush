@@ -3,4 +3,5 @@ def user_filter(rec: dict) -> bool:
     sym = rec.get("symbol","")
     px = (rec.get("last_price") or 0)
     chg = (rec.get("change_rate") or 0)
+    # return sym
     return sym.endswith(".US") and 10 <= px <= 400 and chg >= -3
