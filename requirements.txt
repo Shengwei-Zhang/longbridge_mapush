@@ -22,6 +22,7 @@ typing-extensions>=4.0.0
 # matplotlib>=3.5.0
 # plotly>=5.0.0
 
-# 可选：数据库支持
-# sqlite3  # Python 内置
+# 数据库支持
+# sqlite3  # Python 内置，无需安装
+# 可选：如果需要更高级的ORM功能
 # sqlalchemy>=1.4.0

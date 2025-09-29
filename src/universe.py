@@ -40,6 +40,7 @@ def _read_csv_symbols(csv_path: Path) -> List[str]:
 
             if valid_cols:
                 target_col = valid_cols[0]
+                print(f"[Universe] 使用列 '{target_col}' 读取符号")
                 for r in rows:
                     val = r.get(target_col, "").strip()
                     if val:
@@ -47,6 +48,7 @@ def _read_csv_symbols(csv_path: Path) -> List[str]:
             else:
                 # 没有匹配列 → 尝试第一列
                 first_col = reader.fieldnames[0]
+                print(f"[Universe] 未找到Symbol列，使用第一列 '{first_col}' 读取符号")
                 for r in rows:
                     val = r.get(first_col, "").strip()
                     if val:
@@ -117,16 +119,17 @@ def load_universe(universe_names: Iterable[str]) -> List[str]:
 
 def get_symbols_list(test_symbols=None):
     """获取股票符号列表"""
-    use_test_symbols = test_symbols if test_symbols is not None else config.TEST_SYMBOLS
-    
-    if use_test_symbols:
+    # 只有在明确指定 test_symbols=True 时才使用测试符号
+    if test_symbols is True:
         symbols = getattr(config, "FALLBACK_SYMBOLS", [])
         print(f"[Config] 使用测试符号模式，将请求 {len(symbols)} 个 FALLBACK_SYMBOLS: {symbols}")
     else:
+        # 默认情况（包括 test_symbols=None 和 test_symbols=False）都使用data数据
         universe_names = ["NASDAQ100", "SP500"]
         symbols = load_universe(universe_names)
         print(f"[Config] 使用正常模式，将请求 {len(symbols)} 个股票")
 
+    # 如果读取data失败（symbols为空），则使用FALLBACK_SYMBOLS兜底
     if not symbols:
         print("[Warning] 本地列表为空，使用 config.FALLBACK_SYMBOLS 兜底")
         symbols = getattr(config, "FALLBACK_SYMBOLS", [])
