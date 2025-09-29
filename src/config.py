@@ -20,10 +20,12 @@ FALLBACK_SYMBOLS = [
     "700.HK", "BABA.US", "AAPL.US", "NVDA.US"
 ]
 
+TEST_SYMBOLS = True
+
 # PRINT_SYMBOLS_ONLY=True
 
 # 单次调用 LongPort quotes 的最大标的数（保守一点）
-LP_MAX_SYMBOLS_PER_CALL = 80
+LP_MAX_SYMBOLS_PER_CALL = 80 
 
 # （可选）本轮总上限，避免一次性全市场都拉
 LP_MAX_TOTAL_SYMBOLS = 800   # 设 None 则不限制

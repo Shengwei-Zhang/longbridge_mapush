@@ -5,6 +5,7 @@ __pycache__/
 
 # Secrets file
 .env
+!.env.example
 
 # IDE and OS specific files
 .idea/

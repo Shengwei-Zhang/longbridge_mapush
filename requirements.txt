@@ -1,0 +1,27 @@
+# 核心依赖
+python-dotenv>=1.0.0
+requests>=2.28.0
+
+# LongPort SDK - 港股美股行情数据
+longport>=0.1.0
+
+# 数据处理和分析
+pandas>=1.5.0
+numpy>=1.21.0
+
+# 类型提示支持 (Python 3.9+)
+typing-extensions>=4.0.0
+
+# 可选：开发和测试依赖
+# pytest>=7.0.0
+# black>=22.0.0
+# flake8>=5.0.0
+# mypy>=1.0.0
+
+# 可选：数据可视化
+# matplotlib>=3.5.0
+# plotly>=5.0.0
+
+# 可选：数据库支持
+# sqlite3  # Python 内置
+# sqlalchemy>=1.4.0

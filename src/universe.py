@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 from typing import Iterable, List, Set, Optional
 import os
+import src.config as config
 
 # 工程根目录下的 data 目录
 DATA_DIR = Path(__file__).resolve().parent / "data"
@@ -112,3 +113,22 @@ def load_universe(universe_names: Iterable[str]) -> List[str]:
     else:
         print(f"[Universe] 合并去重后共 {len(all_symbols)} 条")
     return all_symbols
+
+
+def get_symbols_list(test_symbols=None):
+    """获取股票符号列表"""
+    use_test_symbols = test_symbols if test_symbols is not None else config.TEST_SYMBOLS
+    
+    if use_test_symbols:
+        symbols = getattr(config, "FALLBACK_SYMBOLS", [])
+        print(f"[Config] 使用测试符号模式，将请求 {len(symbols)} 个 FALLBACK_SYMBOLS: {symbols}")
+    else:
+        universe_names = ["NASDAQ100", "SP500"]
+        symbols = load_universe(universe_names)
+        print(f"[Config] 使用正常模式，将请求 {len(symbols)} 个股票")
+
+    if not symbols:
+        print("[Warning] 本地列表为空，使用 config.FALLBACK_SYMBOLS 兜底")
+        symbols = getattr(config, "FALLBACK_SYMBOLS", [])
+    
+    return symbols

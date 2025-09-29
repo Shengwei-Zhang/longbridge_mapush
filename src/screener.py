@@ -33,7 +33,7 @@ def _build_cli_filter(
     return _f
 
 
-def _build_expr_filter(expr: str | None) -> FilterFunc:
+def _build_expr_filter(expr: str or None) -> FilterFunc:
     """用表达式（如 'last_price > 50 and change_rate > -2'）过滤"""
     if not expr:
         return lambda row: True
@@ -97,3 +97,27 @@ def _format_pretty(rows: List[QuoteRow]) -> str:
         parts.append(f"`  - 涨跌幅: {change:+.2f}%` {emoji}\n")
 
     return "\n".join(parts)
+
+
+def filter_stocks(quotes):
+    """筛选股票"""
+    cli_filter = _build_cli_filter(
+        min_price=None, max_price=None,
+        min_change=None, max_change=None,
+        min_turnover=None, max_turnover=None,
+    )
+    expr_filter = _build_expr_filter(None)
+    user_filter = _load_user_filter()
+    
+    return screen_stocks(quotes, cli_filter, expr_filter, user_filter)
+
+
+def output_results(rows):
+    """输出和推送结果"""
+    msg = _format_pretty(rows)
+    print("\n----------- 待发送消息 -----------")
+    print(msg)
+    print("---------------------------------")
+    
+    # ok = send_telegram_message(msg)
+    # print("Telegram 发送成功" if ok else "Telegram 发送失败")

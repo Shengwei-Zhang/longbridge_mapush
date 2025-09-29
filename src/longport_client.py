@@ -32,13 +32,12 @@ class LongPortAdapter:
         rows: List[Dict[str, Any]] = []
         # print("resp",type(resp[0]))
         for d in resp:
-            # d = vars(r) if hasattr(r, "__dict__") else {"raw": str(r)}
-            
-            symbol = d.symbol or d.get("symbol") or d.get("code") or d.get("security")
-            last_done = d.last_done	or d.get("last_done") or d.get("last_price") or d.get("price")
-            prev_close = d.prev_close or d.get("prev_close") or d.get("pre_close")
-            turnover = d.turnover or d.get("turnover")
-            volume = d.volume or d.get("volume")
+            # 处理 SecurityQuote 对象，使用属性访问而不是字典访问
+            symbol = getattr(d, 'symbol', None)
+            last_done = getattr(d, 'last_done', None)
+            prev_close = getattr(d, 'prev_close', None)
+            turnover = getattr(d, 'turnover', None)
+            volume = getattr(d, 'volume', None)
             
             # print("volume",volume)
             # break
@@ -48,7 +47,6 @@ class LongPortAdapter:
                 "prev_close": prev_close,
                 "turnover": turnover,
                 "volume": volume,
-                **d,  # 保留原始字段
             })
            
         return rows
@@ -125,6 +123,10 @@ def get_stock_quotes(symbols: List[str], client: LongPortAdapter) -> List[Dict[s
             time.sleep(0.15)  # 友好限速
         except Exception as e:
             msg = str(e)
+            # 打印详细的错误信息用于调试
+            import traceback
+            print(f"[LongPort] 批次{i} 调用失败：{e}")
+            print(f"[LongPort] 错误详情：{traceback.format_exc()}")
             # 如果仍提示 too many symbols，临时减半重试
             if "too many symbols" in msg.lower() and batch_size > 1:
                 half = max(1, batch_size // 2)
@@ -142,3 +144,16 @@ def get_stock_quotes(symbols: List[str], client: LongPortAdapter) -> List[Dict[s
                 continue
 
     return all_rows
+
+
+def get_quotes_data(symbols):
+    """获取股票行情数据"""
+    client = build_lp_client()
+    quotes = get_stock_quotes(symbols, client=client)
+    
+    print(f"[Quotes] fetched {len(quotes)} rows")
+    if quotes:
+        from pprint import pprint
+        pprint(quotes[0])
+    
+    return quotes
