@@ -41,6 +41,57 @@ TABLES = {
             "stock_derivatives": "TEXT",  # JSON字符串格式
             "board": "TEXT"
         }
+    },
+    "trade_data": {
+        "name": "trade_data",
+        "columns": {
+            "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "symbol": "TEXT NOT NULL",
+            "last_done": "TEXT",
+            "prev_close": "TEXT",
+            "open": "TEXT",
+            "high": "TEXT",
+            "low": "TEXT",
+            "timestamp": "INTEGER NOT NULL",
+            "volume": "INTEGER NOT NULL",
+            "turnover": "TEXT",
+            "trade_status": "INTEGER NOT NULL",
+            "trade_date": "TEXT NOT NULL"
+        }
+    },
+    "trade_data_hk": {
+        "name": "trade_data_hk",
+        "columns": {
+            "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "symbol": "TEXT NOT NULL",
+            "last_done": "TEXT",
+            "prev_close": "TEXT",
+            "open": "TEXT",
+            "high": "TEXT",
+            "low": "TEXT",
+            "timestamp": "INTEGER NOT NULL",
+            "volume": "INTEGER NOT NULL",
+            "turnover": "TEXT",
+            "trade_status": "INTEGER NOT NULL",
+            "trade_date": "TEXT NOT NULL"
+        }
+    },
+    "trade_data_us": {
+        "name": "trade_data_us",
+        "columns": {
+            "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "symbol": "TEXT NOT NULL",
+            "last_done": "TEXT",
+            "prev_close": "TEXT",
+            "open": "TEXT",
+            "high": "TEXT",
+            "low": "TEXT",
+            "timestamp": "INTEGER NOT NULL",
+            "volume": "INTEGER NOT NULL",
+            "turnover": "TEXT",
+            "trade_status": "INTEGER NOT NULL",
+            "trade_date": "TEXT NOT NULL"
+        }
     }
 }
 
@@ -48,7 +99,19 @@ TABLES = {
 INDEXES = {
     "stock_info_exchange": "CREATE INDEX IF NOT EXISTS idx_stock_info_exchange ON stock_info(exchange)",
     "stock_info_board": "CREATE INDEX IF NOT EXISTS idx_stock_info_board ON stock_info(board)",
-    "stock_info_currency": "CREATE INDEX IF NOT EXISTS idx_stock_info_currency ON stock_info(currency)"
+    "stock_info_currency": "CREATE INDEX IF NOT EXISTS idx_stock_info_currency ON stock_info(currency)",
+    "trade_data_symbol": "CREATE INDEX IF NOT EXISTS idx_trade_data_symbol ON trade_data(symbol)",
+    "trade_data_trade_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_trade_date ON trade_data(trade_date)",
+    "trade_data_symbol_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_symbol_date ON trade_data(symbol, trade_date)",
+    "trade_data_timestamp": "CREATE INDEX IF NOT EXISTS idx_trade_data_timestamp ON trade_data(timestamp)",
+    "trade_data_hk_symbol": "CREATE INDEX IF NOT EXISTS idx_trade_data_hk_symbol ON trade_data_hk(symbol)",
+    "trade_data_hk_trade_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_hk_trade_date ON trade_data_hk(trade_date)",
+    "trade_data_hk_symbol_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_hk_symbol_date ON trade_data_hk(symbol, trade_date)",
+    "trade_data_hk_timestamp": "CREATE INDEX IF NOT EXISTS idx_trade_data_hk_timestamp ON trade_data_hk(timestamp)",
+    "trade_data_us_symbol": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_symbol ON trade_data_us(symbol)",
+    "trade_data_us_trade_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_trade_date ON trade_data_us(trade_date)",
+    "trade_data_us_symbol_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_symbol_date ON trade_data_us(symbol, trade_date)",
+    "trade_data_us_timestamp": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_timestamp ON trade_data_us(timestamp)"
 }
 
 # 备份配置

@@ -9,7 +9,7 @@ from datetime import datetime
 import logging
 
 from .config import DATABASE_CONFIG, TABLES, INDEXES, get_backup_path, BACKUP_CONFIG
-from .models import StockInfo, StockInfoFilter
+from .models import StockInfo, StockInfoFilter, TradeData, TradeDataFilter, TradeDataHK, TradeDataUS, TradeDataHKFilter, TradeDataUSFilter
 
 # 配置日志
 logging.basicConfig(level=logging.INFO)
@@ -58,22 +58,76 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 
                 # 创建stock_info表
-                table_config = TABLES["stock_info"]
-                columns_sql = ", ".join([
+                stock_table_config = TABLES["stock_info"]
+                stock_columns_sql = ", ".join([
                     f"{col} {definition}" 
-                    for col, definition in table_config["columns"].items()
+                    for col, definition in stock_table_config["columns"].items()
                 ])
                 
-                create_table_sql = f"""
-                CREATE TABLE IF NOT EXISTS {table_config["name"]} (
-                    {columns_sql},
+                create_stock_table_sql = f"""
+                CREATE TABLE IF NOT EXISTS {stock_table_config["name"]} (
+                    {stock_columns_sql},
                     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
                     updated_at TEXT DEFAULT CURRENT_TIMESTAMP
                 )
                 """
                 
-                cursor.execute(create_table_sql)
+                cursor.execute(create_stock_table_sql)
                 logger.info("创建stock_info表成功")
+                
+                # 创建trade_data表
+                trade_table_config = TABLES["trade_data"]
+                trade_columns_sql = ", ".join([
+                    f"{col} {definition}" 
+                    for col, definition in trade_table_config["columns"].items()
+                ])
+                
+                create_trade_table_sql = f"""
+                CREATE TABLE IF NOT EXISTS {trade_table_config["name"]} (
+                    {trade_columns_sql},
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+                
+                cursor.execute(create_trade_table_sql)
+                logger.info("创建trade_data表成功")
+                
+                # 创建trade_data_hk表
+                hk_table_config = TABLES["trade_data_hk"]
+                hk_columns_sql = ", ".join([
+                    f"{col} {definition}" 
+                    for col, definition in hk_table_config["columns"].items()
+                ])
+                
+                create_hk_table_sql = f"""
+                CREATE TABLE IF NOT EXISTS {hk_table_config["name"]} (
+                    {hk_columns_sql},
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+                
+                cursor.execute(create_hk_table_sql)
+                logger.info("创建trade_data_hk表成功")
+                
+                # 创建trade_data_us表
+                us_table_config = TABLES["trade_data_us"]
+                us_columns_sql = ", ".join([
+                    f"{col} {definition}" 
+                    for col, definition in us_table_config["columns"].items()
+                ])
+                
+                create_us_table_sql = f"""
+                CREATE TABLE IF NOT EXISTS {us_table_config["name"]} (
+                    {us_columns_sql},
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+                
+                cursor.execute(create_us_table_sql)
+                logger.info("创建trade_data_us表成功")
                 
                 # 创建索引
                 for index_name, index_sql in INDEXES.items():
@@ -372,15 +426,700 @@ class DatabaseManager:
                 # 获取数据库文件大小
                 db_size = Path(self.db_path).stat().st_size if Path(self.db_path).exists() else 0
                 
+                # 获取trade_data表统计信息
+                cursor.execute("SELECT COUNT(*) FROM trade_data")
+                trade_count = cursor.fetchone()[0]
+                
+                # 获取trade_data_hk表统计信息
+                cursor.execute("SELECT COUNT(*) FROM trade_data_hk")
+                trade_hk_count = cursor.fetchone()[0]
+                
+                # 获取trade_data_us表统计信息
+                cursor.execute("SELECT COUNT(*) FROM trade_data_us")
+                trade_us_count = cursor.fetchone()[0]
+                
                 return {
                     "database_path": self.db_path,
                     "database_size_bytes": db_size,
                     "database_size_mb": round(db_size / (1024 * 1024), 2),
                     "tables": tables,
                     "stock_count": stock_count,
+                    "trade_count": trade_count,
+                    "trade_hk_count": trade_hk_count,
+                    "trade_us_count": trade_us_count,
                     "last_updated": datetime.now().isoformat()
                 }
                 
         except Exception as e:
             logger.error(f"获取数据库信息失败: {e}")
             return {}
+    
+    # ==================== 成交数据操作方法 ====================
+    
+    def insert_trade_data(self, trade_data: TradeData) -> bool:
+        """插入单条成交数据"""
+        try:
+            # 验证数据
+            errors = trade_data.validate()
+            if errors:
+                logger.error(f"成交数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 检查是否已存在相同symbol和trade_date的记录
+                cursor.execute(
+                    "SELECT id FROM trade_data WHERE symbol = ? AND trade_date = ?", 
+                    (trade_data.symbol, trade_data.trade_date)
+                )
+                if cursor.fetchone():
+                    logger.warning(f"股票 {trade_data.symbol} 在 {trade_data.trade_date} 的成交数据已存在，将更新")
+                    return self.update_trade_data(trade_data)
+                
+                # 插入新记录
+                columns = [
+                    'symbol', 'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status', 'trade_date'
+                ]
+                
+                placeholders = ", ".join(["?" for _ in columns])
+                columns_str = ", ".join(columns)
+                
+                sql = f"""
+                INSERT INTO trade_data ({columns_str}, created_at, updated_at)
+                VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                """
+                
+                values = trade_data.to_sql_values()
+                cursor.execute(sql, values)
+                conn.commit()
+                
+                logger.info(f"成功插入成交数据: {trade_data.symbol} - {trade_data.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"插入成交数据失败: {e}")
+            return False
+    
+    def insert_trade_data_batch(self, trade_data_list: List[TradeData]) -> Tuple[int, int]:
+        """批量插入成交数据，返回成功和失败的数量"""
+        success_count = 0
+        fail_count = 0
+        
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                columns = [
+                    'symbol', 'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status', 'trade_date'
+                ]
+                
+                placeholders = ", ".join(["?" for _ in columns])
+                columns_str = ", ".join(columns)
+                
+                sql = f"""
+                INSERT OR REPLACE INTO trade_data ({columns_str}, created_at, updated_at)
+                VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                """
+                
+                for trade_data in trade_data_list:
+                    try:
+                        # 验证数据
+                        errors = trade_data.validate()
+                        if errors:
+                            logger.warning(f"成交数据 {trade_data.symbol} 验证失败: {errors}")
+                            fail_count += 1
+                            continue
+                        
+                        values = trade_data.to_sql_values()
+                        cursor.execute(sql, values)
+                        success_count += 1
+                        
+                    except Exception as e:
+                        logger.error(f"插入成交数据 {trade_data.symbol} 失败: {e}")
+                        fail_count += 1
+                
+                conn.commit()
+                logger.info(f"批量插入成交数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                
+        except Exception as e:
+            logger.error(f"批量插入成交数据失败: {e}")
+            fail_count += len(trade_data_list)
+            success_count = 0
+        
+        return success_count, fail_count
+    
+    def update_trade_data(self, trade_data: TradeData) -> bool:
+        """更新成交数据"""
+        try:
+            # 验证数据
+            errors = trade_data.validate()
+            if errors:
+                logger.error(f"成交数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 检查是否存在
+                cursor.execute(
+                    "SELECT id FROM trade_data WHERE symbol = ? AND trade_date = ?", 
+                    (trade_data.symbol, trade_data.trade_date)
+                )
+                if not cursor.fetchone():
+                    logger.warning(f"成交数据 {trade_data.symbol} - {trade_data.trade_date} 不存在，将插入")
+                    return self.insert_trade_data(trade_data)
+                
+                # 更新记录
+                columns = [
+                    'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status'
+                ]
+                
+                set_clause = ", ".join([f"{col} = ?" for col in columns])
+                sql = f"""
+                UPDATE trade_data 
+                SET {set_clause}, updated_at = CURRENT_TIMESTAMP
+                WHERE symbol = ? AND trade_date = ?
+                """
+                
+                # 获取更新值，跳过symbol和trade_date
+                sql_values = trade_data.to_sql_values()
+                values = [
+                    sql_values[1],  # last_done
+                    sql_values[2],  # prev_close
+                    sql_values[3],  # open
+                    sql_values[4],  # high
+                    sql_values[5],  # low
+                    sql_values[6],  # timestamp
+                    sql_values[7],  # volume
+                    sql_values[8],  # turnover
+                    sql_values[9],  # trade_status
+                    trade_data.symbol,  # WHERE条件
+                    trade_data.trade_date  # WHERE条件
+                ]
+                
+                cursor.execute(sql, values)
+                conn.commit()
+                
+                logger.info(f"成功更新成交数据: {trade_data.symbol} - {trade_data.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"更新成交数据失败: {e}")
+            return False
+    
+    def get_trade_data(self, symbol: str, trade_date: str) -> Optional[TradeData]:
+        """根据股票代码和交易日期获取成交数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                sql = "SELECT * FROM trade_data WHERE symbol = ? AND trade_date = ?"
+                cursor.execute(sql, (symbol, trade_date))
+                row = cursor.fetchone()
+                
+                if row:
+                    return TradeData.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取成交数据失败: {e}")
+            return None
+    
+    def get_trade_data_list(self, filter_obj: Optional[TradeDataFilter] = None) -> List[TradeData]:
+        """根据过滤条件获取成交数据列表"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                if filter_obj is None:
+                    filter_obj = TradeDataFilter()
+                
+                where_clause, params = filter_obj.to_sql_where()
+                limit_clause = filter_obj.to_sql_limit()
+                
+                sql = f"SELECT * FROM trade_data WHERE {where_clause} ORDER BY trade_date DESC, symbol{limit_clause}"
+                cursor.execute(sql, params)
+                rows = cursor.fetchall()
+                
+                return [TradeData.from_dict(dict(row)) for row in rows]
+                
+        except Exception as e:
+            logger.error(f"获取成交数据列表失败: {e}")
+            return []
+    
+    def delete_trade_data(self, symbol: str, trade_date: str) -> bool:
+        """删除成交数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("DELETE FROM trade_data WHERE symbol = ? AND trade_date = ?", (symbol, trade_date))
+                conn.commit()
+                
+                if cursor.rowcount > 0:
+                    logger.info(f"成功删除成交数据: {symbol} - {trade_date}")
+                    return True
+                else:
+                    logger.warning(f"成交数据 {symbol} - {trade_date} 不存在")
+                    return False
+                    
+        except Exception as e:
+            logger.error(f"删除成交数据失败: {e}")
+            return False
+    
+    def get_trade_data_count(self, filter_obj: Optional[TradeDataFilter] = None) -> int:
+        """获取成交数据数量"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                if filter_obj is None:
+                    sql = "SELECT COUNT(*) FROM trade_data"
+                    cursor.execute(sql)
+                else:
+                    where_clause, params = filter_obj.to_sql_where()
+                    sql = f"SELECT COUNT(*) FROM trade_data WHERE {where_clause}"
+                    cursor.execute(sql, params)
+                
+                return cursor.fetchone()[0]
+                
+        except Exception as e:
+            logger.error(f"获取成交数据数量失败: {e}")
+            return 0
+    
+    def get_latest_trade_data(self, symbol: str) -> Optional[TradeData]:
+        """获取指定股票的最新成交数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                sql = """
+                SELECT * FROM trade_data 
+                WHERE symbol = ? 
+                ORDER BY trade_date DESC, timestamp DESC 
+                LIMIT 1
+                """
+                cursor.execute(sql, (symbol,))
+                row = cursor.fetchone()
+                
+                if row:
+                    return TradeData.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取最新成交数据失败: {e}")
+            return None
+    
+    # ==================== 港股成交数据操作方法 ====================
+    
+    def insert_trade_data_hk(self, trade_data: TradeDataHK) -> bool:
+        """插入单条港股成交数据"""
+        try:
+            # 验证数据
+            errors = trade_data.validate()
+            if errors:
+                logger.error(f"港股成交数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 检查是否已存在相同symbol和trade_date的记录
+                cursor.execute(
+                    "SELECT id FROM trade_data_hk WHERE symbol = ? AND trade_date = ?", 
+                    (trade_data.symbol, trade_data.trade_date)
+                )
+                if cursor.fetchone():
+                    logger.warning(f"港股 {trade_data.symbol} 在 {trade_data.trade_date} 的成交数据已存在，将更新")
+                    return self._update_trade_data_hk(trade_data)
+                
+                # 插入新记录
+                columns = [
+                    'symbol', 'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status', 'trade_date'
+                ]
+                
+                placeholders = ", ".join(["?" for _ in columns])
+                columns_str = ", ".join(columns)
+                
+                sql = f"""
+                INSERT INTO trade_data_hk ({columns_str}, created_at, updated_at)
+                VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                """
+                
+                values = trade_data.to_sql_values()
+                cursor.execute(sql, values)
+                conn.commit()
+                
+                logger.info(f"成功插入港股成交数据: {trade_data.symbol} - {trade_data.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"插入港股成交数据失败: {e}")
+            return False
+    
+    def insert_trade_data_hk_batch(self, trade_data_list: List[TradeDataHK]) -> Tuple[int, int]:
+        """批量插入港股成交数据，返回成功和失败的数量"""
+        success_count = 0
+        fail_count = 0
+        
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                columns = [
+                    'symbol', 'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status', 'trade_date'
+                ]
+                
+                placeholders = ", ".join(["?" for _ in columns])
+                columns_str = ", ".join(columns)
+                
+                sql = f"""
+                INSERT OR REPLACE INTO trade_data_hk ({columns_str}, created_at, updated_at)
+                VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                """
+                
+                for trade_data in trade_data_list:
+                    try:
+                        # 验证数据
+                        errors = trade_data.validate()
+                        if errors:
+                            logger.warning(f"港股成交数据 {trade_data.symbol} 验证失败: {errors}")
+                            fail_count += 1
+                            continue
+                        
+                        values = trade_data.to_sql_values()
+                        cursor.execute(sql, values)
+                        success_count += 1
+                        
+                    except Exception as e:
+                        logger.error(f"插入港股成交数据 {trade_data.symbol} 失败: {e}")
+                        fail_count += 1
+                
+                conn.commit()
+                logger.info(f"批量插入港股成交数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                
+        except Exception as e:
+            logger.error(f"批量插入港股成交数据失败: {e}")
+            fail_count += len(trade_data_list)
+            success_count = 0
+        
+        return success_count, fail_count
+    
+    def get_trade_data_hk(self, symbol: str, trade_date: str) -> Optional[TradeDataHK]:
+        """根据股票代码和交易日期获取港股成交数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                sql = "SELECT * FROM trade_data_hk WHERE symbol = ? AND trade_date = ?"
+                cursor.execute(sql, (symbol, trade_date))
+                row = cursor.fetchone()
+                
+                if row:
+                    return TradeDataHK.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取港股成交数据失败: {e}")
+            return None
+    
+    def get_trade_data_hk_list(self, filter_obj: Optional[TradeDataHKFilter] = None) -> List[TradeDataHK]:
+        """根据过滤条件获取港股成交数据列表"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                if filter_obj is None:
+                    filter_obj = TradeDataHKFilter()
+                
+                where_clause, params = filter_obj.to_sql_where()
+                limit_clause = filter_obj.to_sql_limit()
+                
+                sql = f"SELECT * FROM trade_data_hk WHERE {where_clause} ORDER BY trade_date DESC, symbol{limit_clause}"
+                cursor.execute(sql, params)
+                rows = cursor.fetchall()
+                
+                return [TradeDataHK.from_dict(dict(row)) for row in rows]
+                
+        except Exception as e:
+            logger.error(f"获取港股成交数据列表失败: {e}")
+            return []
+    
+    def get_latest_trade_data_hk(self, symbol: str) -> Optional[TradeDataHK]:
+        """获取指定港股的最新成交数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                sql = """
+                SELECT * FROM trade_data_hk 
+                WHERE symbol = ? 
+                ORDER BY trade_date DESC, timestamp DESC 
+                LIMIT 1
+                """
+                cursor.execute(sql, (symbol,))
+                row = cursor.fetchone()
+                
+                if row:
+                    return TradeDataHK.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取最新港股成交数据失败: {e}")
+            return None
+    
+    # ==================== 美股成交数据操作方法 ====================
+    
+    def insert_trade_data_us(self, trade_data: TradeDataUS) -> bool:
+        """插入单条美股成交数据"""
+        try:
+            # 验证数据
+            errors = trade_data.validate()
+            if errors:
+                logger.error(f"美股成交数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 检查是否已存在相同symbol和trade_date的记录
+                cursor.execute(
+                    "SELECT id FROM trade_data_us WHERE symbol = ? AND trade_date = ?", 
+                    (trade_data.symbol, trade_data.trade_date)
+                )
+                if cursor.fetchone():
+                    logger.warning(f"美股 {trade_data.symbol} 在 {trade_data.trade_date} 的成交数据已存在，将更新")
+                    return self._update_trade_data_us(trade_data)
+                
+                # 插入新记录
+                columns = [
+                    'symbol', 'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status', 'trade_date'
+                ]
+                
+                placeholders = ", ".join(["?" for _ in columns])
+                columns_str = ", ".join(columns)
+                
+                sql = f"""
+                INSERT INTO trade_data_us ({columns_str}, created_at, updated_at)
+                VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                """
+                
+                values = trade_data.to_sql_values()
+                cursor.execute(sql, values)
+                conn.commit()
+                
+                logger.info(f"成功插入美股成交数据: {trade_data.symbol} - {trade_data.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"插入美股成交数据失败: {e}")
+            return False
+    
+    def insert_trade_data_us_batch(self, trade_data_list: List[TradeDataUS]) -> Tuple[int, int]:
+        """批量插入美股成交数据，返回成功和失败的数量"""
+        success_count = 0
+        fail_count = 0
+        
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                columns = [
+                    'symbol', 'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status', 'trade_date'
+                ]
+                
+                placeholders = ", ".join(["?" for _ in columns])
+                columns_str = ", ".join(columns)
+                
+                sql = f"""
+                INSERT OR REPLACE INTO trade_data_us ({columns_str}, created_at, updated_at)
+                VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                """
+                
+                for trade_data in trade_data_list:
+                    try:
+                        # 验证数据
+                        errors = trade_data.validate()
+                        if errors:
+                            logger.warning(f"美股成交数据 {trade_data.symbol} 验证失败: {errors}")
+                            fail_count += 1
+                            continue
+                        
+                        values = trade_data.to_sql_values()
+                        cursor.execute(sql, values)
+                        success_count += 1
+                        
+                    except Exception as e:
+                        logger.error(f"插入美股成交数据 {trade_data.symbol} 失败: {e}")
+                        fail_count += 1
+                
+                conn.commit()
+                logger.info(f"批量插入美股成交数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                
+        except Exception as e:
+            logger.error(f"批量插入美股成交数据失败: {e}")
+            fail_count += len(trade_data_list)
+            success_count = 0
+        
+        return success_count, fail_count
+    
+    def get_trade_data_us(self, symbol: str, trade_date: str) -> Optional[TradeDataUS]:
+        """根据股票代码和交易日期获取美股成交数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                sql = "SELECT * FROM trade_data_us WHERE symbol = ? AND trade_date = ?"
+                cursor.execute(sql, (symbol, trade_date))
+                row = cursor.fetchone()
+                
+                if row:
+                    return TradeDataUS.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取美股成交数据失败: {e}")
+            return None
+    
+    def get_trade_data_us_list(self, filter_obj: Optional[TradeDataUSFilter] = None) -> List[TradeDataUS]:
+        """根据过滤条件获取美股成交数据列表"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                if filter_obj is None:
+                    filter_obj = TradeDataUSFilter()
+                
+                where_clause, params = filter_obj.to_sql_where()
+                limit_clause = filter_obj.to_sql_limit()
+                
+                sql = f"SELECT * FROM trade_data_us WHERE {where_clause} ORDER BY trade_date DESC, symbol{limit_clause}"
+                cursor.execute(sql, params)
+                rows = cursor.fetchall()
+                
+                return [TradeDataUS.from_dict(dict(row)) for row in rows]
+                
+        except Exception as e:
+            logger.error(f"获取美股成交数据列表失败: {e}")
+            return []
+    
+    def get_latest_trade_data_us(self, symbol: str) -> Optional[TradeDataUS]:
+        """获取指定美股的最新成交数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                sql = """
+                SELECT * FROM trade_data_us 
+                WHERE symbol = ? 
+                ORDER BY trade_date DESC, timestamp DESC 
+                LIMIT 1
+                """
+                cursor.execute(sql, (symbol,))
+                row = cursor.fetchone()
+                
+                if row:
+                    return TradeDataUS.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取最新美股成交数据失败: {e}")
+            return None
+    
+    def _update_trade_data_hk(self, trade_data: TradeDataHK) -> bool:
+        """更新港股成交数据（私有方法）"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 更新记录
+                columns = [
+                    'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status'
+                ]
+                
+                set_clause = ", ".join([f"{col} = ?" for col in columns])
+                sql = f"""
+                UPDATE trade_data_hk 
+                SET {set_clause}, updated_at = CURRENT_TIMESTAMP
+                WHERE symbol = ? AND trade_date = ?
+                """
+                
+                # 获取更新值，跳过symbol和trade_date
+                sql_values = trade_data.to_sql_values()
+                values = [
+                    sql_values[1],  # last_done
+                    sql_values[2],  # prev_close
+                    sql_values[3],  # open
+                    sql_values[4],  # high
+                    sql_values[5],  # low
+                    sql_values[6],  # timestamp
+                    sql_values[7],  # volume
+                    sql_values[8],  # turnover
+                    sql_values[9],  # trade_status
+                    trade_data.symbol,  # WHERE条件
+                    trade_data.trade_date  # WHERE条件
+                ]
+                
+                cursor.execute(sql, values)
+                conn.commit()
+                
+                logger.info(f"成功更新港股成交数据: {trade_data.symbol} - {trade_data.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"更新港股成交数据失败: {e}")
+            return False
+    
+    def _update_trade_data_us(self, trade_data: TradeDataUS) -> bool:
+        """更新美股成交数据（私有方法）"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 更新记录
+                columns = [
+                    'last_done', 'prev_close', 'open', 'high', 'low',
+                    'timestamp', 'volume', 'turnover', 'trade_status'
+                ]
+                
+                set_clause = ", ".join([f"{col} = ?" for col in columns])
+                sql = f"""
+                UPDATE trade_data_us 
+                SET {set_clause}, updated_at = CURRENT_TIMESTAMP
+                WHERE symbol = ? AND trade_date = ?
+                """
+                
+                # 获取更新值，跳过symbol和trade_date
+                sql_values = trade_data.to_sql_values()
+                values = [
+                    sql_values[1],  # last_done
+                    sql_values[2],  # prev_close
+                    sql_values[3],  # open
+                    sql_values[4],  # high
+                    sql_values[5],  # low
+                    sql_values[6],  # timestamp
+                    sql_values[7],  # volume
+                    sql_values[8],  # turnover
+                    sql_values[9],  # trade_status
+                    trade_data.symbol,  # WHERE条件
+                    trade_data.trade_date  # WHERE条件
+                ]
+                
+                cursor.execute(sql, values)
+                conn.commit()
+                
+                logger.info(f"成功更新美股成交数据: {trade_data.symbol} - {trade_data.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"更新美股成交数据失败: {e}")
+            return False

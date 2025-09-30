@@ -166,3 +166,203 @@ class StockInfoFilter:
             return f" LIMIT {self.offset}, {self.limit}"
         else:
             return f" LIMIT {self.limit}"
+
+
+@dataclass
+class TradeData:
+    """成交数据模型"""
+    symbol: str
+    last_done: str
+    prev_close: str
+    open: str
+    high: str
+    low: str
+    timestamp: int
+    volume: int
+    turnover: str
+    trade_status: int
+    trade_date: Optional[str] = None  # 交易日期，格式：YYYY-MM-DD
+    id: Optional[int] = None  # 数据库主键ID
+    created_at: Optional[str] = None
+    updated_at: Optional[str] = None
+
+    def __post_init__(self):
+        """初始化后处理"""
+        if self.created_at is None:
+            self.created_at = datetime.now().isoformat()
+        if self.updated_at is None:
+            self.updated_at = datetime.now().isoformat()
+        
+        # 如果没有指定交易日期，从时间戳推导
+        if self.trade_date is None and self.timestamp:
+            try:
+                dt = datetime.fromtimestamp(self.timestamp / 1000)  # 假设时间戳是毫秒
+                self.trade_date = dt.strftime("%Y-%m-%d")
+            except (ValueError, OSError):
+                self.trade_date = datetime.now().strftime("%Y-%m-%d")
+
+    def to_dict(self) -> Dict[str, Any]:
+        """转换为字典格式"""
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> 'TradeData':
+        """从字典创建实例"""
+        return cls(**data)
+
+    def to_sql_values(self) -> tuple:
+        """转换为SQL插入/更新用的元组"""
+        data = self.to_dict()
+        # 移除created_at和updated_at，这些由数据库自动管理
+        data.pop('created_at', None)
+        data.pop('updated_at', None)
+        
+        # 按列顺序返回值
+        columns = [
+            'symbol', 'last_done', 'prev_close', 'open', 'high', 'low',
+            'timestamp', 'volume', 'turnover', 'trade_status', 'trade_date'
+        ]
+        return tuple(data.get(col) for col in columns)
+
+    def update_timestamp(self):
+        """更新修改时间"""
+        self.updated_at = datetime.now().isoformat()
+
+    def validate(self) -> List[str]:
+        """验证数据有效性，返回错误信息列表"""
+        errors = []
+        
+        if not self.symbol or not self.symbol.strip():
+            errors.append("股票代码不能为空")
+        
+        if self.timestamp <= 0:
+            errors.append("时间戳必须大于0")
+            
+        if self.volume < 0:
+            errors.append("成交量不能为负数")
+            
+        if self.trade_status < 0:
+            errors.append("交易状态不能为负数")
+        
+        # 验证价格字段
+        price_fields = ['last_done', 'prev_close', 'open', 'high', 'low', 'turnover']
+        for field in price_fields:
+            value = getattr(self, field)
+            if value is not None and value != "":
+                try:
+                    float(value)
+                except (ValueError, TypeError):
+                    errors.append(f"{field} 必须是有效的数字")
+        
+        return errors
+
+    def __str__(self) -> str:
+        """字符串表示"""
+        return f"TradeData(symbol={self.symbol}, last_done={self.last_done}, volume={self.volume}, trade_date={self.trade_date})"
+
+    def __repr__(self) -> str:
+        """详细字符串表示"""
+        return (f"TradeData(symbol='{self.symbol}', last_done='{self.last_done}', "
+                f"prev_close='{self.prev_close}', volume={self.volume}, "
+                f"timestamp={self.timestamp}, trade_date='{self.trade_date}')")
+
+
+class TradeDataFilter:
+    """成交数据查询过滤器"""
+    
+    def __init__(self):
+        self.symbol: Optional[str] = None
+        self.trade_date: Optional[str] = None
+        self.start_date: Optional[str] = None
+        self.end_date: Optional[str] = None
+        self.trade_status: Optional[int] = None
+        self.min_volume: Optional[int] = None
+        self.max_volume: Optional[int] = None
+        self.limit: Optional[int] = None
+        self.offset: Optional[int] = None
+
+    def to_sql_where(self) -> tuple:
+        """转换为SQL WHERE条件和参数"""
+        conditions = []
+        params = []
+        
+        if self.symbol:
+            conditions.append("symbol = ?")
+            params.append(self.symbol)
+            
+        if self.trade_date:
+            conditions.append("trade_date = ?")
+            params.append(self.trade_date)
+            
+        if self.start_date:
+            conditions.append("trade_date >= ?")
+            params.append(self.start_date)
+            
+        if self.end_date:
+            conditions.append("trade_date <= ?")
+            params.append(self.end_date)
+            
+        if self.trade_status is not None:
+            conditions.append("trade_status = ?")
+            params.append(self.trade_status)
+            
+        if self.min_volume is not None:
+            conditions.append("volume >= ?")
+            params.append(self.min_volume)
+            
+        if self.max_volume is not None:
+            conditions.append("volume <= ?")
+            params.append(self.max_volume)
+        
+        where_clause = " AND ".join(conditions) if conditions else "1=1"
+        return where_clause, params
+
+    def to_sql_limit(self) -> str:
+        """转换为SQL LIMIT子句"""
+        if self.limit is None:
+            return ""
+        
+        if self.offset is not None:
+            return f" LIMIT {self.offset}, {self.limit}"
+        else:
+            return f" LIMIT {self.limit}"
+
+
+@dataclass
+class TradeDataHK(TradeData):
+    """港股成交数据模型"""
+    
+    def __str__(self) -> str:
+        """字符串表示"""
+        return f"TradeDataHK(symbol={self.symbol}, last_done={self.last_done}, volume={self.volume}, trade_date={self.trade_date})"
+
+    def __repr__(self) -> str:
+        """详细字符串表示"""
+        return (f"TradeDataHK(symbol='{self.symbol}', last_done='{self.last_done}', "
+                f"prev_close='{self.prev_close}', volume={self.volume}, "
+                f"timestamp={self.timestamp}, trade_date='{self.trade_date}')")
+
+
+@dataclass
+class TradeDataUS(TradeData):
+    """美股成交数据模型"""
+    
+    def __str__(self) -> str:
+        """字符串表示"""
+        return f"TradeDataUS(symbol={self.symbol}, last_done={self.last_done}, volume={self.volume}, trade_date={self.trade_date})"
+
+    def __repr__(self) -> str:
+        """详细字符串表示"""
+        return (f"TradeDataUS(symbol='{self.symbol}', last_done='{self.last_done}', "
+                f"prev_close='{self.prev_close}', volume={self.volume}, "
+                f"timestamp={self.timestamp}, trade_date='{self.trade_date}')")
+
+
+class TradeDataHKFilter(TradeDataFilter):
+    """港股成交数据查询过滤器"""
+    pass
+
+
+class TradeDataUSFilter(TradeDataFilter):
+    """美股成交数据查询过滤器"""
+    pass

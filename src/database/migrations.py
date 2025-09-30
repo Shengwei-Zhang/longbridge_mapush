@@ -150,6 +150,16 @@ class DatabaseMigration:
                     "ALTER TABLE stock_info ADD COLUMN created_at TEXT DEFAULT CURRENT_TIMESTAMP",
                     "ALTER TABLE stock_info ADD COLUMN updated_at TEXT DEFAULT CURRENT_TIMESTAMP"
                 ]
+            },
+            {
+                "version": 4,
+                "description": "创建成交数据表",
+                "sql": self._get_trade_data_schema()
+            },
+            {
+                "version": 5,
+                "description": "创建港股和美股成交数据表",
+                "sql": self._get_hk_us_trade_data_schema()
             }
         ]
     
@@ -166,6 +176,58 @@ class DatabaseMigration:
                 {columns_sql}
             )
         """]
+    
+    def _get_trade_data_schema(self) -> List[str]:
+        """获取成交数据表结构SQL"""
+        table_config = TABLES["trade_data"]
+        columns_sql = ", ".join([
+            f"{col} {definition}" 
+            for col, definition in table_config["columns"].items()
+        ])
+        
+        return [f"""
+            CREATE TABLE IF NOT EXISTS {table_config["name"]} (
+                {columns_sql},
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """]
+    
+    def _get_hk_us_trade_data_schema(self) -> List[str]:
+        """获取港股和美股成交数据表结构SQL"""
+        schemas = []
+        
+        # 港股表
+        hk_table_config = TABLES["trade_data_hk"]
+        hk_columns_sql = ", ".join([
+            f"{col} {definition}" 
+            for col, definition in hk_table_config["columns"].items()
+        ])
+        
+        schemas.append(f"""
+            CREATE TABLE IF NOT EXISTS {hk_table_config["name"]} (
+                {hk_columns_sql},
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        
+        # 美股表
+        us_table_config = TABLES["trade_data_us"]
+        us_columns_sql = ", ".join([
+            f"{col} {definition}" 
+            for col, definition in us_table_config["columns"].items()
+        ])
+        
+        schemas.append(f"""
+            CREATE TABLE IF NOT EXISTS {us_table_config["name"]} (
+                {us_columns_sql},
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        
+        return schemas
     
     def reset_database(self) -> bool:
         """重置数据库（删除所有表和数据）"""
