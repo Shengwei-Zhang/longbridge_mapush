@@ -1,6 +1,6 @@
 # 数据库管理功能说明
 
-本项目已集成完整的SQLite数据库管理功能，用于存储和管理股票信息。
+本项目已集成完整的 SQLite 数据库管理功能，用于存储和管理股票信息。
 
 ## 📁 文件结构
 
@@ -164,28 +164,28 @@ success_count, fail_count = stock_service.sync_stock_data(quotes_data)
 
 ## 📊 数据库结构
 
-### stock_info 表
+### stocks_info 表
 
-| 字段名 | 类型 | 说明 |
-|--------|------|------|
-| symbol | TEXT PRIMARY KEY | 股票代码 |
-| name_cn | TEXT | 中文名称 |
-| name_en | TEXT | 英文名称 |
-| name_hk | TEXT | 港名 |
-| exchange | TEXT | 交易所 |
-| currency | TEXT | 货币 |
-| lot_size | INTEGER | 每手股数 |
-| total_shares | INTEGER | 总股本 |
-| circulating_shares | INTEGER | 流通股本 |
-| hk_shares | INTEGER | 港股股本 |
-| eps | TEXT | 每股收益 |
-| eps_ttm | TEXT | 每股收益TTM |
-| bps | TEXT | 每股净资产 |
-| dividend_yield | TEXT | 股息收益率 |
-| stock_derivatives | TEXT | 衍生品信息（JSON格式） |
-| board | TEXT | 板块 |
-| created_at | TEXT | 创建时间 |
-| updated_at | TEXT | 更新时间 |
+| 字段名             | 类型             | 说明                    |
+| ------------------ | ---------------- | ----------------------- |
+| symbol             | TEXT PRIMARY KEY | 股票代码                |
+| name_cn            | TEXT             | 中文名称                |
+| name_en            | TEXT             | 英文名称                |
+| name_hk            | TEXT             | 港名                    |
+| exchange           | TEXT             | 交易所                  |
+| currency           | TEXT             | 货币                    |
+| lot_size           | INTEGER          | 每手股数                |
+| total_shares       | INTEGER          | 总股本                  |
+| circulating_shares | INTEGER          | 流通股本                |
+| hk_shares          | INTEGER          | 港股股本                |
+| eps                | TEXT             | 每股收益                |
+| eps_ttm            | TEXT             | 每股收益 TTM            |
+| bps                | TEXT             | 每股净资产              |
+| dividend_yield     | TEXT             | 股息收益率              |
+| stock_derivatives  | TEXT             | 衍生品信息（JSON 格式） |
+| board              | TEXT             | 板块                    |
+| created_at         | TEXT             | 创建时间                |
+| updated_at         | TEXT             | 更新时间                |
 
 ### 索引
 
@@ -267,7 +267,8 @@ migration.migrate_to_latest()
 ## 📞 技术支持
 
 如有问题，请检查：
+
 1. 数据库文件权限
 2. 磁盘空间是否充足
-3. Python依赖是否正确安装
+3. Python 依赖是否正确安装
 4. 日志文件中的错误信息

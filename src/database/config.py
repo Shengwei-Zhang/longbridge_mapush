@@ -22,7 +22,7 @@ DATABASE_CONFIG = {
 # 表配置
 TABLES = {
     "stock_info": {
-        "name": "stock_info",
+        "name": "stocks_info",
         "columns": {
             "symbol": "TEXT PRIMARY KEY NOT NULL",
             "name_cn": "TEXT",
@@ -92,14 +92,83 @@ TABLES = {
             "trade_status": "INTEGER NOT NULL",
             "trade_date": "TEXT NOT NULL"
         }
+    },
+    "kline_data": {
+        "name": "kline_data",
+        "columns": {
+            "symbol": "TEXT NOT NULL",
+            "period": "TEXT NOT NULL",  # 时间周期：1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w, 1M
+            "timestamp": "INTEGER NOT NULL",
+            "date": "TEXT NOT NULL",  # 日期格式：YYYY-MM-DD HH:MM:SS
+            "open": "REAL NOT NULL",
+            "high": "REAL NOT NULL", 
+            "low": "REAL NOT NULL",
+            "close": "REAL NOT NULL",
+            "volume": "INTEGER NOT NULL",
+            "turnover": "REAL",
+            "trade_session": "INTEGER",
+            "created_at": "TEXT DEFAULT CURRENT_TIMESTAMP",
+            "PRIMARY KEY": "(symbol, period, timestamp)"
+        }
+    },
+    "kline_data_daily": {
+        "name": "kline_data_daily", 
+        "columns": {
+            "symbol": "TEXT NOT NULL",
+            "trade_date": "TEXT NOT NULL",  # YYYY-MM-DD格式
+            "date": "TEXT NOT NULL",  # 日期格式：YYYY-MM-DD HH:MM:SS
+            "open": "REAL NOT NULL",
+            "high": "REAL NOT NULL",
+            "low": "REAL NOT NULL", 
+            "close": "REAL NOT NULL",
+            "volume": "INTEGER NOT NULL",
+            "turnover": "REAL",
+            "trade_session": "INTEGER",
+            "created_at": "TEXT DEFAULT CURRENT_TIMESTAMP",
+            "PRIMARY KEY": "(symbol, trade_date)"
+        }
+    },
+    "kline_data_daily_hk": {
+        "name": "kline_data_daily_hk", 
+        "columns": {
+            "symbol": "TEXT NOT NULL",
+            "trade_date": "TEXT NOT NULL",  # YYYY-MM-DD格式
+            "date": "TEXT NOT NULL",  # 日期格式：YYYY-MM-DD HH:MM:SS
+            "open": "REAL NOT NULL",
+            "high": "REAL NOT NULL",
+            "low": "REAL NOT NULL", 
+            "close": "REAL NOT NULL",
+            "volume": "INTEGER NOT NULL",
+            "turnover": "REAL",
+            "trade_session": "INTEGER",
+            "created_at": "TEXT DEFAULT CURRENT_TIMESTAMP",
+            "PRIMARY KEY": "(symbol, trade_date)"
+        }
+    },
+    "kline_data_daily_us": {
+        "name": "kline_data_daily_us", 
+        "columns": {
+            "symbol": "TEXT NOT NULL",
+            "trade_date": "TEXT NOT NULL",  # YYYY-MM-DD格式
+            "date": "TEXT NOT NULL",  # 日期格式：YYYY-MM-DD HH:MM:SS
+            "open": "REAL NOT NULL",
+            "high": "REAL NOT NULL",
+            "low": "REAL NOT NULL", 
+            "close": "REAL NOT NULL",
+            "volume": "INTEGER NOT NULL",
+            "turnover": "REAL",
+            "trade_session": "INTEGER",
+            "created_at": "TEXT DEFAULT CURRENT_TIMESTAMP",
+            "PRIMARY KEY": "(symbol, trade_date)"
+        }
     }
 }
 
 # 索引配置
 INDEXES = {
-    "stock_info_exchange": "CREATE INDEX IF NOT EXISTS idx_stock_info_exchange ON stock_info(exchange)",
-    "stock_info_board": "CREATE INDEX IF NOT EXISTS idx_stock_info_board ON stock_info(board)",
-    "stock_info_currency": "CREATE INDEX IF NOT EXISTS idx_stock_info_currency ON stock_info(currency)",
+    "stock_info_exchange": "CREATE INDEX IF NOT EXISTS idx_stock_info_exchange ON stocks_info(exchange)",
+    "stock_info_board": "CREATE INDEX IF NOT EXISTS idx_stock_info_board ON stocks_info(board)",
+    "stock_info_currency": "CREATE INDEX IF NOT EXISTS idx_stock_info_currency ON stocks_info(currency)",
     "trade_data_symbol": "CREATE INDEX IF NOT EXISTS idx_trade_data_symbol ON trade_data(symbol)",
     "trade_data_trade_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_trade_date ON trade_data(trade_date)",
     "trade_data_symbol_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_symbol_date ON trade_data(symbol, trade_date)",
@@ -111,7 +180,37 @@ INDEXES = {
     "trade_data_us_symbol": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_symbol ON trade_data_us(symbol)",
     "trade_data_us_trade_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_trade_date ON trade_data_us(trade_date)",
     "trade_data_us_symbol_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_symbol_date ON trade_data_us(symbol, trade_date)",
-    "trade_data_us_timestamp": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_timestamp ON trade_data_us(timestamp)"
+    "trade_data_us_timestamp": "CREATE INDEX IF NOT EXISTS idx_trade_data_us_timestamp ON trade_data_us(timestamp)",
+    # K线数据索引
+    "kline_data_symbol": "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol ON kline_data(symbol)",
+    "kline_data_period": "CREATE INDEX IF NOT EXISTS idx_kline_data_period ON kline_data(period)",
+    "kline_data_timestamp": "CREATE INDEX IF NOT EXISTS idx_kline_data_timestamp ON kline_data(timestamp)",
+    "kline_data_date": "CREATE INDEX IF NOT EXISTS idx_kline_data_date ON kline_data(date)",
+    "kline_data_symbol_period": "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_period ON kline_data(symbol, period)",
+    "kline_data_symbol_timestamp": "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_timestamp ON kline_data(symbol, timestamp)",
+    "kline_data_symbol_date": "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_date ON kline_data(symbol, date)",
+    "kline_data_period_timestamp": "CREATE INDEX IF NOT EXISTS idx_kline_data_period_timestamp ON kline_data(period, timestamp)",
+    "kline_data_period_date": "CREATE INDEX IF NOT EXISTS idx_kline_data_period_date ON kline_data(period, date)",
+    "kline_data_symbol_period_timestamp": "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_period_timestamp ON kline_data(symbol, period, timestamp)",
+    "kline_data_symbol_period_date": "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_period_date ON kline_data(symbol, period, date)",
+    # 日K线数据索引
+    "kline_daily_symbol": "CREATE INDEX IF NOT EXISTS idx_kline_daily_symbol ON kline_data_daily(symbol)",
+    "kline_daily_trade_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_trade_date ON kline_data_daily(trade_date)",
+    "kline_daily_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_date ON kline_data_daily(date)",
+    "kline_daily_symbol_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_symbol_date ON kline_data_daily(symbol, trade_date)",
+    "kline_daily_symbol_date_new": "CREATE INDEX IF NOT EXISTS idx_kline_daily_symbol_date_new ON kline_data_daily(symbol, date)",
+    # 港股日K线数据索引
+    "kline_daily_hk_symbol": "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_symbol ON kline_data_daily_hk(symbol)",
+    "kline_daily_hk_trade_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_trade_date ON kline_data_daily_hk(trade_date)",
+    "kline_daily_hk_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_date ON kline_data_daily_hk(date)",
+    "kline_daily_hk_symbol_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_symbol_date ON kline_data_daily_hk(symbol, trade_date)",
+    "kline_daily_hk_symbol_date_new": "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_symbol_date_new ON kline_data_daily_hk(symbol, date)",
+    # 美股日K线数据索引
+    "kline_daily_us_symbol": "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_symbol ON kline_data_daily_us(symbol)",
+    "kline_daily_us_trade_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_trade_date ON kline_data_daily_us(trade_date)",
+    "kline_daily_us_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_date ON kline_data_daily_us(date)",
+    "kline_daily_us_symbol_date": "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_symbol_date ON kline_data_daily_us(symbol, trade_date)",
+    "kline_daily_us_symbol_date_new": "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_symbol_date_new ON kline_data_daily_us(symbol, date)"
 }
 
 # 备份配置

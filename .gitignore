@@ -7,6 +7,12 @@ __pycache__/
 .env
 !.env.example
 
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+stocks.db
+
 # IDE and OS specific files
 .idea/
 .vscode/

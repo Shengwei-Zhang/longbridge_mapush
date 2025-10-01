@@ -147,19 +147,96 @@ class DatabaseMigration:
                 "version": 3,
                 "description": "添加时间戳字段",
                 "sql": [
-                    "ALTER TABLE stock_info ADD COLUMN created_at TEXT DEFAULT CURRENT_TIMESTAMP",
-                    "ALTER TABLE stock_info ADD COLUMN updated_at TEXT DEFAULT CURRENT_TIMESTAMP"
+                    "ALTER TABLE stocks_info ADD COLUMN created_at TEXT DEFAULT CURRENT_TIMESTAMP",
+                    "ALTER TABLE stocks_info ADD COLUMN updated_at TEXT DEFAULT CURRENT_TIMESTAMP"
                 ]
             },
             {
                 "version": 4,
+                "description": "添加K线数据表",
+                "sql": [
+                    """CREATE TABLE IF NOT EXISTS kline_data (
+                        symbol TEXT NOT NULL,
+                        period TEXT NOT NULL,
+                        timestamp INTEGER NOT NULL,
+                        open REAL NOT NULL,
+                        high REAL NOT NULL,
+                        low REAL NOT NULL,
+                        close REAL NOT NULL,
+                        volume INTEGER NOT NULL,
+                        turnover REAL,
+                        trade_session INTEGER,
+                        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                        PRIMARY KEY (symbol, period, timestamp)
+                    )""",
+                    """CREATE TABLE IF NOT EXISTS kline_data_daily (
+                        symbol TEXT NOT NULL,
+                        trade_date TEXT NOT NULL,
+                        open REAL NOT NULL,
+                        high REAL NOT NULL,
+                        low REAL NOT NULL,
+                        close REAL NOT NULL,
+                        volume INTEGER NOT NULL,
+                        turnover REAL,
+                        trade_session INTEGER,
+                        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                        PRIMARY KEY (symbol, trade_date)
+                    )"""
+                ]
+            },
+            {
+                "version": 5,
+                "description": "添加K线数据索引",
+                "sql": [
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol ON kline_data(symbol)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_period ON kline_data(period)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_timestamp ON kline_data(timestamp)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_period ON kline_data(symbol, period)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_timestamp ON kline_data(symbol, timestamp)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_period_timestamp ON kline_data(period, timestamp)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_period_timestamp ON kline_data(symbol, period, timestamp)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_symbol ON kline_data_daily(symbol)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_trade_date ON kline_data_daily(trade_date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_symbol_date ON kline_data_daily(symbol, trade_date)"
+                ]
+            },
+            {
+                "version": 6,
                 "description": "创建成交数据表",
                 "sql": self._get_trade_data_schema()
             },
             {
-                "version": 5,
+                "version": 7,
                 "description": "创建港股和美股成交数据表",
                 "sql": self._get_hk_us_trade_data_schema()
+            },
+            {
+                "version": 9,
+                "description": "添加上市时间和退市时间字段",
+                "sql": [
+                    "ALTER TABLE stocks_info ADD COLUMN list_time TEXT",
+                    "ALTER TABLE stocks_info ADD COLUMN delisting_time TEXT"
+                ]
+            },
+            {
+                "version": 10,
+                "description": "删除上市时间和退市时间字段",
+                "function": self._remove_list_delisting_time_columns
+            },
+            {
+                "version": 11,
+                "description": "删除 created_at 字段",
+                "function": self._remove_created_at_column
+            },
+            {
+                "version": 12,
+                "description": "为K线数据表添加date列",
+                "function": self._add_date_column_to_kline_tables
+            },
+            {
+                "version": 13,
+                "description": "创建港股和美股日K线数据表",
+                "function": self._create_hk_us_kline_tables
             }
         ]
     
@@ -176,6 +253,254 @@ class DatabaseMigration:
                 {columns_sql}
             )
         """]
+    
+    def _remove_list_delisting_time_columns(self, db_manager):
+        """删除 list_time 和 delisting_time 列"""
+        try:
+            with db_manager.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 1. 创建新表（不包含要删除的列）
+                table_config = TABLES["stock_info"]
+                columns_sql = ", ".join([
+                    f"{col} {definition}" 
+                    for col, definition in table_config["columns"].items()
+                ])
+                
+                create_new_table_sql = f"""
+                CREATE TABLE stocks_info_new (
+                    {columns_sql}
+                )
+                """
+                cursor.execute(create_new_table_sql)
+                
+                # 2. 复制数据到新表（排除要删除的列）
+                copy_data_sql = """
+                INSERT INTO stocks_info_new (
+                    symbol, name_cn, name_en, name_hk, exchange, currency,
+                    lot_size, total_shares, circulating_shares, hk_shares,
+                    eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
+                    created_at, updated_at
+                )
+                SELECT 
+                    symbol, name_cn, name_en, name_hk, exchange, currency,
+                    lot_size, total_shares, circulating_shares, hk_shares,
+                    eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
+                    created_at, updated_at
+                FROM stocks_info
+                """
+                cursor.execute(copy_data_sql)
+                
+                # 3. 删除旧表
+                cursor.execute("DROP TABLE stocks_info")
+                
+                # 4. 重命名新表
+                cursor.execute("ALTER TABLE stocks_info_new RENAME TO stocks_info")
+                
+                # 5. 重新创建索引
+                for index_sql in INDEXES.values():
+                    if "stocks_info" in index_sql:
+                        cursor.execute(index_sql)
+                
+                conn.commit()
+                logger.info("成功删除 list_time 和 delisting_time 列")
+                
+        except Exception as e:
+            logger.error(f"删除列失败: {e}")
+            raise
+    
+    def _remove_created_at_column(self, db_manager):
+        """删除 created_at 列"""
+        try:
+            with db_manager.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 1. 创建新表（不包含 created_at 列）
+                table_config = TABLES["stock_info"]
+                columns_sql = ", ".join([
+                    f"{col} {definition}" 
+                    for col, definition in table_config["columns"].items()
+                ])
+                
+                create_new_table_sql = f"""
+                CREATE TABLE stocks_info_new (
+                    {columns_sql},
+                    updated_at TEXT
+                )
+                """
+                cursor.execute(create_new_table_sql)
+                
+                # 2. 复制数据到新表（排除 created_at 列）
+                copy_data_sql = """
+                INSERT INTO stocks_info_new (
+                    symbol, name_cn, name_en, name_hk, exchange, currency,
+                    lot_size, total_shares, circulating_shares, hk_shares,
+                    eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
+                    updated_at
+                )
+                SELECT 
+                    symbol, name_cn, name_en, name_hk, exchange, currency,
+                    lot_size, total_shares, circulating_shares, hk_shares,
+                    eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
+                    updated_at
+                FROM stocks_info
+                """
+                cursor.execute(copy_data_sql)
+                
+                # 3. 删除旧表
+                cursor.execute("DROP TABLE stocks_info")
+                
+                # 4. 重命名新表
+                cursor.execute("ALTER TABLE stocks_info_new RENAME TO stocks_info")
+                
+                # 5. 重新创建索引
+                for index_sql in INDEXES.values():
+                    if "stocks_info" in index_sql:
+                        cursor.execute(index_sql)
+                
+                conn.commit()
+                logger.info("成功删除 created_at 列")
+                
+        except Exception as e:
+            logger.error(f"删除 created_at 列失败: {e}")
+            raise
+    
+    def _add_date_column_to_kline_tables(self, db_manager):
+        """为K线数据表添加date列"""
+        try:
+            with db_manager.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 检查kline_data表是否存在date列
+                cursor.execute("PRAGMA table_info(kline_data)")
+                kline_columns = [row[1] for row in cursor.fetchall()]
+                
+                if 'date' not in kline_columns:
+                    # 为kline_data表添加date列
+                    cursor.execute("ALTER TABLE kline_data ADD COLUMN date TEXT")
+                    logger.info("为kline_data表添加date列")
+                    
+                    # 更新现有数据，将timestamp转换为date格式
+                    cursor.execute("""
+                        UPDATE kline_data 
+                        SET date = datetime(timestamp/1000, 'unixepoch', 'localtime')
+                        WHERE date IS NULL OR date = ''
+                    """)
+                    logger.info("更新kline_data表的date列数据")
+                
+                # 检查kline_data_daily表是否存在date列
+                cursor.execute("PRAGMA table_info(kline_data_daily)")
+                daily_columns = [row[1] for row in cursor.fetchall()]
+                
+                if 'date' not in daily_columns:
+                    # 为kline_data_daily表添加date列
+                    cursor.execute("ALTER TABLE kline_data_daily ADD COLUMN date TEXT")
+                    logger.info("为kline_data_daily表添加date列")
+                    
+                    # 更新现有数据，将trade_date转换为date格式
+                    cursor.execute("""
+                        UPDATE kline_data_daily 
+                        SET date = trade_date || ' 00:00:00'
+                        WHERE date IS NULL OR date = ''
+                    """)
+                    logger.info("更新kline_data_daily表的date列数据")
+                
+                # 添加新的索引
+                new_indexes = [
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_date ON kline_data(date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_date ON kline_data(symbol, date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_period_date ON kline_data(period, date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_data_symbol_period_date ON kline_data(symbol, period, date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_date ON kline_data_daily(date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_symbol_date_new ON kline_data_daily(symbol, date)"
+                ]
+                
+                for index_sql in new_indexes:
+                    cursor.execute(index_sql)
+                
+                logger.info("添加date列相关索引")
+                conn.commit()
+                return True
+                
+        except Exception as e:
+            logger.error(f"添加date列失败: {e}")
+            return False
+    
+    def _create_hk_us_kline_tables(self, db_manager):
+        """创建港股和美股日K线数据表"""
+        try:
+            with db_manager.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 创建港股日K线数据表
+                hk_table_config = TABLES["kline_data_daily_hk"]
+                hk_columns_sql = ", ".join([
+                    f"{col} {definition}" 
+                    for col, definition in hk_table_config["columns"].items()
+                    if col != "PRIMARY KEY"
+                ])
+                
+                # 添加主键约束
+                primary_key = hk_table_config["columns"].get("PRIMARY KEY", "")
+                if primary_key:
+                    hk_columns_sql += f", {primary_key}"
+                
+                create_hk_table_sql = f"""
+                CREATE TABLE IF NOT EXISTS {hk_table_config["name"]} (
+                    {hk_columns_sql}
+                )
+                """
+                cursor.execute(create_hk_table_sql)
+                logger.info("创建港股日K线数据表")
+                
+                # 创建美股日K线数据表
+                us_table_config = TABLES["kline_data_daily_us"]
+                us_columns_sql = ", ".join([
+                    f"{col} {definition}" 
+                    for col, definition in us_table_config["columns"].items()
+                    if col != "PRIMARY KEY"
+                ])
+                
+                # 添加主键约束
+                primary_key = us_table_config["columns"].get("PRIMARY KEY", "")
+                if primary_key:
+                    us_columns_sql += f", {primary_key}"
+                
+                create_us_table_sql = f"""
+                CREATE TABLE IF NOT EXISTS {us_table_config["name"]} (
+                    {us_columns_sql}
+                )
+                """
+                cursor.execute(create_us_table_sql)
+                logger.info("创建美股日K线数据表")
+                
+                # 创建索引
+                hk_indexes = [
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_symbol ON kline_data_daily_hk(symbol)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_trade_date ON kline_data_daily_hk(trade_date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_date ON kline_data_daily_hk(date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_symbol_date ON kline_data_daily_hk(symbol, trade_date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_hk_symbol_date_new ON kline_data_daily_hk(symbol, date)"
+                ]
+                
+                us_indexes = [
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_symbol ON kline_data_daily_us(symbol)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_trade_date ON kline_data_daily_us(trade_date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_date ON kline_data_daily_us(date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_symbol_date ON kline_data_daily_us(symbol, trade_date)",
+                    "CREATE INDEX IF NOT EXISTS idx_kline_daily_us_symbol_date_new ON kline_data_daily_us(symbol, date)"
+                ]
+                
+                for index_sql in hk_indexes + us_indexes:
+                    cursor.execute(index_sql)
+                
+                logger.info("创建港股和美股日K线数据表索引")
+                conn.commit()
+                return True
+                
+        except Exception as e:
+            logger.error(f"创建港股和美股日K线数据表失败: {e}")
+            return False
     
     def _get_trade_data_schema(self) -> List[str]:
         """获取成交数据表结构SQL"""
@@ -310,3 +635,4 @@ def get_database_status() -> Dict[str, Any]:
             "error": str(e),
             "last_check": datetime.now().isoformat()
         }
+

@@ -47,13 +47,11 @@ lb_listen_api/
 │   ├── filters.py         # 筛选器定义
 │   ├── notifiers/
 │   │   └── telegram.py    # Telegram 通知器
-│   ├── data/
-│   │   ├── nadaq100_lists.csv  # NASDAQ100 股票列表
-│   │   └── sp500_lists.csv     # SP500 股票列表
-│   └── test_longport.py   # LongPort 连接测试
+│   └── database/          # 数据库管理模块
 ├── .env                   # 环境变量配置（需要创建）
 ├── .gitignore            # Git 忽略文件
 ├── requirements.txt      # 项目依赖
+├── stocks.db             # SQLite 数据库文件
 └── README.md            # 项目文档
 ```
 
@@ -99,13 +97,16 @@ TELEGRAM_CHAT_ID=your_chat_id
 # 激活环境
 conda activate lb
 
-# 运行股票筛选（使用默认配置）
+# 首次使用需要更新股票信息到数据库
+python -m src.main stocks_update
+
+# 运行股票筛选（使用数据库中的股票列表）
 python -m src.main
 
 # 使用测试模式（仅使用 FALLBACK_SYMBOLS）
 python -m src.main --TEST_SYMBOLS=True
 
-# 使用正常模式（使用完整股票列表）
+# 使用正常模式（使用数据库中的完整股票列表）
 python -m src.main --TEST_SYMBOLS=False
 
 # 查看帮助信息
@@ -133,11 +134,7 @@ $ python -m src.main --TEST_SYMBOLS=True
 ```bash
 $ python -m src.main --TEST_SYMBOLS=False
 [Config] 命令行设置 TEST_SYMBOLS = False
-[Universe] 读取集合 NASDAQ100 → /Users/zhangsw/lb_listen_api/src/data/nadaq100_lists.csv
-[Universe] 集合 NASDAQ100 读取 101 条
-[Universe] 读取集合 SP500 → /Users/zhangsw/lb_listen_api/src/data/sp500_lists.csv
-[Universe] 集合 SP500 读取 503 条
-[Universe] 合并去重后共 516 条
+[Database] 从 stocks_info 表获取到 516 个股票代码
 [Config] 使用正常模式，将请求 516 个股票
 [Quotes] fetched 516 rows
 {'last_done': Decimal('360.370'), 'prev_close': Decimal('354.160'), 'symbol': 'ADBE.US', 'turnover': Decimal('1100254537.000'), 'volume': 3072990}
@@ -187,9 +184,8 @@ python -m src.test_longport
 
 ### 添加新的股票市场
 
-1. 在 `src/data/` 目录下添加新的 CSV 文件
-2. 在 `src/universe.py` 中添加对应的加载逻辑
-3. 在 `src/main.py` 中更新 `universe_names` 列表
+1. 使用 `python -m src.main stocks_update` 命令更新股票信息到数据库
+2. 股票信息会自动从 LongPort API 获取并存储到 SQLite 数据库中
 
 ### 自定义筛选器
 

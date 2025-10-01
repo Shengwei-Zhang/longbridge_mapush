@@ -1,0 +1,2218 @@
+INFO:__main__:============================================================
+INFO:__main__:美股K线数据导入程序
+INFO:__main__:============================================================
++----------+--------------------------------------------------------------------------------------------------+
+| HK       | LV1 Real-time Quotes                                                                             |
+|----------+--------------------------------------------------------------------------------------------------|
+| US       | Nasdaq Basic                                                                                     |
+|----------+--------------------------------------------------------------------------------------------------|
+| USOption | You do not have access to the market's Open API data. Please visit the Quotes Store to purchase. |
+|----------+--------------------------------------------------------------------------------------------------|
+| CN       | LV1 Real-time Quotes                                                                             |
++----------+--------------------------------------------------------------------------------------------------+
+INFO:__main__:开始导入所有美股的K线数据...
+INFO:__main__:找到 517 只美股
+INFO:__main__:将处理 517 只美股
+INFO:__main__:进度: 1/517 - 处理 A.US
+INFO:__main__:开始导入 A.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:A.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 2/517 - 处理 AAPL.US
+INFO:__main__:开始导入 AAPL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AAPL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 3/517 - 处理 ABBV.US
+INFO:__main__:开始导入 ABBV.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ABBV.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 4/517 - 处理 ABNB.US
+INFO:__main__:开始导入 ABNB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ABNB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 5/517 - 处理 ABT.US
+INFO:__main__:开始导入 ABT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ABT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 6/517 - 处理 ACGL.US
+INFO:__main__:开始导入 ACGL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ACGL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 7/517 - 处理 ACN.US
+INFO:__main__:开始导入 ACN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ACN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 8/517 - 处理 ADBE.US
+INFO:__main__:开始导入 ADBE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ADBE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 9/517 - 处理 ADI.US
+INFO:__main__:开始导入 ADI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ADI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 10/517 - 处理 ADM.US
+INFO:__main__:开始导入 ADM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: ADM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:ADM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 11/517 - 处理 ADP.US
+INFO:__main__:开始导入 ADP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ADP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 12/517 - 处理 ADSK.US
+INFO:__main__:开始导入 ADSK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ADSK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 13/517 - 处理 AEE.US
+INFO:__main__:开始导入 AEE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: AEE.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:AEE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 14/517 - 处理 AEP.US
+INFO:__main__:开始导入 AEP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AEP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 15/517 - 处理 AES.US
+INFO:__main__:开始导入 AES.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AES.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 16/517 - 处理 AFL.US
+INFO:__main__:开始导入 AFL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AFL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 17/517 - 处理 AIG.US
+INFO:__main__:开始导入 AIG.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: AIG.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:AIG.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 18/517 - 处理 AIZ.US
+INFO:__main__:开始导入 AIZ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AIZ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 19/517 - 处理 AJG.US
+INFO:__main__:开始导入 AJG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AJG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 20/517 - 处理 AKAM.US
+INFO:__main__:开始导入 AKAM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AKAM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 21/517 - 处理 ALB.US
+INFO:__main__:开始导入 ALB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ALB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 22/517 - 处理 ALGN.US
+INFO:__main__:开始导入 ALGN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ALGN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 23/517 - 处理 ALL.US
+INFO:__main__:开始导入 ALL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ALL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 24/517 - 处理 ALLE.US
+INFO:__main__:开始导入 ALLE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: ALLE.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:ALLE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 25/517 - 处理 AMAT.US
+INFO:__main__:开始导入 AMAT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AMAT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 26/517 - 处理 AMCR.US
+INFO:__main__:开始导入 AMCR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AMCR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 27/517 - 处理 AMD.US
+INFO:__main__:开始导入 AMD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AMD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 28/517 - 处理 AME.US
+INFO:__main__:开始导入 AME.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: AME.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:AME.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 29/517 - 处理 AMGN.US
+INFO:__main__:开始导入 AMGN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AMGN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 30/517 - 处理 AMP.US
+INFO:__main__:开始导入 AMP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AMP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 31/517 - 处理 AMT.US
+INFO:__main__:开始导入 AMT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AMT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 32/517 - 处理 AMZN.US
+INFO:__main__:开始导入 AMZN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AMZN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 33/517 - 处理 ANET.US
+INFO:__main__:开始导入 ANET.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ANET.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 34/517 - 处理 AON.US
+INFO:__main__:开始导入 AON.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AON.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 35/517 - 处理 AOS.US
+INFO:__main__:开始导入 AOS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AOS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 36/517 - 处理 APA.US
+INFO:__main__:开始导入 APA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:APA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 37/517 - 处理 APD.US
+INFO:__main__:开始导入 APD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:APD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 38/517 - 处理 APH.US
+INFO:__main__:开始导入 APH.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: APH.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:APH.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 39/517 - 处理 APO.US
+INFO:__main__:开始导入 APO.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: APO.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:APO.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 40/517 - 处理 APP.US
+INFO:__main__:开始导入 APP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:APP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 41/517 - 处理 APTV.US
+INFO:__main__:开始导入 APTV.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: APTV.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:APTV.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 42/517 - 处理 ARE.US
+INFO:__main__:开始导入 ARE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ARE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 43/517 - 处理 ARM.US
+INFO:__main__:开始导入 ARM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 513 条，失败 0 条
+INFO:__main__:ARM.US 导入完成: 成功 513 条，失败 0 条
+INFO:__main__:进度: 44/517 - 处理 ASML.US
+INFO:__main__:开始导入 ASML.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ASML.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 45/517 - 处理 ATO.US
+INFO:__main__:开始导入 ATO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ATO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 46/517 - 处理 AVB.US
+INFO:__main__:开始导入 AVB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AVB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 47/517 - 处理 AVGO.US
+INFO:__main__:开始导入 AVGO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AVGO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 48/517 - 处理 AVY.US
+INFO:__main__:开始导入 AVY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AVY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 49/517 - 处理 AWK.US
+INFO:__main__:开始导入 AWK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AWK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 50/517 - 处理 AXON.US
+INFO:__main__:开始导入 AXON.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AXON.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 51/517 - 处理 AXP.US
+INFO:__main__:开始导入 AXP.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: AXP.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:AXP.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 52/517 - 处理 AZN.US
+INFO:__main__:开始导入 AZN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AZN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 53/517 - 处理 AZO.US
+INFO:__main__:开始导入 AZO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:AZO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 54/517 - 处理 BA.US
+INFO:__main__:开始导入 BA.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: BA.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:BA.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 55/517 - 处理 BABA.US
+INFO:__main__:开始导入 BABA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BABA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 56/517 - 处理 BAC.US
+INFO:__main__:开始导入 BAC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: BAC.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:BAC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 57/517 - 处理 BALL.US
+INFO:__main__:开始导入 BALL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BALL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 58/517 - 处理 BAX.US
+INFO:__main__:开始导入 BAX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BAX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 59/517 - 处理 BBY.US
+INFO:__main__:开始导入 BBY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BBY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 60/517 - 处理 BDX.US
+INFO:__main__:开始导入 BDX.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: BDX.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:BDX.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 61/517 - 处理 BEN.US
+INFO:__main__:开始导入 BEN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BEN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 62/517 - 处理 BF.B.US
+INFO:__main__:开始导入 BF.B.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BF.B.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 63/517 - 处理 BG.US
+INFO:__main__:开始导入 BG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 64/517 - 处理 BIIB.US
+INFO:__main__:开始导入 BIIB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BIIB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 65/517 - 处理 BK.US
+INFO:__main__:开始导入 BK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 66/517 - 处理 BKNG.US
+INFO:__main__:开始导入 BKNG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BKNG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 67/517 - 处理 BKR.US
+INFO:__main__:开始导入 BKR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BKR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 68/517 - 处理 BLDR.US
+INFO:__main__:开始导入 BLDR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BLDR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 69/517 - 处理 BLK.US
+INFO:__main__:开始导入 BLK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BLK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 70/517 - 处理 BMY.US
+INFO:__main__:开始导入 BMY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BMY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 71/517 - 处理 BR.US
+INFO:__main__:开始导入 BR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 72/517 - 处理 BRK.B.US
+INFO:__main__:开始导入 BRK.B.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: BRK.B.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:BRK.B.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 73/517 - 处理 BRO.US
+INFO:__main__:开始导入 BRO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BRO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 74/517 - 处理 BSX.US
+INFO:__main__:开始导入 BSX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BSX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 75/517 - 处理 BX.US
+INFO:__main__:开始导入 BX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 76/517 - 处理 BXP.US
+INFO:__main__:开始导入 BXP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:BXP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 77/517 - 处理 C.US
+INFO:__main__:开始导入 C.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:C.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 78/517 - 处理 CAG.US
+INFO:__main__:开始导入 CAG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CAG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 79/517 - 处理 CAH.US
+INFO:__main__:开始导入 CAH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CAH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 80/517 - 处理 CARR.US
+INFO:__main__:开始导入 CARR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CARR.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CARR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 81/517 - 处理 CAT.US
+INFO:__main__:开始导入 CAT.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CAT.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CAT.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 82/517 - 处理 CB.US
+INFO:__main__:开始导入 CB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 83/517 - 处理 CBOE.US
+INFO:__main__:开始导入 CBOE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CBOE.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CBOE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 84/517 - 处理 CBRE.US
+INFO:__main__:开始导入 CBRE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CBRE.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CBRE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 85/517 - 处理 CCEP.US
+INFO:__main__:开始导入 CCEP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CCEP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 86/517 - 处理 CCI.US
+INFO:__main__:开始导入 CCI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CCI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 87/517 - 处理 CCL.US
+INFO:__main__:开始导入 CCL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CCL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 88/517 - 处理 CDNS.US
+INFO:__main__:开始导入 CDNS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CDNS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 89/517 - 处理 CDW.US
+INFO:__main__:开始导入 CDW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CDW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 90/517 - 处理 CEG.US
+INFO:__main__:开始导入 CEG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 928 条，失败 0 条
+INFO:__main__:CEG.US 导入完成: 成功 928 条，失败 0 条
+INFO:__main__:进度: 91/517 - 处理 CF.US
+INFO:__main__:开始导入 CF.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CF.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 92/517 - 处理 CFG.US
+INFO:__main__:开始导入 CFG.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CFG.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CFG.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 93/517 - 处理 CHD.US
+INFO:__main__:开始导入 CHD.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CHD.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CHD.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 94/517 - 处理 CHRW.US
+INFO:__main__:开始导入 CHRW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CHRW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 95/517 - 处理 CHTR.US
+INFO:__main__:开始导入 CHTR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CHTR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 96/517 - 处理 CI.US
+INFO:__main__:开始导入 CI.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CI.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CI.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 97/517 - 处理 CINF.US
+INFO:__main__:开始导入 CINF.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CINF.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 98/517 - 处理 CL.US
+INFO:__main__:开始导入 CL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CL.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 99/517 - 处理 CLX.US
+INFO:__main__:开始导入 CLX.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CLX.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CLX.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 100/517 - 处理 CMCSA.US
+INFO:__main__:开始导入 CMCSA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CMCSA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 101/517 - 处理 CME.US
+INFO:__main__:开始导入 CME.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CME.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 102/517 - 处理 CMG.US
+INFO:__main__:开始导入 CMG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CMG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 103/517 - 处理 CMI.US
+INFO:__main__:开始导入 CMI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CMI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 104/517 - 处理 CMS.US
+INFO:__main__:开始导入 CMS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CMS.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CMS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 105/517 - 处理 CNC.US
+INFO:__main__:开始导入 CNC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CNC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 106/517 - 处理 CNP.US
+INFO:__main__:开始导入 CNP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CNP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 107/517 - 处理 COF.US
+INFO:__main__:开始导入 COF.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: COF.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:COF.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 108/517 - 处理 COIN.US
+INFO:__main__:开始导入 COIN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:COIN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 109/517 - 处理 COO.US
+INFO:__main__:开始导入 COO.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: COO.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:COO.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 110/517 - 处理 COP.US
+INFO:__main__:开始导入 COP.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: COP.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:COP.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 111/517 - 处理 COR.US
+INFO:__main__:开始导入 COR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:COR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 112/517 - 处理 COST.US
+INFO:__main__:开始导入 COST.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:COST.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 113/517 - 处理 CPAY.US
+INFO:__main__:开始导入 CPAY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CPAY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 114/517 - 处理 CPB.US
+INFO:__main__:开始导入 CPB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CPB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 115/517 - 处理 CPRT.US
+INFO:__main__:开始导入 CPRT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CPRT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 116/517 - 处理 CPT.US
+INFO:__main__:开始导入 CPT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CPT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 117/517 - 处理 CRL.US
+INFO:__main__:开始导入 CRL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CRL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 118/517 - 处理 CRM.US
+INFO:__main__:开始导入 CRM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CRM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 119/517 - 处理 CRWD.US
+INFO:__main__:开始导入 CRWD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CRWD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 120/517 - 处理 CSCO.US
+INFO:__main__:开始导入 CSCO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CSCO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 121/517 - 处理 CSGP.US
+INFO:__main__:开始导入 CSGP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CSGP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 122/517 - 处理 CSX.US
+INFO:__main__:开始导入 CSX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CSX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 123/517 - 处理 CTAS.US
+INFO:__main__:开始导入 CTAS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CTAS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 124/517 - 处理 CTRA.US
+INFO:__main__:开始导入 CTRA.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CTRA.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CTRA.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 125/517 - 处理 CTSH.US
+INFO:__main__:开始导入 CTSH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CTSH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 126/517 - 处理 CTVA.US
+INFO:__main__:开始导入 CTVA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:CTVA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 127/517 - 处理 CVS.US
+INFO:__main__:开始导入 CVS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CVS.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CVS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 128/517 - 处理 CVX.US
+INFO:__main__:开始导入 CVX.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: CVX.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:CVX.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 129/517 - 处理 D.US
+INFO:__main__:开始导入 D.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:D.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 130/517 - 处理 DAL.US
+INFO:__main__:开始导入 DAL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DAL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 131/517 - 处理 DASH.US
+INFO:__main__:开始导入 DASH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DASH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 132/517 - 处理 DAY.US
+INFO:__main__:开始导入 DAY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DAY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 133/517 - 处理 DD.US
+INFO:__main__:开始导入 DD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 134/517 - 处理 DDOG.US
+INFO:__main__:开始导入 DDOG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DDOG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 135/517 - 处理 DE.US
+INFO:__main__:开始导入 DE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: DE.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:DE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 136/517 - 处理 DECK.US
+INFO:__main__:开始导入 DECK.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: DECK.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:DECK.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 137/517 - 处理 DELL.US
+INFO:__main__:开始导入 DELL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: DELL.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:DELL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 138/517 - 处理 DG.US
+INFO:__main__:开始导入 DG.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: DG.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:DG.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 139/517 - 处理 DGX.US
+INFO:__main__:开始导入 DGX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DGX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 140/517 - 处理 DHI.US
+INFO:__main__:开始导入 DHI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DHI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 141/517 - 处理 DHR.US
+INFO:__main__:开始导入 DHR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DHR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 142/517 - 处理 DIS.US
+INFO:__main__:开始导入 DIS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DIS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 143/517 - 处理 DLR.US
+INFO:__main__:开始导入 DLR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DLR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 144/517 - 处理 DLTR.US
+INFO:__main__:开始导入 DLTR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DLTR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 145/517 - 处理 DOC.US
+INFO:__main__:开始导入 DOC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DOC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 146/517 - 处理 DOV.US
+INFO:__main__:开始导入 DOV.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: DOV.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:DOV.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 147/517 - 处理 DOW.US
+INFO:__main__:开始导入 DOW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DOW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 148/517 - 处理 DPZ.US
+INFO:__main__:开始导入 DPZ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DPZ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 149/517 - 处理 DRI.US
+INFO:__main__:开始导入 DRI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DRI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 150/517 - 处理 DTE.US
+INFO:__main__:开始导入 DTE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DTE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 151/517 - 处理 DUK.US
+INFO:__main__:开始导入 DUK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DUK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 152/517 - 处理 DVA.US
+INFO:__main__:开始导入 DVA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DVA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 153/517 - 处理 DVN.US
+INFO:__main__:开始导入 DVN.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: DVN.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:DVN.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 154/517 - 处理 DXCM.US
+INFO:__main__:开始导入 DXCM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:DXCM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 155/517 - 处理 EA.US
+INFO:__main__:开始导入 EA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 156/517 - 处理 EBAY.US
+INFO:__main__:开始导入 EBAY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EBAY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 157/517 - 处理 ECL.US
+INFO:__main__:开始导入 ECL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: ECL.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:ECL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 158/517 - 处理 ED.US
+INFO:__main__:开始导入 ED.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ED.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 159/517 - 处理 EFX.US
+INFO:__main__:开始导入 EFX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EFX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 160/517 - 处理 EG.US
+INFO:__main__:开始导入 EG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 161/517 - 处理 EIX.US
+INFO:__main__:开始导入 EIX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EIX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 162/517 - 处理 EL.US
+INFO:__main__:开始导入 EL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 163/517 - 处理 ELV.US
+INFO:__main__:开始导入 ELV.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ELV.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 164/517 - 处理 EME.US
+INFO:__main__:开始导入 EME.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EME.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 165/517 - 处理 EMN.US
+INFO:__main__:开始导入 EMN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EMN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 166/517 - 处理 EMR.US
+INFO:__main__:开始导入 EMR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EMR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 167/517 - 处理 EOG.US
+INFO:__main__:开始导入 EOG.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: EOG.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:EOG.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 168/517 - 处理 EPAM.US
+INFO:__main__:开始导入 EPAM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: EPAM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:EPAM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 169/517 - 处理 EQIX.US
+INFO:__main__:开始导入 EQIX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EQIX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 170/517 - 处理 EQR.US
+INFO:__main__:开始导入 EQR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EQR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 171/517 - 处理 EQT.US
+INFO:__main__:开始导入 EQT.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: EQT.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:EQT.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 172/517 - 处理 ERIE.US
+INFO:__main__:开始导入 ERIE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ERIE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 173/517 - 处理 ES.US
+INFO:__main__:开始导入 ES.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: ES.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:ES.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 174/517 - 处理 ESS.US
+INFO:__main__:开始导入 ESS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ESS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 175/517 - 处理 ETN.US
+INFO:__main__:开始导入 ETN.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: ETN.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:ETN.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 176/517 - 处理 ETR.US
+INFO:__main__:开始导入 ETR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ETR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 177/517 - 处理 EVRG.US
+INFO:__main__:开始导入 EVRG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EVRG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 178/517 - 处理 EW.US
+INFO:__main__:开始导入 EW.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: EW.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:EW.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 179/517 - 处理 EXC.US
+INFO:__main__:开始导入 EXC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EXC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 180/517 - 处理 EXE.US
+INFO:__main__:开始导入 EXE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EXE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 181/517 - 处理 EXPD.US
+INFO:__main__:开始导入 EXPD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EXPD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 182/517 - 处理 EXPE.US
+INFO:__main__:开始导入 EXPE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EXPE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 183/517 - 处理 EXR.US
+INFO:__main__:开始导入 EXR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:EXR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 184/517 - 处理 F.US
+INFO:__main__:开始导入 F.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:F.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 185/517 - 处理 FANG.US
+INFO:__main__:开始导入 FANG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FANG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 186/517 - 处理 FAST.US
+INFO:__main__:开始导入 FAST.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FAST.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 187/517 - 处理 FCX.US
+INFO:__main__:开始导入 FCX.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: FCX.US - ['最高价不能低于开盘价或收盘价']
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: FCX.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 998 条，失败 2 条
+INFO:__main__:FCX.US 导入完成: 成功 998 条，失败 2 条
+INFO:__main__:进度: 188/517 - 处理 FDS.US
+INFO:__main__:开始导入 FDS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FDS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 189/517 - 处理 FDX.US
+INFO:__main__:开始导入 FDX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FDX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 190/517 - 处理 FE.US
+INFO:__main__:开始导入 FE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: FE.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:FE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 191/517 - 处理 FFIV.US
+INFO:__main__:开始导入 FFIV.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FFIV.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 192/517 - 处理 FI.US
+INFO:__main__:开始导入 FI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 595 条，失败 0 条
+INFO:__main__:FI.US 导入完成: 成功 595 条，失败 0 条
+INFO:__main__:进度: 193/517 - 处理 FICO.US
+INFO:__main__:开始导入 FICO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FICO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 194/517 - 处理 FIS.US
+INFO:__main__:开始导入 FIS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: FIS.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:FIS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 195/517 - 处理 FITB.US
+INFO:__main__:开始导入 FITB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FITB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 196/517 - 处理 FOX.US
+INFO:__main__:开始导入 FOX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FOX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 197/517 - 处理 FOXA.US
+INFO:__main__:开始导入 FOXA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FOXA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 198/517 - 处理 FRT.US
+INFO:__main__:开始导入 FRT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FRT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 199/517 - 处理 FSLR.US
+INFO:__main__:开始导入 FSLR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FSLR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 200/517 - 处理 FTNT.US
+INFO:__main__:开始导入 FTNT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:FTNT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 201/517 - 处理 FTV.US
+INFO:__main__:开始导入 FTV.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: FTV.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:FTV.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 202/517 - 处理 GD.US
+INFO:__main__:开始导入 GD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 203/517 - 处理 GDDY.US
+INFO:__main__:开始导入 GDDY.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GDDY.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GDDY.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 204/517 - 处理 GE.US
+INFO:__main__:开始导入 GE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GE.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 205/517 - 处理 GEHC.US
+INFO:__main__:开始导入 GEHC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 699 条，失败 0 条
+INFO:__main__:GEHC.US 导入完成: 成功 699 条，失败 0 条
+INFO:__main__:进度: 206/517 - 处理 GEN.US
+INFO:__main__:开始导入 GEN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GEN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 207/517 - 处理 GEV.US
+INFO:__main__:开始导入 GEV.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 376 条，失败 0 条
+INFO:__main__:GEV.US 导入完成: 成功 376 条，失败 0 条
+INFO:__main__:进度: 208/517 - 处理 GFS.US
+INFO:__main__:开始导入 GFS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 984 条，失败 0 条
+INFO:__main__:GFS.US 导入完成: 成功 984 条，失败 0 条
+INFO:__main__:进度: 209/517 - 处理 GILD.US
+INFO:__main__:开始导入 GILD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GILD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 210/517 - 处理 GIS.US
+INFO:__main__:开始导入 GIS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GIS.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GIS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 211/517 - 处理 GL.US
+INFO:__main__:开始导入 GL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GL.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 212/517 - 处理 GLW.US
+INFO:__main__:开始导入 GLW.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GLW.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GLW.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 213/517 - 处理 GM.US
+INFO:__main__:开始导入 GM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 214/517 - 处理 GNRC.US
+INFO:__main__:开始导入 GNRC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GNRC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 215/517 - 处理 GOOG.US
+INFO:__main__:开始导入 GOOG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GOOG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 216/517 - 处理 GOOGL.US
+INFO:__main__:开始导入 GOOGL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GOOGL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 217/517 - 处理 GPC.US
+INFO:__main__:开始导入 GPC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GPC.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GPC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 218/517 - 处理 GPN.US
+INFO:__main__:开始导入 GPN.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: GPN.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:GPN.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 219/517 - 处理 GRMN.US
+INFO:__main__:开始导入 GRMN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GRMN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 220/517 - 处理 GS.US
+INFO:__main__:开始导入 GS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 221/517 - 处理 GWW.US
+INFO:__main__:开始导入 GWW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:GWW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 222/517 - 处理 HAL.US
+INFO:__main__:开始导入 HAL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: HAL.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:HAL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 223/517 - 处理 HAS.US
+INFO:__main__:开始导入 HAS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HAS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 224/517 - 处理 HBAN.US
+INFO:__main__:开始导入 HBAN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HBAN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 225/517 - 处理 HCA.US
+INFO:__main__:开始导入 HCA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HCA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 226/517 - 处理 HD.US
+INFO:__main__:开始导入 HD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 227/517 - 处理 HIG.US
+INFO:__main__:开始导入 HIG.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: HIG.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:HIG.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 228/517 - 处理 HII.US
+INFO:__main__:开始导入 HII.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HII.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 229/517 - 处理 HLT.US
+INFO:__main__:开始导入 HLT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HLT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 230/517 - 处理 HOLX.US
+INFO:__main__:开始导入 HOLX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HOLX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 231/517 - 处理 HON.US
+INFO:__main__:开始导入 HON.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HON.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 232/517 - 处理 HOOD.US
+INFO:__main__:开始导入 HOOD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HOOD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 233/517 - 处理 HPE.US
+INFO:__main__:开始导入 HPE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HPE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 234/517 - 处理 HPQ.US
+INFO:__main__:开始导入 HPQ.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: HPQ.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:HPQ.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 235/517 - 处理 HRL.US
+INFO:__main__:开始导入 HRL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HRL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 236/517 - 处理 HSIC.US
+INFO:__main__:开始导入 HSIC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HSIC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 237/517 - 处理 HST.US
+INFO:__main__:开始导入 HST.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HST.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 238/517 - 处理 HSY.US
+INFO:__main__:开始导入 HSY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HSY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 239/517 - 处理 HUBB.US
+INFO:__main__:开始导入 HUBB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HUBB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 240/517 - 处理 HUM.US
+INFO:__main__:开始导入 HUM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:HUM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 241/517 - 处理 HWM.US
+INFO:__main__:开始导入 HWM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: HWM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:HWM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 242/517 - 处理 IBKR.US
+INFO:__main__:开始导入 IBKR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IBKR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 243/517 - 处理 IBM.US
+INFO:__main__:开始导入 IBM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IBM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 244/517 - 处理 ICE.US
+INFO:__main__:开始导入 ICE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ICE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 245/517 - 处理 IDXX.US
+INFO:__main__:开始导入 IDXX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IDXX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 246/517 - 处理 IEX.US
+INFO:__main__:开始导入 IEX.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: IEX.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:IEX.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 247/517 - 处理 IFF.US
+INFO:__main__:开始导入 IFF.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IFF.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 248/517 - 处理 INCY.US
+INFO:__main__:开始导入 INCY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:INCY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 249/517 - 处理 INTC.US
+INFO:__main__:开始导入 INTC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:INTC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 250/517 - 处理 INTU.US
+INFO:__main__:开始导入 INTU.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:INTU.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 251/517 - 处理 INVH.US
+INFO:__main__:开始导入 INVH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:INVH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 252/517 - 处理 IP.US
+INFO:__main__:开始导入 IP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 253/517 - 处理 IPG.US
+INFO:__main__:开始导入 IPG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IPG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 254/517 - 处理 IQV.US
+INFO:__main__:开始导入 IQV.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IQV.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 255/517 - 处理 IR.US
+INFO:__main__:开始导入 IR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: IR.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:IR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 256/517 - 处理 IRM.US
+INFO:__main__:开始导入 IRM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IRM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 257/517 - 处理 ISRG.US
+INFO:__main__:开始导入 ISRG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ISRG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 258/517 - 处理 IT.US
+INFO:__main__:开始导入 IT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 259/517 - 处理 ITW.US
+INFO:__main__:开始导入 ITW.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: ITW.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:ITW.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 260/517 - 处理 IVZ.US
+INFO:__main__:开始导入 IVZ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:IVZ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 261/517 - 处理 J.US
+INFO:__main__:开始导入 J.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: J.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:J.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 262/517 - 处理 JBHT.US
+INFO:__main__:开始导入 JBHT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:JBHT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 263/517 - 处理 JBL.US
+INFO:__main__:开始导入 JBL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:JBL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 264/517 - 处理 JCI.US
+INFO:__main__:开始导入 JCI.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: JCI.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:JCI.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 265/517 - 处理 JKHY.US
+INFO:__main__:开始导入 JKHY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:JKHY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 266/517 - 处理 JNJ.US
+INFO:__main__:开始导入 JNJ.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: JNJ.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:JNJ.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 267/517 - 处理 JPM.US
+INFO:__main__:开始导入 JPM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: JPM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:JPM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 268/517 - 处理 K.US
+INFO:__main__:开始导入 K.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:K.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 269/517 - 处理 KDP.US
+INFO:__main__:开始导入 KDP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:KDP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 270/517 - 处理 KEY.US
+INFO:__main__:开始导入 KEY.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: KEY.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:KEY.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 271/517 - 处理 KEYS.US
+INFO:__main__:开始导入 KEYS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: KEYS.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:KEYS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 272/517 - 处理 KHC.US
+INFO:__main__:开始导入 KHC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:KHC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 273/517 - 处理 KIM.US
+INFO:__main__:开始导入 KIM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:KIM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 274/517 - 处理 KKR.US
+INFO:__main__:开始导入 KKR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: KKR.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:KKR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 275/517 - 处理 KLAC.US
+INFO:__main__:开始导入 KLAC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:KLAC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 276/517 - 处理 KMB.US
+INFO:__main__:开始导入 KMB.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: KMB.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:KMB.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 277/517 - 处理 KMI.US
+INFO:__main__:开始导入 KMI.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: KMI.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:KMI.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 278/517 - 处理 KMX.US
+INFO:__main__:开始导入 KMX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:KMX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 279/517 - 处理 KO.US
+INFO:__main__:开始导入 KO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:KO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 280/517 - 处理 KR.US
+INFO:__main__:开始导入 KR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: KR.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:KR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 281/517 - 处理 KVUE.US
+INFO:__main__:开始导入 KVUE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 604 条，失败 0 条
+INFO:__main__:KVUE.US 导入完成: 成功 604 条，失败 0 条
+INFO:__main__:进度: 282/517 - 处理 L.US
+INFO:__main__:开始导入 L.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:L.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 283/517 - 处理 LDOS.US
+INFO:__main__:开始导入 LDOS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LDOS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 284/517 - 处理 LEN.US
+INFO:__main__:开始导入 LEN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LEN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 285/517 - 处理 LH.US
+INFO:__main__:开始导入 LH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 286/517 - 处理 LHX.US
+INFO:__main__:开始导入 LHX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LHX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 287/517 - 处理 LII.US
+INFO:__main__:开始导入 LII.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: LII.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:LII.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 288/517 - 处理 LIN.US
+INFO:__main__:开始导入 LIN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LIN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 289/517 - 处理 LKQ.US
+INFO:__main__:开始导入 LKQ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LKQ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 290/517 - 处理 LLY.US
+INFO:__main__:开始导入 LLY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LLY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 291/517 - 处理 LMT.US
+INFO:__main__:开始导入 LMT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LMT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 292/517 - 处理 LNT.US
+INFO:__main__:开始导入 LNT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LNT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 293/517 - 处理 LOW.US
+INFO:__main__:开始导入 LOW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LOW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 294/517 - 处理 LRCX.US
+INFO:__main__:开始导入 LRCX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LRCX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 295/517 - 处理 LULU.US
+INFO:__main__:开始导入 LULU.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LULU.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 296/517 - 处理 LUV.US
+INFO:__main__:开始导入 LUV.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: LUV.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:LUV.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 297/517 - 处理 LVS.US
+INFO:__main__:开始导入 LVS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: LVS.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:LVS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 298/517 - 处理 LW.US
+INFO:__main__:开始导入 LW.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: LW.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:LW.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 299/517 - 处理 LYB.US
+INFO:__main__:开始导入 LYB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LYB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 300/517 - 处理 LYV.US
+INFO:__main__:开始导入 LYV.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:LYV.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 301/517 - 处理 MA.US
+INFO:__main__:开始导入 MA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 302/517 - 处理 MAA.US
+INFO:__main__:开始导入 MAA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MAA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 303/517 - 处理 MAR.US
+INFO:__main__:开始导入 MAR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MAR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 304/517 - 处理 MAS.US
+INFO:__main__:开始导入 MAS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MAS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 305/517 - 处理 MCD.US
+INFO:__main__:开始导入 MCD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MCD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 306/517 - 处理 MCHP.US
+INFO:__main__:开始导入 MCHP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MCHP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 307/517 - 处理 MCK.US
+INFO:__main__:开始导入 MCK.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: MCK.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:MCK.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 308/517 - 处理 MCO.US
+INFO:__main__:开始导入 MCO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MCO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 309/517 - 处理 MDLZ.US
+INFO:__main__:开始导入 MDLZ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MDLZ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 310/517 - 处理 MDT.US
+INFO:__main__:开始导入 MDT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MDT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 311/517 - 处理 MELI.US
+INFO:__main__:开始导入 MELI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MELI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 312/517 - 处理 MET.US
+INFO:__main__:开始导入 MET.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: MET.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:MET.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 313/517 - 处理 META.US
+INFO:__main__:开始导入 META.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:META.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 314/517 - 处理 MGM.US
+INFO:__main__:开始导入 MGM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MGM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 315/517 - 处理 MHK.US
+INFO:__main__:开始导入 MHK.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: MHK.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:MHK.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 316/517 - 处理 MKC.US
+INFO:__main__:开始导入 MKC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MKC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 317/517 - 处理 MLM.US
+INFO:__main__:开始导入 MLM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MLM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 318/517 - 处理 MMC.US
+INFO:__main__:开始导入 MMC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MMC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 319/517 - 处理 MMM.US
+INFO:__main__:开始导入 MMM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MMM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 320/517 - 处理 MNST.US
+INFO:__main__:开始导入 MNST.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MNST.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 321/517 - 处理 MO.US
+INFO:__main__:开始导入 MO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 322/517 - 处理 MOH.US
+INFO:__main__:开始导入 MOH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MOH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 323/517 - 处理 MOS.US
+INFO:__main__:开始导入 MOS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MOS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 324/517 - 处理 MPC.US
+INFO:__main__:开始导入 MPC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: MPC.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:MPC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 325/517 - 处理 MPWR.US
+INFO:__main__:开始导入 MPWR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MPWR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 326/517 - 处理 MRK.US
+INFO:__main__:开始导入 MRK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MRK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 327/517 - 处理 MRNA.US
+INFO:__main__:开始导入 MRNA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MRNA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 328/517 - 处理 MRVL.US
+INFO:__main__:开始导入 MRVL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MRVL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 329/517 - 处理 MS.US
+INFO:__main__:开始导入 MS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 330/517 - 处理 MSCI.US
+INFO:__main__:开始导入 MSCI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MSCI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 331/517 - 处理 MSFT.US
+INFO:__main__:开始导入 MSFT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MSFT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 332/517 - 处理 MSI.US
+INFO:__main__:开始导入 MSI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MSI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 333/517 - 处理 MSTR.US
+INFO:__main__:开始导入 MSTR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MSTR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 334/517 - 处理 MTB.US
+INFO:__main__:开始导入 MTB.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: MTB.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:MTB.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 335/517 - 处理 MTCH.US
+INFO:__main__:开始导入 MTCH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MTCH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 336/517 - 处理 MTD.US
+INFO:__main__:开始导入 MTD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MTD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 337/517 - 处理 MU.US
+INFO:__main__:开始导入 MU.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:MU.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 338/517 - 处理 NCLH.US
+INFO:__main__:开始导入 NCLH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NCLH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 339/517 - 处理 NDAQ.US
+INFO:__main__:开始导入 NDAQ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NDAQ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 340/517 - 处理 NDSN.US
+INFO:__main__:开始导入 NDSN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NDSN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 341/517 - 处理 NEE.US
+INFO:__main__:开始导入 NEE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NEE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 342/517 - 处理 NEM.US
+INFO:__main__:开始导入 NEM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NEM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 343/517 - 处理 NFLX.US
+INFO:__main__:开始导入 NFLX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NFLX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 344/517 - 处理 NI.US
+INFO:__main__:开始导入 NI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 345/517 - 处理 NKE.US
+INFO:__main__:开始导入 NKE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: NKE.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:NKE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 346/517 - 处理 NOC.US
+INFO:__main__:开始导入 NOC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: NOC.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:NOC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 347/517 - 处理 NOW.US
+INFO:__main__:开始导入 NOW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NOW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 348/517 - 处理 NRG.US
+INFO:__main__:开始导入 NRG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NRG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 349/517 - 处理 NSC.US
+INFO:__main__:开始导入 NSC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: NSC.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:NSC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 350/517 - 处理 NTAP.US
+INFO:__main__:开始导入 NTAP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NTAP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 351/517 - 处理 NTRS.US
+INFO:__main__:开始导入 NTRS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NTRS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 352/517 - 处理 NUE.US
+INFO:__main__:开始导入 NUE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NUE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 353/517 - 处理 NVDA.US
+INFO:__main__:开始导入 NVDA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NVDA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 354/517 - 处理 NVR.US
+INFO:__main__:开始导入 NVR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: NVR.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:NVR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 355/517 - 处理 NWS.US
+INFO:__main__:开始导入 NWS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NWS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 356/517 - 处理 NWSA.US
+INFO:__main__:开始导入 NWSA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NWSA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 357/517 - 处理 NXPI.US
+INFO:__main__:开始导入 NXPI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:NXPI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 358/517 - 处理 O.US
+INFO:__main__:开始导入 O.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: O.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:O.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 359/517 - 处理 ODFL.US
+INFO:__main__:开始导入 ODFL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ODFL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 360/517 - 处理 OKE.US
+INFO:__main__:开始导入 OKE.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: OKE.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:OKE.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 361/517 - 处理 OMC.US
+INFO:__main__:开始导入 OMC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:OMC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 362/517 - 处理 ON.US
+INFO:__main__:开始导入 ON.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ON.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 363/517 - 处理 ORCL.US
+INFO:__main__:开始导入 ORCL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ORCL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 364/517 - 处理 ORLY.US
+INFO:__main__:开始导入 ORLY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ORLY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 365/517 - 处理 OTIS.US
+INFO:__main__:开始导入 OTIS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: OTIS.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:OTIS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 366/517 - 处理 OXY.US
+INFO:__main__:开始导入 OXY.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: OXY.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:OXY.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 367/517 - 处理 PANW.US
+INFO:__main__:开始导入 PANW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PANW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 368/517 - 处理 PAYC.US
+INFO:__main__:开始导入 PAYC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PAYC.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PAYC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 369/517 - 处理 PAYX.US
+INFO:__main__:开始导入 PAYX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PAYX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 370/517 - 处理 PCAR.US
+INFO:__main__:开始导入 PCAR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PCAR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 371/517 - 处理 PCG.US
+INFO:__main__:开始导入 PCG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PCG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 372/517 - 处理 PDD.US
+INFO:__main__:开始导入 PDD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PDD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 373/517 - 处理 PEG.US
+INFO:__main__:开始导入 PEG.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PEG.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PEG.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 374/517 - 处理 PEP.US
+INFO:__main__:开始导入 PEP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PEP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 375/517 - 处理 PFE.US
+INFO:__main__:开始导入 PFE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PFE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 376/517 - 处理 PFG.US
+INFO:__main__:开始导入 PFG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PFG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 377/517 - 处理 PG.US
+INFO:__main__:开始导入 PG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 378/517 - 处理 PGR.US
+INFO:__main__:开始导入 PGR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PGR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 379/517 - 处理 PH.US
+INFO:__main__:开始导入 PH.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PH.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PH.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 380/517 - 处理 PHM.US
+INFO:__main__:开始导入 PHM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PHM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 381/517 - 处理 PKG.US
+INFO:__main__:开始导入 PKG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PKG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 382/517 - 处理 PLD.US
+INFO:__main__:开始导入 PLD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PLD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 383/517 - 处理 PLTR.US
+INFO:__main__:开始导入 PLTR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PLTR.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PLTR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 384/517 - 处理 PM.US
+INFO:__main__:开始导入 PM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 385/517 - 处理 PNC.US
+INFO:__main__:开始导入 PNC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PNC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 386/517 - 处理 PNR.US
+INFO:__main__:开始导入 PNR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PNR.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PNR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 387/517 - 处理 PNW.US
+INFO:__main__:开始导入 PNW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PNW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 388/517 - 处理 PODD.US
+INFO:__main__:开始导入 PODD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PODD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 389/517 - 处理 POOL.US
+INFO:__main__:开始导入 POOL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:POOL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 390/517 - 处理 PPG.US
+INFO:__main__:开始导入 PPG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PPG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 391/517 - 处理 PPL.US
+INFO:__main__:开始导入 PPL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PPL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 392/517 - 处理 PRU.US
+INFO:__main__:开始导入 PRU.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PRU.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PRU.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 393/517 - 处理 PSA.US
+INFO:__main__:开始导入 PSA.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PSA.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PSA.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 394/517 - 处理 PSKY.US
+INFO:__main__:开始导入 PSKY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 38 条，失败 0 条
+INFO:__main__:PSKY.US 导入完成: 成功 38 条，失败 0 条
+INFO:__main__:进度: 395/517 - 处理 PSX.US
+INFO:__main__:开始导入 PSX.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PSX.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PSX.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 396/517 - 处理 PTC.US
+INFO:__main__:开始导入 PTC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PTC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 397/517 - 处理 PWR.US
+INFO:__main__:开始导入 PWR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: PWR.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:PWR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 398/517 - 处理 PYPL.US
+INFO:__main__:开始导入 PYPL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:PYPL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 399/517 - 处理 QCOM.US
+INFO:__main__:开始导入 QCOM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:QCOM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 400/517 - 处理 RCL.US
+INFO:__main__:开始导入 RCL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:RCL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 401/517 - 处理 REG.US
+INFO:__main__:开始导入 REG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:REG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 402/517 - 处理 REGN.US
+INFO:__main__:开始导入 REGN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:REGN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 403/517 - 处理 RF.US
+INFO:__main__:开始导入 RF.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: RF.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:RF.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 404/517 - 处理 RJF.US
+INFO:__main__:开始导入 RJF.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:RJF.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 405/517 - 处理 RL.US
+INFO:__main__:开始导入 RL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:RL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 406/517 - 处理 RMD.US
+INFO:__main__:开始导入 RMD.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: RMD.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:RMD.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 407/517 - 处理 ROK.US
+INFO:__main__:开始导入 ROK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ROK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 408/517 - 处理 ROL.US
+INFO:__main__:开始导入 ROL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: ROL.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:ROL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 409/517 - 处理 ROP.US
+INFO:__main__:开始导入 ROP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ROP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 410/517 - 处理 ROST.US
+INFO:__main__:开始导入 ROST.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ROST.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 411/517 - 处理 RSG.US
+INFO:__main__:开始导入 RSG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:RSG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 412/517 - 处理 RTX.US
+INFO:__main__:开始导入 RTX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:RTX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 413/517 - 处理 RVTY.US
+INFO:__main__:开始导入 RVTY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:RVTY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 414/517 - 处理 SBAC.US
+INFO:__main__:开始导入 SBAC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SBAC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 415/517 - 处理 SBUX.US
+INFO:__main__:开始导入 SBUX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SBUX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 416/517 - 处理 SCHW.US
+INFO:__main__:开始导入 SCHW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SCHW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 417/517 - 处理 SHOP.US
+INFO:__main__:开始导入 SHOP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SHOP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 418/517 - 处理 SHW.US
+INFO:__main__:开始导入 SHW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SHW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 419/517 - 处理 SJM.US
+INFO:__main__:开始导入 SJM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SJM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 420/517 - 处理 SLB.US
+INFO:__main__:开始导入 SLB.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: SLB.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:SLB.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 421/517 - 处理 SMCI.US
+INFO:__main__:开始导入 SMCI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SMCI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 422/517 - 处理 SNA.US
+INFO:__main__:开始导入 SNA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SNA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 423/517 - 处理 SNPS.US
+INFO:__main__:开始导入 SNPS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SNPS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 424/517 - 处理 SO.US
+INFO:__main__:开始导入 SO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 425/517 - 处理 SOLV.US
+INFO:__main__:开始导入 SOLV.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 377 条，失败 0 条
+INFO:__main__:SOLV.US 导入完成: 成功 377 条，失败 0 条
+INFO:__main__:进度: 426/517 - 处理 SPG.US
+INFO:__main__:开始导入 SPG.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SPG.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 427/517 - 处理 SPGI.US
+INFO:__main__:开始导入 SPGI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SPGI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 428/517 - 处理 SRE.US
+INFO:__main__:开始导入 SRE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SRE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 429/517 - 处理 STE.US
+INFO:__main__:开始导入 STE.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:STE.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 430/517 - 处理 STLD.US
+INFO:__main__:开始导入 STLD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:STLD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 431/517 - 处理 STT.US
+INFO:__main__:开始导入 STT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:STT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 432/517 - 处理 STX.US
+INFO:__main__:开始导入 STX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:STX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 433/517 - 处理 STZ.US
+INFO:__main__:开始导入 STZ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:STZ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 434/517 - 处理 SW.US
+INFO:__main__:开始导入 SW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 310 条，失败 0 条
+INFO:__main__:SW.US 导入完成: 成功 310 条，失败 0 条
+INFO:__main__:进度: 435/517 - 处理 SWK.US
+INFO:__main__:开始导入 SWK.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: SWK.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:SWK.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 436/517 - 处理 SWKS.US
+INFO:__main__:开始导入 SWKS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SWKS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 437/517 - 处理 SYF.US
+INFO:__main__:开始导入 SYF.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SYF.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 438/517 - 处理 SYK.US
+INFO:__main__:开始导入 SYK.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: SYK.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:SYK.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 439/517 - 处理 SYY.US
+INFO:__main__:开始导入 SYY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:SYY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 440/517 - 处理 T.US
+INFO:__main__:开始导入 T.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:T.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 441/517 - 处理 TAP.US
+INFO:__main__:开始导入 TAP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TAP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 442/517 - 处理 TDG.US
+INFO:__main__:开始导入 TDG.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TDG.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TDG.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 443/517 - 处理 TDY.US
+INFO:__main__:开始导入 TDY.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TDY.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TDY.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 444/517 - 处理 TEAM.US
+INFO:__main__:开始导入 TEAM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TEAM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 445/517 - 处理 TECH.US
+INFO:__main__:开始导入 TECH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TECH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 446/517 - 处理 TEL.US
+INFO:__main__:开始导入 TEL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TEL.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TEL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 447/517 - 处理 TER.US
+INFO:__main__:开始导入 TER.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TER.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 448/517 - 处理 TFC.US
+INFO:__main__:开始导入 TFC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TFC.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TFC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 449/517 - 处理 TGT.US
+INFO:__main__:开始导入 TGT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TGT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 450/517 - 处理 TJX.US
+INFO:__main__:开始导入 TJX.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TJX.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TJX.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 451/517 - 处理 TKO.US
+INFO:__main__:开始导入 TKO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 515 条，失败 0 条
+INFO:__main__:TKO.US 导入完成: 成功 515 条，失败 0 条
+INFO:__main__:进度: 452/517 - 处理 TMO.US
+INFO:__main__:开始导入 TMO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TMO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 453/517 - 处理 TMUS.US
+INFO:__main__:开始导入 TMUS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TMUS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 454/517 - 处理 TPL.US
+INFO:__main__:开始导入 TPL.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TPL.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TPL.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 455/517 - 处理 TPR.US
+INFO:__main__:开始导入 TPR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TPR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 456/517 - 处理 TRGP.US
+INFO:__main__:开始导入 TRGP.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TRGP.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TRGP.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 457/517 - 处理 TRI.US
+INFO:__main__:开始导入 TRI.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TRI.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TRI.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 458/517 - 处理 TRMB.US
+INFO:__main__:开始导入 TRMB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TRMB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 459/517 - 处理 TROW.US
+INFO:__main__:开始导入 TROW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TROW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 460/517 - 处理 TRV.US
+INFO:__main__:开始导入 TRV.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TRV.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TRV.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 461/517 - 处理 TSCO.US
+INFO:__main__:开始导入 TSCO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TSCO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 462/517 - 处理 TSLA.US
+INFO:__main__:开始导入 TSLA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TSLA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 463/517 - 处理 TSN.US
+INFO:__main__:开始导入 TSN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TSN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 464/517 - 处理 TT.US
+INFO:__main__:开始导入 TT.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TT.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TT.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 465/517 - 处理 TTD.US
+INFO:__main__:开始导入 TTD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TTD.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 466/517 - 处理 TTWO.US
+INFO:__main__:开始导入 TTWO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TTWO.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 467/517 - 处理 TXN.US
+INFO:__main__:开始导入 TXN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TXN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 468/517 - 处理 TXT.US
+INFO:__main__:开始导入 TXT.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: TXT.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:TXT.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 469/517 - 处理 TYL.US
+INFO:__main__:开始导入 TYL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:TYL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 470/517 - 处理 UAL.US
+INFO:__main__:开始导入 UAL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:UAL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 471/517 - 处理 UBER.US
+INFO:__main__:开始导入 UBER.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: UBER.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:UBER.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 472/517 - 处理 UDR.US
+INFO:__main__:开始导入 UDR.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:UDR.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 473/517 - 处理 UHS.US
+INFO:__main__:开始导入 UHS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:UHS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 474/517 - 处理 ULTA.US
+INFO:__main__:开始导入 ULTA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ULTA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 475/517 - 处理 UNH.US
+INFO:__main__:开始导入 UNH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:UNH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 476/517 - 处理 UNP.US
+INFO:__main__:开始导入 UNP.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:UNP.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 477/517 - 处理 UPS.US
+INFO:__main__:开始导入 UPS.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: UPS.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:UPS.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 478/517 - 处理 URI.US
+INFO:__main__:开始导入 URI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:URI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 479/517 - 处理 USB.US
+INFO:__main__:开始导入 USB.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: USB.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:USB.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 480/517 - 处理 V.US
+INFO:__main__:开始导入 V.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:V.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 481/517 - 处理 VICI.US
+INFO:__main__:开始导入 VICI.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VICI.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 482/517 - 处理 VLO.US
+INFO:__main__:开始导入 VLO.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: VLO.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:VLO.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 483/517 - 处理 VLTO.US
+INFO:__main__:开始导入 VLTO.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 501 条，失败 0 条
+INFO:__main__:VLTO.US 导入完成: 成功 501 条，失败 0 条
+INFO:__main__:进度: 484/517 - 处理 VMC.US
+INFO:__main__:开始导入 VMC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VMC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 485/517 - 处理 VRSK.US
+INFO:__main__:开始导入 VRSK.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VRSK.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 486/517 - 处理 VRSN.US
+INFO:__main__:开始导入 VRSN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VRSN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 487/517 - 处理 VRTX.US
+INFO:__main__:开始导入 VRTX.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VRTX.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 488/517 - 处理 VST.US
+INFO:__main__:开始导入 VST.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VST.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 489/517 - 处理 VTR.US
+INFO:__main__:开始导入 VTR.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: VTR.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:VTR.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 490/517 - 处理 VTRS.US
+INFO:__main__:开始导入 VTRS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VTRS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 491/517 - 处理 VZ.US
+INFO:__main__:开始导入 VZ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:VZ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 492/517 - 处理 WAB.US
+INFO:__main__:开始导入 WAB.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: WAB.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:WAB.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 493/517 - 处理 WAT.US
+INFO:__main__:开始导入 WAT.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WAT.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 494/517 - 处理 WBD.US
+INFO:__main__:开始导入 WBD.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 876 条，失败 0 条
+INFO:__main__:WBD.US 导入完成: 成功 876 条，失败 0 条
+INFO:__main__:进度: 495/517 - 处理 WDAY.US
+INFO:__main__:开始导入 WDAY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WDAY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 496/517 - 处理 WDC.US
+INFO:__main__:开始导入 WDC.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WDC.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 497/517 - 处理 WEC.US
+INFO:__main__:开始导入 WEC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: WEC.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:WEC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 498/517 - 处理 WELL.US
+INFO:__main__:开始导入 WELL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WELL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 499/517 - 处理 WFC.US
+INFO:__main__:开始导入 WFC.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: WFC.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:WFC.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 500/517 - 处理 WM.US
+INFO:__main__:开始导入 WM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 501/517 - 处理 WMB.US
+INFO:__main__:开始导入 WMB.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: WMB.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:WMB.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 502/517 - 处理 WMT.US
+INFO:__main__:开始导入 WMT.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: WMT.US - ['最低价不能高于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:WMT.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 503/517 - 处理 WRB.US
+INFO:__main__:开始导入 WRB.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WRB.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 504/517 - 处理 WSM.US
+INFO:__main__:开始导入 WSM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: WSM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:WSM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 505/517 - 处理 WST.US
+INFO:__main__:开始导入 WST.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WST.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 506/517 - 处理 WTW.US
+INFO:__main__:开始导入 WTW.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WTW.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 507/517 - 处理 WY.US
+INFO:__main__:开始导入 WY.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WY.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 508/517 - 处理 WYNN.US
+INFO:__main__:开始导入 WYNN.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:WYNN.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 509/517 - 处理 XEL.US
+INFO:__main__:开始导入 XEL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:XEL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 510/517 - 处理 XOM.US
+INFO:__main__:开始导入 XOM.US 的K线数据...
+WARNING:src.database.manager:美股日K线数据验证失败，跳过: XOM.US - ['最高价不能低于开盘价或收盘价']
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 999 条，失败 1 条
+INFO:__main__:XOM.US 导入完成: 成功 999 条，失败 1 条
+INFO:__main__:进度: 511/517 - 处理 XYL.US
+INFO:__main__:开始导入 XYL.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:XYL.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 512/517 - 处理 XYZ.US
+INFO:__main__:开始导入 XYZ.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:XYZ.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 513/517 - 处理 YUM.US
+INFO:__main__:开始导入 YUM.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:YUM.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 514/517 - 处理 ZBH.US
+INFO:__main__:开始导入 ZBH.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ZBH.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 515/517 - 处理 ZBRA.US
+INFO:__main__:开始导入 ZBRA.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ZBRA.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 516/517 - 处理 ZS.US
+INFO:__main__:开始导入 ZS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ZS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:进度: 517/517 - 处理 ZTS.US
+INFO:__main__:开始导入 ZTS.US 的K线数据...
+INFO:src.database.manager:批量插入美股日K线数据完成: 成功 1000 条，失败 0 条
+INFO:__main__:ZTS.US 导入完成: 成功 1000 条，失败 0 条
+INFO:__main__:所有美股K线数据导入完成: 总计成功 511188 条，失败 128 条
+INFO:__main__:============================================================
+INFO:__main__:导入结果汇总
+INFO:__main__:============================================================
+INFO:__main__:成功导入: 511188 条K线数据
+INFO:__main__:导入失败: 128 条K线数据
+INFO:__main__:🎉 美股K线数据导入成功！

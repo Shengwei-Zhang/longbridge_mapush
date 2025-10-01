@@ -3,6 +3,7 @@ from dataclasses import dataclass, asdict
 from typing import Optional, Dict, Any, List
 import json
 from datetime import datetime
+from decimal import Decimal
 
 
 @dataclass
@@ -24,13 +25,10 @@ class StockInfo:
     dividend_yield: Optional[str] = None
     stock_derivatives: Optional[List[int]] = None
     board: Optional[str] = None
-    created_at: Optional[str] = None
     updated_at: Optional[str] = None
 
     def __post_init__(self):
         """初始化后处理"""
-        if self.created_at is None:
-            self.created_at = datetime.now().isoformat()
         if self.updated_at is None:
             self.updated_at = datetime.now().isoformat()
 
@@ -62,8 +60,7 @@ class StockInfo:
     def to_sql_values(self) -> tuple:
         """转换为SQL插入/更新用的元组"""
         data = self.to_dict()
-        # 移除created_at和updated_at，这些由数据库自动管理
-        data.pop('created_at', None)
+        # 移除updated_at，这些由数据库自动管理
         data.pop('updated_at', None)
         
         # 按列顺序返回值
@@ -213,8 +210,7 @@ class TradeData:
     def to_sql_values(self) -> tuple:
         """转换为SQL插入/更新用的元组"""
         data = self.to_dict()
-        # 移除created_at和updated_at，这些由数据库自动管理
-        data.pop('created_at', None)
+        # 移除updated_at，这些由数据库自动管理
         data.pop('updated_at', None)
         
         # 按列顺序返回值
@@ -365,4 +361,299 @@ class TradeDataHKFilter(TradeDataFilter):
 
 class TradeDataUSFilter(TradeDataFilter):
     """美股成交数据查询过滤器"""
+    pass
+
+
+@dataclass
+class KlineData:
+    """K线数据模型"""
+    symbol: str
+    period: str  # 时间周期：1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w, 1M
+    timestamp: int
+    date: str  # 日期格式：YYYY-MM-DD HH:MM:SS
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: int
+    turnover: Optional[float] = None
+    trade_session: Optional[int] = None
+    created_at: Optional[str] = None
+
+    def __post_init__(self):
+        """初始化后处理"""
+        if self.created_at is None:
+            self.created_at = datetime.now().isoformat()
+
+    def to_dict(self) -> Dict[str, Any]:
+        """转换为字典格式"""
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> 'KlineData':
+        """从字典创建实例"""
+        return cls(**data)
+
+    def to_sql_values(self) -> tuple:
+        """转换为SQL插入/更新用的元组"""
+        return (
+            self.symbol, self.period, self.timestamp, self.date, self.open, self.high,
+            self.low, self.close, self.volume, self.turnover, self.trade_session
+        )
+
+    def validate(self) -> List[str]:
+        """验证数据有效性，返回错误信息列表"""
+        errors = []
+        
+        if not self.symbol or not self.symbol.strip():
+            errors.append("股票代码不能为空")
+        
+        if not self.period or not self.period.strip():
+            errors.append("时间周期不能为空")
+        
+        if self.timestamp <= 0:
+            errors.append("时间戳必须大于0")
+        
+        if not self.date or not self.date.strip():
+            errors.append("日期不能为空")
+        
+        if self.open <= 0:
+            errors.append("开盘价必须大于0")
+        
+        if self.high <= 0:
+            errors.append("最高价必须大于0")
+        
+        if self.low <= 0:
+            errors.append("最低价必须大于0")
+        
+        if self.close <= 0:
+            errors.append("收盘价必须大于0")
+        
+        if self.volume < 0:
+            errors.append("成交量不能为负数")
+        
+        if self.high < self.low:
+            errors.append("最高价不能低于最低价")
+        
+        if self.high < max(self.open, self.close):
+            errors.append("最高价不能低于开盘价或收盘价")
+        
+        if self.low > min(self.open, self.close):
+            errors.append("最低价不能高于开盘价或收盘价")
+        
+        return errors
+
+    def __str__(self) -> str:
+        """字符串表示"""
+        return f"KlineData(symbol={self.symbol}, period={self.period}, timestamp={self.timestamp})"
+
+    def __repr__(self) -> str:
+        """详细字符串表示"""
+        return (f"KlineData(symbol='{self.symbol}', period='{self.period}', "
+                f"timestamp={self.timestamp}, open={self.open}, high={self.high}, "
+                f"low={self.low}, close={self.close}, volume={self.volume})")
+
+
+@dataclass
+class KlineDataDaily:
+    """日K线数据模型"""
+    symbol: str
+    trade_date: str  # YYYY-MM-DD格式
+    date: str  # 日期格式：YYYY-MM-DD HH:MM:SS
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: int
+    turnover: Optional[float] = None
+    trade_session: Optional[int] = None
+    created_at: Optional[str] = None
+
+    def __post_init__(self):
+        """初始化后处理"""
+        if self.created_at is None:
+            self.created_at = datetime.now().isoformat()
+
+    def to_dict(self) -> Dict[str, Any]:
+        """转换为字典格式"""
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> 'KlineDataDaily':
+        """从字典创建实例"""
+        return cls(**data)
+
+    def to_sql_values(self) -> tuple:
+        """转换为SQL插入/更新用的元组"""
+        return (
+            self.symbol, self.trade_date, self.date, self.open, self.high,
+            self.low, self.close, self.volume, self.turnover, self.trade_session
+        )
+
+    def validate(self) -> List[str]:
+        """验证数据有效性，返回错误信息列表"""
+        errors = []
+        
+        if not self.symbol or not self.symbol.strip():
+            errors.append("股票代码不能为空")
+        
+        if not self.trade_date or not self.trade_date.strip():
+            errors.append("交易日期不能为空")
+        
+        if not self.date or not self.date.strip():
+            errors.append("日期不能为空")
+        
+        # 验证日期格式
+        try:
+            datetime.strptime(self.trade_date, "%Y-%m-%d")
+        except ValueError:
+            errors.append("交易日期格式必须为YYYY-MM-DD")
+        
+        # 验证date字段格式
+        try:
+            datetime.strptime(self.date, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            errors.append("日期格式必须为YYYY-MM-DD HH:MM:SS")
+        
+        if self.open <= 0:
+            errors.append("开盘价必须大于0")
+        
+        if self.high <= 0:
+            errors.append("最高价必须大于0")
+        
+        if self.low <= 0:
+            errors.append("最低价必须大于0")
+        
+        if self.close <= 0:
+            errors.append("收盘价必须大于0")
+        
+        if self.volume < 0:
+            errors.append("成交量不能为负数")
+        
+        if self.high < self.low:
+            errors.append("最高价不能低于最低价")
+        
+        if self.high < max(self.open, self.close):
+            errors.append("最高价不能低于开盘价或收盘价")
+        
+        if self.low > min(self.open, self.close):
+            errors.append("最低价不能高于开盘价或收盘价")
+        
+        return errors
+
+    def __str__(self) -> str:
+        """字符串表示"""
+        return f"KlineDataDaily(symbol={self.symbol}, trade_date={self.trade_date})"
+
+    def __repr__(self) -> str:
+        """详细字符串表示"""
+        return (f"KlineDataDaily(symbol='{self.symbol}', trade_date='{self.trade_date}', "
+                f"open={self.open}, high={self.high}, low={self.low}, "
+                f"close={self.close}, volume={self.volume})")
+
+
+@dataclass
+class KlineDataFilter:
+    """K线数据查询过滤器"""
+    symbol: Optional[str] = None
+    period: Optional[str] = None
+    start_timestamp: Optional[int] = None
+    end_timestamp: Optional[int] = None
+    limit: Optional[int] = None
+    offset: Optional[int] = None
+    order_by: str = "timestamp DESC"
+
+    def to_where_clause(self) -> tuple:
+        """转换为WHERE子句"""
+        conditions = []
+        params = []
+        
+        if self.symbol:
+            conditions.append("symbol = ?")
+            params.append(self.symbol)
+        
+        if self.period:
+            conditions.append("period = ?")
+            params.append(self.period)
+        
+        if self.start_timestamp:
+            conditions.append("timestamp >= ?")
+            params.append(self.start_timestamp)
+        
+        if self.end_timestamp:
+            conditions.append("timestamp <= ?")
+            params.append(self.end_timestamp)
+        
+        where_clause = " AND ".join(conditions) if conditions else "1=1"
+        return where_clause, params
+
+
+@dataclass
+class KlineDataDailyFilter:
+    """日K线数据查询过滤器"""
+    symbol: Optional[str] = None
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    limit: Optional[int] = None
+    offset: Optional[int] = None
+    order_by: str = "trade_date DESC"
+
+    def to_where_clause(self) -> tuple:
+        """转换为WHERE子句"""
+        conditions = []
+        params = []
+        
+        if self.symbol:
+            conditions.append("symbol = ?")
+            params.append(self.symbol)
+        
+        if self.start_date:
+            conditions.append("trade_date >= ?")
+            params.append(self.start_date)
+        
+        if self.end_date:
+            conditions.append("trade_date <= ?")
+            params.append(self.end_date)
+        
+        where_clause = " AND ".join(conditions) if conditions else "1=1"
+        return where_clause, params
+
+
+@dataclass
+class KlineDataDailyHK(KlineDataDaily):
+    """港股日K线数据模型"""
+    
+    def __str__(self) -> str:
+        """字符串表示"""
+        return f"KlineDataDailyHK(symbol={self.symbol}, trade_date={self.trade_date})"
+
+    def __repr__(self) -> str:
+        """详细字符串表示"""
+        return (f"KlineDataDailyHK(symbol='{self.symbol}', trade_date='{self.trade_date}', "
+                f"open={self.open}, high={self.high}, low={self.low}, "
+                f"close={self.close}, volume={self.volume})")
+
+
+@dataclass
+class KlineDataDailyUS(KlineDataDaily):
+    """美股日K线数据模型"""
+    
+    def __str__(self) -> str:
+        """字符串表示"""
+        return f"KlineDataDailyUS(symbol={self.symbol}, trade_date={self.trade_date})"
+
+    def __repr__(self) -> str:
+        """详细字符串表示"""
+        return (f"KlineDataDailyUS(symbol='{self.symbol}', trade_date='{self.trade_date}', "
+                f"open={self.open}, high={self.high}, low={self.low}, "
+                f"close={self.close}, volume={self.volume})")
+
+
+class KlineDataDailyHKFilter(KlineDataDailyFilter):
+    """港股日K线数据查询过滤器"""
+    pass
+
+
+class KlineDataDailyUSFilter(KlineDataDailyFilter):
+    """美股日K线数据查询过滤器"""
     pass

@@ -24,6 +24,12 @@ def parse_args():
     run_parser.add_argument('--no-sync-db', 
                            action='store_true',
                            help='不同步数据到数据库')
+    run_parser.add_argument('--date', 
+                           type=str,
+                           help='指定交易日期 (格式: YYYY-MM-DD，如: 2025-09-30)')
+    
+    # 更新股票基本信息
+    stocks_update_parser = subparsers.add_parser('stocks_update', help='更新股票基本信息')
     
     # 数据库管理
     db_parser = subparsers.add_parser('db', help='数据库管理')
@@ -46,6 +52,10 @@ def process_args():
         sync_to_db = not args.no_sync_db
         return test_symbols, sync_to_db
     
+    elif args.command == 'stocks_update':
+        # 处理股票信息更新命令
+        return 'stocks_update', None
+    
     elif args.command == 'db':
         # 处理数据库命令
         # 重新构建数据库命令的参数
@@ -57,5 +67,6 @@ def process_args():
     else:
         # 默认显示帮助
         print("使用 'python -m src.cli run' 运行股票筛选")
+        print("使用 'python -m src.cli stocks_update' 更新股票基本信息")
         print("使用 'python -m src.cli db --help' 查看数据库管理命令")
         return None, None

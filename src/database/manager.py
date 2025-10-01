@@ -9,7 +9,7 @@ from datetime import datetime
 import logging
 
 from .config import DATABASE_CONFIG, TABLES, INDEXES, get_backup_path, BACKUP_CONFIG
-from .models import StockInfo, StockInfoFilter, TradeData, TradeDataFilter, TradeDataHK, TradeDataUS, TradeDataHKFilter, TradeDataUSFilter
+from .models import StockInfo, StockInfoFilter, TradeData, TradeDataFilter, TradeDataHK, TradeDataUS, TradeDataHKFilter, TradeDataUSFilter, KlineData, KlineDataDaily, KlineDataFilter, KlineDataDailyFilter, KlineDataDailyHK, KlineDataDailyUS, KlineDataDailyHKFilter, KlineDataDailyUSFilter
 
 # 配置日志
 logging.basicConfig(level=logging.INFO)
@@ -57,8 +57,8 @@ class DatabaseManager:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
-                # 创建stock_info表
-                stock_table_config = TABLES["stock_info"]
+                # 创建stocks_info表
+                stock_table_config = TABLES["stocks_info"]
                 stock_columns_sql = ", ".join([
                     f"{col} {definition}" 
                     for col, definition in stock_table_config["columns"].items()
@@ -73,7 +73,7 @@ class DatabaseManager:
                 """
                 
                 cursor.execute(create_stock_table_sql)
-                logger.info("创建stock_info表成功")
+                logger.info("创建stocks_info表成功")
                 
                 # 创建trade_data表
                 trade_table_config = TABLES["trade_data"]
@@ -154,7 +154,7 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 
                 # 检查是否已存在
-                cursor.execute("SELECT symbol FROM stock_info WHERE symbol = ?", (stock.symbol,))
+                cursor.execute("SELECT symbol FROM stocks_info WHERE symbol = ?", (stock.symbol,))
                 if cursor.fetchone():
                     logger.warning(f"股票 {stock.symbol} 已存在，将更新")
                     return self.update_stock(stock)
@@ -170,7 +170,7 @@ class DatabaseManager:
                 columns_str = ", ".join(columns)
                 
                 sql = f"""
-                INSERT INTO stock_info ({columns_str}, created_at, updated_at)
+                INSERT INTO stocks_info ({columns_str}, created_at, updated_at)
                 VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
                 """
                 
@@ -204,7 +204,7 @@ class DatabaseManager:
                 columns_str = ", ".join(columns)
                 
                 sql = f"""
-                INSERT OR REPLACE INTO stock_info ({columns_str}, created_at, updated_at)
+                INSERT OR REPLACE INTO stocks_info ({columns_str}, created_at, updated_at)
                 VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
                 """
                 
@@ -248,7 +248,7 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 
                 # 检查是否存在
-                cursor.execute("SELECT symbol FROM stock_info WHERE symbol = ?", (stock.symbol,))
+                cursor.execute("SELECT symbol FROM stocks_info WHERE symbol = ?", (stock.symbol,))
                 if not cursor.fetchone():
                     logger.warning(f"股票 {stock.symbol} 不存在，将插入")
                     return self.insert_stock(stock)
@@ -262,7 +262,7 @@ class DatabaseManager:
                 
                 set_clause = ", ".join([f"{col} = ?" for col in columns])
                 sql = f"""
-                UPDATE stock_info 
+                UPDATE stocks_info 
                 SET {set_clause}, updated_at = CURRENT_TIMESTAMP
                 WHERE symbol = ?
                 """
@@ -286,7 +286,7 @@ class DatabaseManager:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
-                sql = "SELECT * FROM stock_info WHERE symbol = ?"
+                sql = "SELECT * FROM stocks_info WHERE symbol = ?"
                 cursor.execute(sql, (symbol,))
                 row = cursor.fetchone()
                 
@@ -310,7 +310,7 @@ class DatabaseManager:
                 where_clause, params = filter_obj.to_sql_where()
                 limit_clause = filter_obj.to_sql_limit()
                 
-                sql = f"SELECT * FROM stock_info WHERE {where_clause} ORDER BY symbol{limit_clause}"
+                sql = f"SELECT * FROM stocks_info WHERE {where_clause} ORDER BY symbol{limit_clause}"
                 cursor.execute(sql, params)
                 rows = cursor.fetchall()
                 
@@ -326,7 +326,7 @@ class DatabaseManager:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
-                cursor.execute("DELETE FROM stock_info WHERE symbol = ?", (symbol,))
+                cursor.execute("DELETE FROM stocks_info WHERE symbol = ?", (symbol,))
                 conn.commit()
                 
                 if cursor.rowcount > 0:
@@ -347,11 +347,11 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 
                 if filter_obj is None:
-                    sql = "SELECT COUNT(*) FROM stock_info"
+                    sql = "SELECT COUNT(*) FROM stocks_info"
                     cursor.execute(sql)
                 else:
                     where_clause, params = filter_obj.to_sql_where()
-                    sql = f"SELECT COUNT(*) FROM stock_info WHERE {where_clause}"
+                    sql = f"SELECT COUNT(*) FROM stocks_info WHERE {where_clause}"
                     cursor.execute(sql, params)
                 
                 return cursor.fetchone()[0]
@@ -419,8 +419,8 @@ class DatabaseManager:
                 cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
                 tables = [row[0] for row in cursor.fetchall()]
                 
-                # 获取stock_info表统计信息
-                cursor.execute("SELECT COUNT(*) FROM stock_info")
+                # 获取stocks_info表统计信息
+                cursor.execute("SELECT COUNT(*) FROM stocks_info")
                 stock_count = cursor.fetchone()[0]
                 
                 # 获取数据库文件大小
@@ -766,6 +766,7 @@ class DatabaseManager:
         """批量插入港股成交数据，返回成功和失败的数量"""
         success_count = 0
         fail_count = 0
+        skip_count = 0
         
         try:
             with self.get_connection() as conn:
@@ -780,7 +781,7 @@ class DatabaseManager:
                 columns_str = ", ".join(columns)
                 
                 sql = f"""
-                INSERT OR REPLACE INTO trade_data_hk ({columns_str}, created_at, updated_at)
+                INSERT INTO trade_data_hk ({columns_str}, created_at, updated_at)
                 VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
                 """
                 
@@ -793,6 +794,16 @@ class DatabaseManager:
                             fail_count += 1
                             continue
                         
+                        # 检查数据是否已存在
+                        check_sql = "SELECT COUNT(*) FROM trade_data_hk WHERE symbol = ? AND trade_date = ?"
+                        cursor.execute(check_sql, (trade_data.symbol, trade_data.trade_date))
+                        exists = cursor.fetchone()[0] > 0
+                        
+                        if exists:
+                            logger.info(f"港股 {trade_data.symbol} 在 {trade_data.trade_date} 的数据已存在，跳过插入")
+                            skip_count += 1
+                            continue
+                        
                         values = trade_data.to_sql_values()
                         cursor.execute(sql, values)
                         success_count += 1
@@ -802,7 +813,7 @@ class DatabaseManager:
                         fail_count += 1
                 
                 conn.commit()
-                logger.info(f"批量插入港股成交数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                logger.info(f"批量插入港股成交数据完成: 成功 {success_count} 条，跳过 {skip_count} 条，失败 {fail_count} 条")
                 
         except Exception as e:
             logger.error(f"批量插入港股成交数据失败: {e}")
@@ -926,6 +937,7 @@ class DatabaseManager:
         """批量插入美股成交数据，返回成功和失败的数量"""
         success_count = 0
         fail_count = 0
+        skip_count = 0
         
         try:
             with self.get_connection() as conn:
@@ -940,7 +952,7 @@ class DatabaseManager:
                 columns_str = ", ".join(columns)
                 
                 sql = f"""
-                INSERT OR REPLACE INTO trade_data_us ({columns_str}, created_at, updated_at)
+                INSERT INTO trade_data_us ({columns_str}, created_at, updated_at)
                 VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
                 """
                 
@@ -953,6 +965,16 @@ class DatabaseManager:
                             fail_count += 1
                             continue
                         
+                        # 检查数据是否已存在
+                        check_sql = "SELECT COUNT(*) FROM trade_data_us WHERE symbol = ? AND trade_date = ?"
+                        cursor.execute(check_sql, (trade_data.symbol, trade_data.trade_date))
+                        exists = cursor.fetchone()[0] > 0
+                        
+                        if exists:
+                            logger.info(f"美股 {trade_data.symbol} 在 {trade_data.trade_date} 的数据已存在，跳过插入")
+                            skip_count += 1
+                            continue
+                        
                         values = trade_data.to_sql_values()
                         cursor.execute(sql, values)
                         success_count += 1
@@ -962,7 +984,7 @@ class DatabaseManager:
                         fail_count += 1
                 
                 conn.commit()
-                logger.info(f"批量插入美股成交数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                logger.info(f"批量插入美股成交数据完成: 成功 {success_count} 条，跳过 {skip_count} 条，失败 {fail_count} 条")
                 
         except Exception as e:
             logger.error(f"批量插入美股成交数据失败: {e}")
@@ -1122,4 +1144,648 @@ class DatabaseManager:
                 
         except Exception as e:
             logger.error(f"更新美股成交数据失败: {e}")
+            return False
+
+    # ========== K线数据管理方法 ==========
+    
+    def insert_kline_data(self, kline_data: KlineData) -> bool:
+        """插入K线数据"""
+        try:
+            # 验证数据
+            errors = kline_data.validate()
+            if errors:
+                logger.error(f"K线数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 使用INSERT OR REPLACE来处理重复数据
+                cursor.execute("""
+                    INSERT OR REPLACE INTO kline_data 
+                    (symbol, period, timestamp, date, open, high, low, close, volume, turnover, trade_session)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, kline_data.to_sql_values())
+                
+                conn.commit()
+                logger.info(f"成功插入K线数据: {kline_data.symbol} - {kline_data.period} - {kline_data.timestamp}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"插入K线数据失败: {e}")
+            return False
+    
+    def insert_kline_data_batch(self, kline_data_list: List[KlineData]) -> Tuple[int, int]:
+        """批量插入K线数据"""
+        success_count = 0
+        fail_count = 0
+        
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                for kline_data in kline_data_list:
+                    try:
+                        # 验证数据
+                        errors = kline_data.validate()
+                        if errors:
+                            logger.warning(f"K线数据验证失败，跳过: {kline_data.symbol} - {errors}")
+                            fail_count += 1
+                            continue
+                        
+                        cursor.execute("""
+                            INSERT OR REPLACE INTO kline_data 
+                            (symbol, period, timestamp, date, open, high, low, close, volume, turnover, trade_session)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, kline_data.to_sql_values())
+                        
+                        success_count += 1
+                        
+                    except Exception as e:
+                        logger.warning(f"插入K线数据失败: {kline_data.symbol} - {e}")
+                        fail_count += 1
+                        continue
+                
+                conn.commit()
+                logger.info(f"批量插入K线数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                
+        except Exception as e:
+            logger.error(f"批量插入K线数据失败: {e}")
+            fail_count += len(kline_data_list)
+            success_count = 0
+        
+        return success_count, fail_count
+    
+    def get_kline_data(self, symbol: str, period: str, timestamp: int) -> Optional[KlineData]:
+        """获取指定K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data 
+                    WHERE symbol = ? AND period = ? AND timestamp = ?
+                """, (symbol, period, timestamp))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineData.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取K线数据失败: {e}")
+            return None
+    
+    def get_kline_data_list(self, filter_obj: KlineDataFilter) -> List[KlineData]:
+        """按条件查询K线数据列表"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                where_clause, params = filter_obj.to_where_clause()
+                
+                # 构建查询语句
+                query = f"""
+                    SELECT * FROM kline_data 
+                    WHERE {where_clause}
+                    ORDER BY {filter_obj.order_by}
+                """
+                
+                if filter_obj.limit:
+                    query += f" LIMIT {filter_obj.limit}"
+                
+                if filter_obj.offset:
+                    query += f" OFFSET {filter_obj.offset}"
+                
+                cursor.execute(query, params)
+                rows = cursor.fetchall()
+                
+                return [KlineData.from_dict(dict(row)) for row in rows]
+                
+        except Exception as e:
+            logger.error(f"查询K线数据列表失败: {e}")
+            return []
+    
+    def get_latest_kline_data(self, symbol: str, period: str) -> Optional[KlineData]:
+        """获取最新的K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data 
+                    WHERE symbol = ? AND period = ?
+                    ORDER BY timestamp DESC
+                    LIMIT 1
+                """, (symbol, period))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineData.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取最新K线数据失败: {e}")
+            return None
+    
+    def delete_kline_data(self, symbol: str, period: str, timestamp: int) -> bool:
+        """删除K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    DELETE FROM kline_data 
+                    WHERE symbol = ? AND period = ? AND timestamp = ?
+                """, (symbol, period, timestamp))
+                
+                conn.commit()
+                logger.info(f"成功删除K线数据: {symbol} - {period} - {timestamp}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"删除K线数据失败: {e}")
+            return False
+    
+    # ========== 日K线数据管理方法 ==========
+    
+    def insert_kline_daily_data(self, kline_daily: KlineDataDaily) -> bool:
+        """插入日K线数据"""
+        try:
+            # 验证数据
+            errors = kline_daily.validate()
+            if errors:
+                logger.error(f"日K线数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 使用INSERT OR REPLACE来处理重复数据
+                cursor.execute("""
+                    INSERT OR REPLACE INTO kline_data_daily 
+                    (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, kline_daily.to_sql_values())
+                
+                conn.commit()
+                logger.info(f"成功插入日K线数据: {kline_daily.symbol} - {kline_daily.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"插入日K线数据失败: {e}")
+            return False
+    
+    def insert_kline_daily_data_batch(self, kline_daily_list: List[KlineDataDaily]) -> Tuple[int, int]:
+        """批量插入日K线数据"""
+        success_count = 0
+        fail_count = 0
+        
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                for kline_daily in kline_daily_list:
+                    try:
+                        # 验证数据
+                        errors = kline_daily.validate()
+                        if errors:
+                            logger.warning(f"日K线数据验证失败，跳过: {kline_daily.symbol} - {errors}")
+                            fail_count += 1
+                            continue
+                        
+                        cursor.execute("""
+                            INSERT OR REPLACE INTO kline_data_daily 
+                            (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, kline_daily.to_sql_values())
+                        
+                        success_count += 1
+                        
+                    except Exception as e:
+                        logger.warning(f"插入日K线数据失败: {kline_daily.symbol} - {e}")
+                        fail_count += 1
+                        continue
+                
+                conn.commit()
+                logger.info(f"批量插入日K线数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                
+        except Exception as e:
+            logger.error(f"批量插入日K线数据失败: {e}")
+            fail_count += len(kline_daily_list)
+            success_count = 0
+        
+        return success_count, fail_count
+    
+    def get_kline_daily_data(self, symbol: str, trade_date: str) -> Optional[KlineDataDaily]:
+        """获取指定日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data_daily 
+                    WHERE symbol = ? AND trade_date = ?
+                """, (symbol, trade_date))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineDataDaily.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取日K线数据失败: {e}")
+            return None
+    
+    def get_kline_daily_data_list(self, filter_obj: KlineDataDailyFilter) -> List[KlineDataDaily]:
+        """按条件查询日K线数据列表"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                where_clause, params = filter_obj.to_where_clause()
+                
+                # 构建查询语句
+                query = f"""
+                    SELECT * FROM kline_data_daily 
+                    WHERE {where_clause}
+                    ORDER BY {filter_obj.order_by}
+                """
+                
+                if filter_obj.limit:
+                    query += f" LIMIT {filter_obj.limit}"
+                
+                if filter_obj.offset:
+                    query += f" OFFSET {filter_obj.offset}"
+                
+                cursor.execute(query, params)
+                rows = cursor.fetchall()
+                
+                return [KlineDataDaily.from_dict(dict(row)) for row in rows]
+                
+        except Exception as e:
+            logger.error(f"查询日K线数据列表失败: {e}")
+            return []
+    
+    def get_latest_kline_daily_data(self, symbol: str) -> Optional[KlineDataDaily]:
+        """获取最新的日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data_daily 
+                    WHERE symbol = ?
+                    ORDER BY trade_date DESC
+                    LIMIT 1
+                """, (symbol,))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineDataDaily.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取最新日K线数据失败: {e}")
+            return None
+    
+    def delete_kline_daily_data(self, symbol: str, trade_date: str) -> bool:
+        """删除日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    DELETE FROM kline_data_daily 
+                    WHERE symbol = ? AND trade_date = ?
+                """, (symbol, trade_date))
+                
+                conn.commit()
+                logger.info(f"成功删除日K线数据: {symbol} - {trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"删除日K线数据失败: {e}")
+            return False
+    
+    # ========== 港股日K线数据管理方法 ==========
+    
+    def insert_kline_data_daily_hk(self, kline_daily_hk: KlineDataDailyHK) -> bool:
+        """插入港股日K线数据"""
+        try:
+            # 验证数据
+            errors = kline_daily_hk.validate()
+            if errors:
+                logger.error(f"港股日K线数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 使用INSERT OR REPLACE来处理重复数据
+                cursor.execute("""
+                    INSERT OR REPLACE INTO kline_data_daily_hk 
+                    (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, kline_daily_hk.to_sql_values())
+                
+                conn.commit()
+                logger.info(f"成功插入港股日K线数据: {kline_daily_hk.symbol} - {kline_daily_hk.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"插入港股日K线数据失败: {e}")
+            return False
+    
+    def insert_kline_data_daily_hk_batch(self, kline_daily_hk_list: List[KlineDataDailyHK]) -> Tuple[int, int]:
+        """批量插入港股日K线数据"""
+        success_count = 0
+        fail_count = 0
+        
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                for kline_daily_hk in kline_daily_hk_list:
+                    try:
+                        # 验证数据
+                        errors = kline_daily_hk.validate()
+                        if errors:
+                            logger.warning(f"港股日K线数据验证失败，跳过: {kline_daily_hk.symbol} - {errors}")
+                            fail_count += 1
+                            continue
+                        
+                        cursor.execute("""
+                            INSERT OR REPLACE INTO kline_data_daily_hk 
+                            (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, kline_daily_hk.to_sql_values())
+                        
+                        success_count += 1
+                        
+                    except Exception as e:
+                        logger.warning(f"插入港股日K线数据失败: {kline_daily_hk.symbol} - {e}")
+                        fail_count += 1
+                        continue
+                
+                conn.commit()
+                logger.info(f"批量插入港股日K线数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                
+        except Exception as e:
+            logger.error(f"批量插入港股日K线数据失败: {e}")
+            fail_count += len(kline_daily_hk_list)
+            success_count = 0
+        
+        return success_count, fail_count
+    
+    def get_kline_data_daily_hk(self, symbol: str, trade_date: str) -> Optional[KlineDataDailyHK]:
+        """获取指定港股日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data_daily_hk 
+                    WHERE symbol = ? AND trade_date = ?
+                """, (symbol, trade_date))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineDataDailyHK.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取港股日K线数据失败: {e}")
+            return None
+    
+    def get_kline_data_daily_hk_list(self, filter_obj: KlineDataDailyHKFilter) -> List[KlineDataDailyHK]:
+        """按条件查询港股日K线数据列表"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                where_clause, params = filter_obj.to_where_clause()
+                
+                # 构建查询语句
+                query = f"""
+                    SELECT * FROM kline_data_daily_hk 
+                    WHERE {where_clause}
+                    ORDER BY {filter_obj.order_by}
+                """
+                
+                if filter_obj.limit:
+                    query += f" LIMIT {filter_obj.limit}"
+                
+                if filter_obj.offset:
+                    query += f" OFFSET {filter_obj.offset}"
+                
+                cursor.execute(query, params)
+                rows = cursor.fetchall()
+                
+                return [KlineDataDailyHK.from_dict(dict(row)) for row in rows]
+                
+        except Exception as e:
+            logger.error(f"查询港股日K线数据列表失败: {e}")
+            return []
+    
+    def get_latest_kline_data_daily_hk(self, symbol: str) -> Optional[KlineDataDailyHK]:
+        """获取最新的港股日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data_daily_hk 
+                    WHERE symbol = ?
+                    ORDER BY trade_date DESC
+                    LIMIT 1
+                """, (symbol,))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineDataDailyHK.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取最新港股日K线数据失败: {e}")
+            return None
+    
+    def delete_kline_data_daily_hk(self, symbol: str, trade_date: str) -> bool:
+        """删除港股日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    DELETE FROM kline_data_daily_hk 
+                    WHERE symbol = ? AND trade_date = ?
+                """, (symbol, trade_date))
+                
+                conn.commit()
+                logger.info(f"成功删除港股日K线数据: {symbol} - {trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"删除港股日K线数据失败: {e}")
+            return False
+    
+    # ========== 美股日K线数据管理方法 ==========
+    
+    def insert_kline_data_daily_us(self, kline_daily_us: KlineDataDailyUS) -> bool:
+        """插入美股日K线数据"""
+        try:
+            # 验证数据
+            errors = kline_daily_us.validate()
+            if errors:
+                logger.error(f"美股日K线数据验证失败: {errors}")
+                return False
+            
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 使用INSERT OR REPLACE来处理重复数据
+                cursor.execute("""
+                    INSERT OR REPLACE INTO kline_data_daily_us 
+                    (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, kline_daily_us.to_sql_values())
+                
+                conn.commit()
+                logger.info(f"成功插入美股日K线数据: {kline_daily_us.symbol} - {kline_daily_us.trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"插入美股日K线数据失败: {e}")
+            return False
+    
+    def insert_kline_data_daily_us_batch(self, kline_daily_us_list: List[KlineDataDailyUS]) -> Tuple[int, int]:
+        """批量插入美股日K线数据"""
+        success_count = 0
+        fail_count = 0
+        
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                for kline_daily_us in kline_daily_us_list:
+                    try:
+                        # 验证数据
+                        errors = kline_daily_us.validate()
+                        if errors:
+                            logger.warning(f"美股日K线数据验证失败，跳过: {kline_daily_us.symbol} - {errors}")
+                            fail_count += 1
+                            continue
+                        
+                        cursor.execute("""
+                            INSERT OR REPLACE INTO kline_data_daily_us 
+                            (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, kline_daily_us.to_sql_values())
+                        
+                        success_count += 1
+                        
+                    except Exception as e:
+                        logger.warning(f"插入美股日K线数据失败: {kline_daily_us.symbol} - {e}")
+                        fail_count += 1
+                        continue
+                
+                conn.commit()
+                logger.info(f"批量插入美股日K线数据完成: 成功 {success_count} 条，失败 {fail_count} 条")
+                
+        except Exception as e:
+            logger.error(f"批量插入美股日K线数据失败: {e}")
+            fail_count += len(kline_daily_us_list)
+            success_count = 0
+        
+        return success_count, fail_count
+    
+    def get_kline_data_daily_us(self, symbol: str, trade_date: str) -> Optional[KlineDataDailyUS]:
+        """获取指定美股日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data_daily_us 
+                    WHERE symbol = ? AND trade_date = ?
+                """, (symbol, trade_date))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineDataDailyUS.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取美股日K线数据失败: {e}")
+            return None
+    
+    def get_kline_data_daily_us_list(self, filter_obj: KlineDataDailyUSFilter) -> List[KlineDataDailyUS]:
+        """按条件查询美股日K线数据列表"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                where_clause, params = filter_obj.to_where_clause()
+                
+                # 构建查询语句
+                query = f"""
+                    SELECT * FROM kline_data_daily_us 
+                    WHERE {where_clause}
+                    ORDER BY {filter_obj.order_by}
+                """
+                
+                if filter_obj.limit:
+                    query += f" LIMIT {filter_obj.limit}"
+                
+                if filter_obj.offset:
+                    query += f" OFFSET {filter_obj.offset}"
+                
+                cursor.execute(query, params)
+                rows = cursor.fetchall()
+                
+                return [KlineDataDailyUS.from_dict(dict(row)) for row in rows]
+                
+        except Exception as e:
+            logger.error(f"查询美股日K线数据列表失败: {e}")
+            return []
+    
+    def get_latest_kline_data_daily_us(self, symbol: str) -> Optional[KlineDataDailyUS]:
+        """获取最新的美股日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    SELECT * FROM kline_data_daily_us 
+                    WHERE symbol = ?
+                    ORDER BY trade_date DESC
+                    LIMIT 1
+                """, (symbol,))
+                
+                row = cursor.fetchone()
+                if row:
+                    return KlineDataDailyUS.from_dict(dict(row))
+                return None
+                
+        except Exception as e:
+            logger.error(f"获取最新美股日K线数据失败: {e}")
+            return None
+    
+    def delete_kline_data_daily_us(self, symbol: str, trade_date: str) -> bool:
+        """删除美股日K线数据"""
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                cursor.execute("""
+                    DELETE FROM kline_data_daily_us 
+                    WHERE symbol = ? AND trade_date = ?
+                """, (symbol, trade_date))
+                
+                conn.commit()
+                logger.info(f"成功删除美股日K线数据: {symbol} - {trade_date}")
+                return True
+                
+        except Exception as e:
+            logger.error(f"删除美股日K线数据失败: {e}")
             return False
