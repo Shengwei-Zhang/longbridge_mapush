@@ -237,6 +237,11 @@ class DatabaseMigration:
                 "version": 13,
                 "description": "创建港股和美股日K线数据表",
                 "function": self._create_hk_us_kline_tables
+            },
+            {
+                "version": 14,
+                "description": "创建stocks_static_info表",
+                "function": self._create_stocks_static_info_table
             }
         ]
     
@@ -576,6 +581,57 @@ class DatabaseMigration:
                 
         except Exception as e:
             logger.error(f"重置数据库失败: {e}")
+            return False
+
+    def _create_stocks_static_info_table(self, db_manager):
+        """创建stocks_static_info表"""
+        try:
+            with db_manager.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 创建stocks_static_info表
+                create_table_sql = """
+                CREATE TABLE IF NOT EXISTS stocks_static_info (
+                    symbol TEXT PRIMARY KEY NOT NULL,
+                    name_cn TEXT,
+                    name_en TEXT,
+                    name_hk TEXT,
+                    exchange TEXT,
+                    currency TEXT CHECK(currency IN ('CNY', 'USD', 'SGD', 'HKD')),
+                    lot_size INTEGER,
+                    total_shares INTEGER,
+                    circulating_shares INTEGER,
+                    hk_shares INTEGER,
+                    eps TEXT,
+                    eps_ttm TEXT,
+                    bps TEXT,
+                    dividend_yield TEXT,
+                    stock_derivatives TEXT,  -- JSON数组格式存储衍生品类型
+                    board TEXT,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+                
+                cursor.execute(create_table_sql)
+                
+                # 创建索引
+                indexes = [
+                    "CREATE INDEX IF NOT EXISTS idx_stocks_static_info_exchange ON stocks_static_info(exchange)",
+                    "CREATE INDEX IF NOT EXISTS idx_stocks_static_info_currency ON stocks_static_info(currency)",
+                    "CREATE INDEX IF NOT EXISTS idx_stocks_static_info_board ON stocks_static_info(board)",
+                    "CREATE INDEX IF NOT EXISTS idx_stocks_static_info_name_cn ON stocks_static_info(name_cn)",
+                    "CREATE INDEX IF NOT EXISTS idx_stocks_static_info_name_en ON stocks_static_info(name_en)"
+                ]
+                
+                for index_sql in indexes:
+                    cursor.execute(index_sql)
+                
+                logger.info("stocks_static_info表创建成功")
+                return True
+                
+        except Exception as e:
+            logger.error(f"创建stocks_static_info表失败: {e}")
             return False
 
 

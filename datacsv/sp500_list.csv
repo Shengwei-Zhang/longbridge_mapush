@@ -1,0 +1,504 @@
+﻿number,Symbol,Security,GICS Sector,GICS Sub-Industry,Headquarters Location,Date added,CIK,Founded
+1,APP.US,AppLovin,Information Technology,Application Software,"Palo Alto, California",2025/9/22,1751008,2012
+2,EME.US,Emcor,Industrials,Construction & Engineering,"Norwalk, Connecticut",2025/9/22,105634,1994
+3,HOOD.US,Robinhood Markets,Financials,Investment Banking & Brokerage,"Menlo Park, California",2025/9/22,1783879,2013
+4,IBKR.US,Interactive Brokers,Financials,Investment Banking & Brokerage,"Greenwich, Connecticut",2025/8/28,1381197,1977
+5,XYZ.US,"Block, Inc.",Financials,Transaction & Payment Processing Services,none,2025/7/23,1512673,2009
+6,TTD.US,Trade Desk (The),Communication Services,Advertising,"Ventura, California",2025/7/18,1671933,2009
+7,DDOG.US,Datadog,Information Technology,Application Software,"New York City, New York",2025/7/9,1561550,2010
+8,COIN.US,Coinbase,Financials,Financial Exchanges & Data,"New York City, New York",2025/5/19,1679788,2012
+9,DASH.US,DoorDash,Consumer Discretionary,Specialized Consumer Services,"San Francisco, California",2025/3/24,1792789,2012
+10,EXE.US,Expand Energy,Energy,Oil & Gas Exploration & Production,"Oklahoma City, Oklahoma",2025/3/24,895126,1989
+11,TKO.US,TKO Group Holdings,Communication Services,Movies & Entertainment,"New York City, New York",2025/3/24,1973266,2023
+12,WSM.US,"Williams-Sonoma, Inc.",Consumer Discretionary,Homefurnishing Retail,"San Francisco, California",2025/3/24,719955,1956
+13,APO.US,Apollo Global Management,Financials,Asset Management & Custody Banks,"New York City, New York",2024/12/23,1858681,1990
+14,LII.US,Lennox International,Industrials,Building Products,"Richardson, Texas",2024/12/23,1069202,1895
+15,WDAY.US,"Workday, Inc.",Information Technology,Application Software,"Pleasanton, California",2024/12/23,1327811,2005
+16,TPL.US,Texas Pacific Land Corporation,Energy,Oil & Gas Exploration & Production,"Dallas, Texas",2024/11/26,1811074,1888
+17,DELL.US,Dell Technologies,Information Technology,"Technology Hardware, Storage & Peripherals","Round Rock, Texas",2024/9/23,1571996,2016
+18,ERIE.US,Erie Indemnity,Financials,Insurance Brokers,"Erie, Pennsylvania",2024/9/23,922621,1925
+19,PLTR.US,Palantir Technologies,Information Technology,Application Software,"Denver, Colorado",2024/9/23,1321655,2003
+20,SW.US,Smurfit Westrock,Materials,Paper & Plastic Packaging Products & Materials,"Dublin, Ireland",2024/7/8,2005951,1934
+21,CRWD.US,CrowdStrike,Information Technology,Systems Software,"Austin, Texas",2024/6/24,1535527,2011
+22,GDDY.US,GoDaddy,Information Technology,Internet Services & Infrastructure,"Tempe, Arizona",2024/6/24,1609711,1997
+23,KKR.US,KKR & Co.,Financials,Asset Management & Custody Banks,"New York City, New York",2024/6/24,1404912,1976
+24,VST.US,Vistra Corp.,Utilities,Electric Utilities,"Irving, Texas",2024/5/8,1692819,2016
+25,GEV.US,GE Vernova,Industrials,Heavy Electrical Equipment,"Cambridge, Massachusetts",2024/4/2,1996810,2024
+26,SOLV.US,Solventum,Health Care,Health Care Technology,"Saint Paul, Minnesota",2024/4/1,1964738,2023
+27,DECK.US,Deckers Brands,Consumer Discretionary,Footwear,"Goleta, California",2024/3/18,910521,1973
+28,SMCI.US,Supermicro,Information Technology,"Technology Hardware, Storage & Peripherals","San Jose, California",2024/3/18,1375365,1993
+29,BLDR.US,Builders FirstSource,Industrials,Building Products,"Irving, Texas",2023/12/18,1316835,1998
+30,JBL.US,Jabil,Information Technology,Electronic Manufacturing Services,"St. Petersburg, Florida",2023/12/18,898293,1966
+31,UBER.US,Uber,Industrials,Passenger Ground Transportation,"San Francisco, California",2023/12/18,1543151,2009
+32,HUBB.US,Hubbell Incorporated,Industrials,Industrial Machinery & Supplies & Components,"Shelton, Connecticut",2023/10/18,48898,1888
+33,LULU.US,Lululemon Athletica,Consumer Discretionary,"Apparel, Accessories & Luxury Goods","Vancouver, Canada",2023/10/18,1397187,1998
+34,VLTO.US,Veralto,Industrials,Environmental & Facilities Services,"Waltham, Massachusetts",2023/10/2,1967680,2023
+35,ABNB.US,Airbnb,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","San Francisco, California",2023/9/18,1559720,2008
+36,BX.US,Blackstone Inc.,Financials,Asset Management & Custody Banks,"New York City, New York",2023/9/18,1393818,1985
+37,KVUE.US,Kenvue,Consumer Staples,Personal Care Products,"Skillman, New Jersey",2023/8/25,1944048,2022 (Johnson & Johnson spinoff)
+38,PANW.US,Palo Alto Networks,Information Technology,Systems Software,"Santa Clara, California",2023/6/20,1327567,2005
+39,AXON.US,Axon Enterprise,Industrials,Aerospace & Defense,"Scottsdale, Arizona",2023/5/4,1069183,1993
+40,FICO.US,Fair Isaac,Information Technology,Application Software,"Bozeman, Montana",2023/3/20,814547,1956
+41,BG.US,Bunge Global,Consumer Staples,Agricultural Products & Services,"Chesterfield, Missouri",2023/3/15,1996862,1818
+42,PODD.US,Insulet Corporation,Health Care,Health Care Equipment,"Acton, Massachusetts",2023/3/15,1145197,2000
+43,GEHC.US,GE HealthCare,Health Care,Health Care Equipment,"Chicago, Illinois",2023/1/4,1932393,1994
+44,STLD.US,Steel Dynamics,Materials,Steel,"Fort Wayne, Indiana",2022/12/22,1022671,1993
+45,FSLR.US,First Solar,Information Technology,Semiconductors,"Tempe, Arizona",2022/12/19,1274494,1999
+46,ACGL.US,Arch Capital Group,Financials,Property & Casualty Insurance,"Hamilton, Bermuda",2022/11/1,947484,1995
+47,TRGP.US,Targa Resources,Energy,Oil & Gas Storage & Transportation,"Houston, Texas",2022/10/12,1389170,2005
+48,EQT.US,EQT Corporation,Energy,Oil & Gas Exploration & Production,"Pittsburgh, Pennsylvania",2022/10/3,33213,1888
+49,PCG.US,PG&E Corporation,Utilities,Multi-Utilities,"Oakland, California",2022/10/3,1004980,1905
+50,CSGP.US,CoStar Group,Real Estate,Real Estate Services,"Washington, D.C.",2022/9/19,1057352,1987
+51,INVH.US,Invitation Homes,Real Estate,Single-Family Residential REITs,"Dallas, Texas",2022/9/19,1687229,2012
+52,KDP.US,Keurig Dr Pepper,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,"Burlington, Massachusetts",2022/6/21,1418135,1981
+53,ON.US,ON Semiconductor,Information Technology,Semiconductors,"Phoenix, Arizona",2022/6/21,1097864,1999
+54,VICI.US,Vici Properties,Real Estate,Hotel & Resort REITs,"New York City, New York",2022/6/8,1705696,2017
+55,WBD.US,Warner Bros. Discovery,Communication Services,Broadcasting,"New York City, New York",2022/4/11,1437107,2022 (Warner Bros. 1923)
+56,CPT.US,Camden Property Trust,Real Estate,Multi-Family Residential REITs,"Houston, Texas",2022/4/4,906345,1981
+57,MOH.US,Molina Healthcare,Health Care,Managed Health Care,"Long Beach, California",2022/3/2,1179929,1980
+58,NDSN.US,Nordson Corporation,Industrials,Industrial Machinery & Supplies & Components,"Westlake, Ohio",2022/2/15,72331,1935
+59,CEG.US,Constellation Energy,Utilities,Electric Utilities,"Baltimore, Maryland",2022/2/2,1868275,1999
+60,FDS.US,FactSet,Financials,Financial Exchanges & Data,"Norwalk, Connecticut",2021/12/20,1013237,1978
+61,EPAM.US,EPAM Systems,Information Technology,IT Consulting & Other Services,"Newtown, Pennsylvania",2021/12/14,1352010,1993
+62,BRO.US,Brown & Brown,Financials,Insurance Brokers,"Daytona Beach, Florida",2021/9/20,79282,1939
+63,DAY.US,Dayforce,Industrials,Human Resource & Employment Services,"Minneapolis, Minnesota",2021/9/20,1725057,1992
+64,MTCH.US,Match Group,Communication Services,Interactive Media & Services,"Dallas, Texas",2021/9/20,891103,1986
+65,TECH.US,Bio-Techne,Health Care,Life Sciences Tools & Services,"Minneapolis, Minnesota",2021/8/30,842023,1976
+66,MRNA.US,Moderna,Health Care,Biotechnology,"Cambridge, Massachusetts",2021/7/21,1682852,2010
+67,CRL.US,Charles River Laboratories,Health Care,Life Sciences Tools & Services,"Wilmington, Massachusetts",2021/5/14,1100682,1947
+68,PTC.US,PTC Inc.,Information Technology,Application Software,"Boston, Massachusetts",2021/4/20,857005,1985
+69,GNRC.US,Generac,Industrials,Electrical Components & Equipment,"Waukesha, Wisconsin",2021/3/22,1474735,1959
+70,NXPI.US,NXP Semiconductors,Information Technology,Semiconductors,"Eindhoven, Netherlands",2021/3/22,1413447,1953
+71,MPWR.US,Monolithic Power Systems,Information Technology,Semiconductors,"Kirkland, Washington",2021/2/12,1280452,1997
+72,TRMB.US,Trimble Inc.,Information Technology,Electronic Equipment & Instruments,"Westminster, Colorado",2021/1/21,864749,1978
+73,TSLA.US,"Tesla, Inc.",Consumer Discretionary,Automobile Manufacturers,"Austin, Texas",2020/12/21,1318605,2003
+74,POOL.US,Pool Corporation,Consumer Discretionary,Distributors,"Covington, Louisiana",2020/10/7,945841,1993
+75,TER.US,Teradyne,Information Technology,Semiconductor Materials & Equipment,"North Reading, Massachusetts",2020/9/21,97210,1960
+76,TDY.US,Teledyne Technologies,Information Technology,Electronic Equipment & Instruments,"Thousand Oaks, California",2020/6/22,1094285,1960
+77,TYL.US,Tyler Technologies,Information Technology,Application Software,"Plano, Texas",2020/6/22,860731,1966
+78,WST.US,West Pharmaceutical Services,Health Care,Health Care Supplies,"Exton, Pennsylvania",2020/5/22,105770,1923
+79,DXCM.US,Dexcom,Health Care,Health Care Equipment,"San Diego, California",2020/5/12,1093557,1999
+80,DPZ.US,Domino's,Consumer Discretionary,Restaurants,"Ann Arbor, Michigan",2020/5/12,1286681,1960
+81,CARR.US,Carrier Global,Industrials,Building Products,"Palm Beach Gardens, Florida",2020/4/3,1783180,"2020 (1915, United Technologies spinoff)"
+82,OTIS.US,Otis Worldwide,Industrials,Industrial Machinery & Supplies & Components,"Farmington, Connecticut",2020/4/3,1781335,"2020 (1853, United Technologies spinoff)"
+83,IR.US,Ingersoll Rand,Industrials,Industrial Machinery & Supplies & Components,"Davidson, North Carolina",2020/3/3,1699150,1859
+84,PAYC.US,Paycom,Industrials,Human Resource & Employment Services,"Oklahoma City, Oklahoma",2020/1/28,1590955,1998
+85,LYV.US,Live Nation Entertainment,Communication Services,Movies & Entertainment,"Beverly Hills, California",2019/12/23,1335258,2010
+86,STE.US,Steris,Health Care,Health Care Equipment,"Dublin, Ireland",2019/12/23,1757898,1985
+87,ZBRA.US,Zebra Technologies,Information Technology,Electronic Equipment & Instruments,"Lincolnshire, Illinois",2019/12/23,877212,1969
+88,ODFL.US,Old Dominion,Industrials,Cargo Ground Transportation,"Thomasville, North Carolina",2019/12/9,878927,1934
+89,WRB.US,W. R. Berkley Corporation,Financials,Property & Casualty Insurance,"Greenwich, Connecticut",2019/12/5,11544,1967
+90,NOW.US,ServiceNow,Information Technology,Systems Software,"Santa Clara, California",2019/11/21,1373715,2003
+91,LVS.US,Las Vegas Sands,Consumer Discretionary,Casinos & Gaming,"Las Vegas, Nevada",2019/10/3,1300514,1988
+92,NVR.US,"NVR, Inc.",Consumer Discretionary,Homebuilding,"Reston, Virginia",2019/9/26,906163,1980
+93,CDW.US,CDW Corporation,Information Technology,Technology Distributors,"Vernon Hills, Illinois",2019/9/23,1402057,1984
+94,IEX.US,IDEX Corporation,Industrials,Industrial Machinery & Supplies & Components,"Northbrook, Illinois",2019/8/9,832101,1988
+95,LDOS.US,Leidos,Industrials,Diversified Support Services,"Reston, Virginia",2019/8/9,1336920,1969
+96,TROW.US,T. Rowe Price,Financials,Asset Management & Custody Banks,"Baltimore, Maryland",2019/7/29,1113169,1937
+97,TMUS.US,T-Mobile US,Communication Services,Wireless Telecommunication Services,"Bellevue, Washington",2019/7/15,1283699,1994
+98,AMCR.US,Amcor,Materials,Paper & Plastic Packaging Products & Materials,"Warmley, Bristol, United Kingdom",2019/6/7,1748790,2019 (1860)
+99,CTVA.US,Corteva,Materials,Fertilizers & Agricultural Chemicals,"Indianapolis, Indiana",2019/6/3,1755672,2019
+100,DD.US,DuPont,Materials,Specialty Chemicals,"Wilmington, Delaware",2019/6/3,1666700,2017 (1802)
+101,DOW.US,Dow Inc.,Materials,Commodity Chemicals,"Midland, Michigan",2019/4/1,1751788,2019 (1897)
+102,FOXA.US,Fox Corporation (Class A),Communication Services,Broadcasting,"New York City, New York",2019/3/19,1754301,2019
+103,FOX.US,Fox Corporation (Class B),Communication Services,Broadcasting,"New York City, New York",2019/3/19,1754301,2019
+104,WAB.US,Wabtec,Industrials,Construction Machinery & Heavy Transportation Equipment,"Pittsburgh, Pennsylvania",2019/2/27,943452,1999 (1869)
+105,ATO.US,Atmos Energy,Utilities,Gas Utilities,"Dallas, Texas",2019/2/15,731802,1906
+106,FANG.US,Diamondback Energy,Energy,Oil & Gas Exploration & Production,"Midland, Texas",2018/12/3,1539838,2007
+107,LW.US,Lamb Weston,Consumer Staples,Packaged Foods & Meats,"Eagle, Idaho",2018/12/3,1679273,2016 (1950)
+108,JKHY.US,Jack Henry & Associates,Financials,Transaction & Payment Processing Services,"Monett, Missouri",2018/11/13,779152,1976
+109,KEYS.US,Keysight Technologies,Information Technology,Electronic Equipment & Instruments,"Santa Rosa, California",2018/11/6,1601046,2014 (1939)
+110,FTNT.US,Fortinet,Information Technology,Systems Software,"Sunnyvale, California",2018/10/11,1262039,2000
+111,ROL.US,"Rollins, Inc.",Industrials,Environmental & Facilities Services,"Atlanta, Georgia",2018/10/1,84839,1948
+112,ANET.US,Arista Networks,Information Technology,Communications Equipment,"Santa Clara, California",2018/8/28,1596532,2004
+113,CPRT.US,Copart,Industrials,Diversified Support Services,"Dallas, Texas",2018/7/2,900075,1982
+114,CPAY.US,Corpay,Financials,Transaction & Payment Processing Services,"Atlanta, Georgia",2018/6/20,1175454,2000
+115,BR.US,Broadridge Financial Solutions,Industrials,Data Processing & Outsourced Services,"Lake Success, New York",2018/6/18,1383312,1962
+116,EVRG.US,Evergy,Utilities,Electric Utilities,"Kansas City, Missouri",2018/6/5,1711269,1909
+117,MSCI.US,MSCI Inc.,Financials,Financial Exchanges & Data,"New York City, New York",2018/4/4,1408198,1969
+118,TTWO.US,Take-Two Interactive,Communication Services,Interactive Home Entertainment,"New York City, New York",2018/3/19,946581,1993
+119,HII.US,Huntington Ingalls Industries,Industrials,Aerospace & Defense,"Newport News, Virginia",2018/1/3,1501585,2011
+120,NCLH.US,Norwegian Cruise Line Holdings,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","Miami, Florida",2017/10/13,1513761,2011 (1966)
+121,CDNS.US,Cadence Design Systems,Information Technology,Application Software,"San Jose, California",2017/9/18,813672,1988
+122,SBAC.US,SBA Communications,Real Estate,Telecom Tower REITs,"Boca Raton, Florida",2017/9/1,1034054,1989
+123,IQV.US,IQVIA,Health Care,Life Sciences Tools & Services,"Durham, North Carolina",2017/8/29,1478242,1982
+124,AOS.US,A. O. Smith,Industrials,Building Products,"Milwaukee, Wisconsin",2017/7/26,91142,1916
+125,MGM.US,MGM Resorts,Consumer Discretionary,Casinos & Gaming,"Paradise, Nevada",2017/7/26,789570,1986
+126,PKG.US,Packaging Corporation of America,Materials,Paper & Plastic Packaging Products & Materials,"Lake Forest, Illinois",2017/7/26,75677,1959
+127,RMD.US,ResMed,Health Care,Health Care Equipment,"San Diego, California",2017/7/26,943819,1989
+128,BKR.US,Baker Hughes,Energy,Oil & Gas Equipment & Services,"Houston, Texas",2017/7/7,1701605,2017
+129,ALGN.US,Align Technology,Health Care,Health Care Supplies,"Tempe, Arizona",2017/6/19,1097149,1997
+130,EG.US,Everest Group,Financials,Reinsurance,"Hamilton, Bermuda",2017/6/19,1095073,1973
+131,HLT.US,Hilton Worldwide,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","Tysons Corner, Virginia",2017/6/19,1585689,1919
+132,IT.US,Gartner,Information Technology,IT Consulting & Other Services,"Stamford, Connecticut",2017/4/5,749251,1979
+133,AMD.US,Advanced Micro Devices,Information Technology,Semiconductors,"Santa Clara, California",2017/3/20,2488,1969
+134,ARE.US,Alexandria Real Estate Equities,Real Estate,Office REITs,"Pasadena, California",2017/3/20,1035443,1994
+135,RJF.US,Raymond James Financial,Financials,Investment Banking & Brokerage,"St. Petersburg, Florida",2017/3/20,720005,1962
+136,SRE.US,Sempra,Utilities,Multi-Utilities,"San Diego, California",2017/3/17,1032208,1998
+137,SNPS.US,Synopsys,Information Technology,Application Software,"Sunnyvale, California",2017/3/16,883241,1986
+138,REG.US,Regency Centers,Real Estate,Retail REITs,"Jacksonville, Florida",2017/3/2,910606,1963
+139,CBOE.US,Cboe Global Markets,Financials,Financial Exchanges & Data,"Chicago, Illinois",2017/3/1,1374310,1973
+140,INCY.US,Incyte,Health Care,Biotechnology,"Wilmington, Delaware",2017/2/28,879169,1991
+141,IDXX.US,Idexx Laboratories,Health Care,Health Care Equipment,"Westbrook, Maine",2017/1/5,874716,1983
+142,MAA.US,Mid-America Apartment Communities,Real Estate,Multi-Family Residential REITs,"Memphis, Tennessee",2016/12/2,912595,1977
+143,D.US,Dominion Energy,Utilities,Multi-Utilities,"Richmond, Virginia",2016/11/30,715957,1983
+144,HWM.US,Howmet Aerospace,Industrials,Aerospace & Defense,"Pittsburgh, Pennsylvania",2016/10/21,4281,1888
+145,COO.US,Cooper Companies (The),Health Care,Health Care Supplies,"San Ramon, California",2016/9/23,711404,1958
+146,CHTR.US,Charter Communications,Communication Services,Cable & Satellite,"Stamford, Connecticut",2016/9/8,1091667,1993
+147,MTD.US,Mettler Toledo,Health Care,Life Sciences Tools & Services,"Columbus, Ohio",2016/9/6,1037646,1945
+148,ALB.US,Albemarle Corporation,Materials,Specialty Chemicals,"Charlotte, North Carolina",2016/7/1,915913,1994
+149,LNT.US,Alliant Energy,Utilities,Electric Utilities,"Madison, Wisconsin",2016/7/1,352541,1917
+150,FTV.US,Fortive,Industrials,Industrial Machinery & Supplies & Components,"Everett, Washington",2016/7/1,1659166,2016
+151,TDG.US,TransDigm Group,Industrials,Aerospace & Defense,"Cleveland, Ohio",2016/6/3,1260221,1993
+152,AJG.US,Arthur J. Gallagher & Co.,Financials,Insurance Brokers,"Rolling Meadows, Illinois",2016/5/31,354190,1927
+153,LKQ.US,LKQ Corporation,Consumer Discretionary,Distributors,"Nashville, Tennessee",2016/5/23,1065696,1998
+154,DLR.US,Digital Realty,Real Estate,Data Center REITs,"Austin, Texas",2016/5/18,1297996,2004
+155,GPN.US,Global Payments,Financials,Transaction & Payment Processing Services,"Atlanta, Georgia",2016/4/25,1123360,2000
+156,ULTA.US,Ulta Beauty,Consumer Discretionary,Other Specialty Retail,"Bolingbrook, Illinois",2016/4/18,1403568,1990
+157,CNC.US,Centene Corporation,Health Care,Managed Health Care,"St. Louis, Missouri",2016/3/30,1071739,1984
+158,HOLX.US,Hologic,Health Care,Health Care Equipment,"Marlborough, Massachusetts",2016/3/30,859737,1985
+159,UDR.US,"UDR, Inc.",Real Estate,Multi-Family Residential REITs,"Highlands Ranch, Colorado",2016/3/7,74208,1972
+160,AWK.US,American Water Works,Utilities,Water Utilities,"Camden, New Jersey",2016/3/4,1410636,1886
+161,FRT.US,Federal Realty Investment Trust,Real Estate,Retail REITs,"Rockville, Maryland",2016/2/1,34903,1962
+162,CFG.US,Citizens Financial Group,Financials,Regional Banks,"Providence, Rhode Island",2016/1/29,759944,1828
+163,EXR.US,Extra Space Storage,Real Estate,Self-Storage REITs,"Salt Lake City, Utah",2016/1/19,1289490,1977
+164,WTW.US,Willis Towers Watson,Financials,Insurance Brokers,"London, United Kingdom",2016/1/5,1140536,2016
+165,CHD.US,Church & Dwight,Consumer Staples,Household Products,"Ewing, New Jersey",2015/12/29,313927,1847
+166,SYF.US,Synchrony Financial,Financials,Consumer Finance,"Stamford, Connecticut",2015/11/18,1601712,2003
+167,HPE.US,Hewlett Packard Enterprise,Information Technology,"Technology Hardware, Storage & Peripherals","Houston, Texas",2015/11/2,1645590,2015
+168,VRSK.US,Verisk Analytics,Industrials,Research & Consulting Services,"Jersey City, New Jersey",2015/10/8,1442145,1971
+169,NWS.US,News Corp (Class B),Communication Services,Publishing,"New York City, New York",2015/9/18,1564708,2013 (News Corporation 1980)
+170,UAL.US,United Airlines Holdings,Industrials,Passenger Airlines,"Chicago, Illinois",2015/9/3,100517,1967
+171,PYPL.US,PayPal,Financials,Transaction & Payment Processing Services,"San Jose, California",2015/7/20,1633917,1998
+172,KHC.US,Kraft Heinz,Consumer Staples,Packaged Foods & Meats,"Chicago, Illinois; Pittsburgh, Pennsylvania",2015/7/6,1637459,2015 (1869)
+173,JBHT.US,J.B. Hunt,Industrials,Cargo Ground Transportation,"Lowell, Arkansas",2015/7/1,728535,1961
+174,O.US,Realty Income,Real Estate,Retail REITs,"San Diego, California",2015/4/7,726728,1969
+175,EQIX.US,Equinix,Real Estate,Data Center REITs,"Redwood City, California",2015/3/20,1101239,1998
+176,HSIC.US,Henry Schein,Health Care,Health Care Distributors,"Melville, New York",2015/3/17,1000228,1932
+177,SWKS.US,Skyworks Solutions,Information Technology,Semiconductors,"Irvine, California",2015/3/12,4127,2002
+178,HCA.US,HCA Healthcare,Health Care,Health Care Facilities,"Nashville, Tennessee",2015/1/27,860730,1968
+179,RCL.US,Royal Caribbean Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","Miami, Florida",2014/12/5,884887,1997
+180,URI.US,United Rentals,Industrials,Trading Companies & Distributors,"Stamford, Connecticut",2014/9/20,1067701,1997
+181,UHS.US,Universal Health Services,Health Care,Health Care Facilities,"King of Prussia, Pennsylvania",2014/9/20,352915,1979
+182,MLM.US,Martin Marietta Materials,Materials,Construction Materials,"Raleigh, North Carolina",2014/7/2,916076,1993
+183,AVGO.US,Broadcom,Information Technology,Semiconductors,"Palo Alto, California",2014/5/8,1730168,1961
+184,GOOGL.US,Alphabet Inc. (Class A),Communication Services,Interactive Media & Services,"Mountain View, California",2014/4/3,1652044,1998
+185,ESS.US,Essex Property Trust,Real Estate,Multi-Family Residential REITs,"San Mateo, California",2014/4/2,920522,1971
+186,TSCO.US,Tractor Supply,Consumer Discretionary,Other Specialty Retail,"Brentwood, Tennessee",2014/1/24,916365,1938
+187,META.US,Meta Platforms,Communication Services,Interactive Media & Services,"Menlo Park, California",2013/12/23,1326801,2004
+188,MHK.US,Mohawk Industries,Consumer Discretionary,Home Furnishings,"Calhoun, Georgia",2013/12/23,851968,1878
+189,ALLE.US,Allegion,Industrials,Building Products,"Dublin, Ireland",2013/12/2,1579241,1908
+190,AME.US,Ametek,Industrials,Electrical Components & Equipment,"Berwyn, Pennsylvania",2013/9/23,1037868,1930
+191,VRTX.US,Vertex Pharmaceuticals,Health Care,Biotechnology,"Boston, Massachusetts",2013/9/23,875320,1989
+192,DAL.US,Delta Air Lines,Industrials,Passenger Airlines,"Atlanta, Georgia",2013/9/11,27904,1929
+193,NWSA.US,News Corp (Class A),Communication Services,Publishing,"New York City, New York",2013/8/1,1564708,2013 (News Corporation 1980)
+194,ZTS.US,Zoetis,Health Care,Pharmaceuticals,"Parsippany, New Jersey",2013/6/21,1555280,1952
+195,GM.US,General Motors,Consumer Discretionary,Automobile Manufacturers,"Detroit, Michigan",2013/6/6,1467858,1908
+196,REGN.US,Regeneron Pharmaceuticals,Health Care,Biotechnology,"Tarrytown, New York",2013/5/1,872589,1988
+197,ABBV.US,AbbVie,Health Care,Biotechnology,"North Chicago, Illinois",2012/12/31,1551152,2013 (1888)
+198,APTV.US,Aptiv,Consumer Discretionary,Automotive Parts & Equipment,"Dublin, Ireland",2012/12/24,1521332,1994
+199,GRMN.US,Garmin,Consumer Discretionary,Consumer Electronics,"Schaffhausen, Switzerland",2012/12/12,1121788,1989
+200,HUM.US,Humana,Health Care,Managed Health Care,"Louisville, Kentucky",2012/12/10,49071,1961
+201,DG.US,Dollar General,Consumer Staples,Consumer Staples Merchandise Retail,"Goodlettsville, Tennessee",2012/12/3,29534,1939
+202,MDLZ.US,Mondelez International,Consumer Staples,Packaged Foods & Meats,"Chicago, Illinois",2012/10/2,1103982,2012
+203,PNR.US,Pentair,Industrials,Industrial Machinery & Supplies & Components,"Worsley, United Kingdom",2012/10/1,77360,1966
+204,LYB.US,LyondellBasell,Materials,Specialty Chemicals,"Rotterdam, Netherlands",2012/9/5,1489393,2007
+205,STX.US,Seagate Technology,Information Technology,"Technology Hardware, Storage & Peripherals","Dublin, Ireland",2012/7/2,1137789,1979
+206,LRCX.US,Lam Research,Information Technology,Semiconductor Materials & Equipment,"Fremont, California",2012/6/29,707549,1980
+207,MNST.US,Monster Beverage,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,"Corona, California",2012/6/28,865752,2012 (1935)
+208,KMI.US,Kinder Morgan,Energy,Oil & Gas Storage & Transportation,"Houston, Texas",2012/5/25,1506307,1997
+209,PSX.US,Phillips 66,Energy,Oil & Gas Refining & Marketing,"Houston, Texas",2012/5/1,1534701,2012 (1917)
+210,CCI.US,Crown Castle,Real Estate,Telecom Tower REITs,"Houston, Texas",2012/3/14,1051470,1994
+211,DLTR.US,Dollar Tree,Consumer Staples,Consumer Staples Merchandise Retail,"Chesapeake, Virginia",2011/12/19,935703,1986
+212,XYL.US,Xylem Inc.,Industrials,Industrial Machinery & Supplies & Components,"White Plains, New York",2011/11/1,1524472,2011
+213,TEL.US,TE Connectivity,Information Technology,Electronic Manufacturing Services,"Galway, Ireland",2011/10/17,1385157,2007
+214,MOS.US,Mosaic Company (The),Materials,Fertilizers & Agricultural Chemicals,"Tampa, Florida",2011/9/26,1285785,2004 (1865 / 1909)
+215,ACN.US,Accenture,Information Technology,IT Consulting & Other Services,"Dublin, Ireland",2011/7/6,1467373,1989
+216,FCX.US,Freeport-McMoRan,Materials,Copper,"Phoenix, Arizona",2011/7/1,831259,1912
+217,MPC.US,Marathon Petroleum,Energy,Oil & Gas Refining & Marketing,"Findlay, Ohio",2011/7/1,1510295,2009 (1887)
+218,CMG.US,Chipotle Mexican Grill,Consumer Discretionary,Restaurants,"Newport Beach, California",2011/4/28,1058090,1993
+219,BLK.US,BlackRock,Financials,Asset Management & Custody Banks,"New York City, New York",2011/4/4,2012383,1988
+220,EW.US,Edwards Lifesciences,Health Care,Health Care Equipment,"Irvine, California",2011/4/1,1099800,1958
+221,FFIV.US,"F5, Inc.",Information Technology,Communications Equipment,"Seattle, Washington",2010/12/20,1048695,1996
+222,NFLX.US,Netflix,Communication Services,Movies & Entertainment,"Los Gatos, California",2010/12/20,1065280,1997
+223,TT.US,Trane Technologies,Industrials,Building Products,"Dublin, Ireland",2010/11/17,1466258,1871
+224,JCI.US,Johnson Controls,Industrials,Building Products,"Cork, Ireland",2010/8/27,833444,1885
+225,CB.US,Chubb Limited,Financials,Property & Casualty Insurance,"Zurich, Switzerland",2010/7/15,896159,1985
+226,KMX.US,CarMax,Consumer Discretionary,Automotive Retail,"Richmond, Virginia",2010/6/28,1170010,1993
+227,OKE.US,Oneok,Energy,Oil & Gas Storage & Transportation,"Tulsa, Oklahoma",2010/3/15,1039684,1906
+228,BRK.B.US,Berkshire Hathaway,Financials,Multi-Sector Holdings,"Omaha, Nebraska",2010/2/16,1067983,1839
+229,NRG.US,NRG Energy,Utilities,Independent Power Producers & Energy Traders,"Houston, Texas",2010/1/29,1013871,1992
+230,ROP.US,Roper Technologies,Information Technology,Electronic Equipment & Instruments,"Sarasota, Florida",2009/12/23,882835,1981
+231,ROST.US,Ross Stores,Consumer Discretionary,Apparel Retail,"Dublin, California",2009/12/21,745732,1982
+232,V.US,Visa Inc.,Financials,Transaction & Payment Processing Services,"San Francisco, California",2009/12/21,1403161,1958
+233,BKNG.US,Booking Holdings,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","Norwalk, Connecticut",2009/11/6,1075531,1996
+234,ES.US,Eversource Energy,Utilities,Electric Utilities,"Hartford, Connecticut",2009/7/24,72741,1966
+235,PWR.US,Quanta Services,Industrials,Construction & Engineering,"Houston, Texas",2009/7/1,1050915,1997
+236,WDC.US,Western Digital,Information Technology,"Technology Hardware, Storage & Peripherals","San Jose, California",2009/7/1,106040,1970
+237,ORLY.US,O’Reilly Automotive,Consumer Discretionary,Automotive Retail,"Springfield, Missouri",2009/3/27,898173,1957
+238,HRL.US,Hormel Foods,Consumer Staples,Packaged Foods & Meats,"Austin, Minnesota",2009/3/4,48465,1891
+239,VTR.US,Ventas,Real Estate,Health Care REITs,"Chicago, Illinois",2009/3/4,740260,1998
+240,WELL.US,Welltower,Real Estate,Health Care REITs,"Toledo, Ohio",2009/1/30,766704,1970
+241,IRM.US,Iron Mountain,Real Estate,Other Specialized REITs,"Portsmouth, New Hampshire",2009/1/6,1020569,1951
+242,RSG.US,Republic Services,Industrials,Environmental & Facilities Services,"Phoenix, Arizona",2008/12/5,1060391,1998 (1981)
+243,WYNN.US,Wynn Resorts,Consumer Discretionary,Casinos & Gaming,"Paradise, Nevada",2008/11/14,1174922,2002
+244,SJM.US,J.M. Smucker Company (The),Consumer Staples,Packaged Foods & Meats,"Orrville, Ohio",2008/11/6,91419,1897
+245,WEC.US,WEC Energy Group,Utilities,Electric Utilities,"Milwaukee, Wisconsin",2008/10/31,783325,1896
+246,NDAQ.US,"Nasdaq, Inc.",Financials,Financial Exchanges & Data,"New York City, New York",2008/10/22,1120193,1971
+247,APH.US,Amphenol,Information Technology,Electronic Components,"Wallingford, Connecticut",2008/9/30,820313,1932
+248,LHX.US,L3Harris,Industrials,Aerospace & Defense,"Melbourne, Florida",2008/9/22,202058,"2019 (L3 1997, Harris 1895)"
+249,FAST.US,Fastenal,Industrials,Trading Companies & Distributors,"Winona, Minnesota",2008/9/15,815556,1967
+250,CRM.US,Salesforce,Information Technology,Application Software,"San Francisco, California",2008/9/15,1108524,1999
+251,CF.US,CF Industries,Materials,Fertilizers & Agricultural Chemicals,"Deerfield, Illinois",2008/8/27,1324404,1946
+252,IVZ.US,Invesco,Financials,Asset Management & Custody Banks,"Atlanta, Georgia",2008/8/21,914208,1935
+253,DVA.US,DaVita,Health Care,Health Care Services,"Denver, Colorado",2008/7/31,927066,1979
+254,MA.US,Mastercard,Financials,Transaction & Payment Processing Services,"Harrison, New York",2008/7/18,1141391,1966
+255,CTRA.US,Coterra,Energy,Oil & Gas Exploration & Production,"Houston, Texas",2008/6/23,858470,2021 (1989)
+256,ISRG.US,Intuitive Surgical,Health Care,Health Care Equipment,"Sunnyvale, California",2008/6/2,1035267,1995
+257,DOC.US,Healthpeak Properties,Real Estate,Health Care REITs,"Denver, Colorado",2008/3/31,765880,1985
+258,PM.US,Philip Morris International,Consumer Staples,Tobacco,"New York City, New York",2008/3/31,1413329,2008 (1847)
+259,AMT.US,American Tower,Real Estate,Telecom Tower REITs,"Boston, Massachusetts",2007/11/19,1053507,1995
+260,J.US,Jacobs Solutions,Industrials,Construction & Engineering,"Dallas, Texas",2007/10/26,52988,1947
+261,EXPD.US,Expeditors International,Industrials,Air Freight & Logistics,"Seattle, Washington",2007/10/10,746515,1979
+262,EXPE.US,Expedia Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","Seattle, Washington",2007/10/2,1324424,1996
+263,ICE.US,Intercontinental Exchange,Financials,Financial Exchanges & Data,"Atlanta, Georgia",2007/9/26,1571949,2000
+264,MCHP.US,Microchip Technology,Information Technology,Semiconductors,"Chandler, Arizona",2007/9/7,827054,1989
+265,AKAM.US,Akamai Technologies,Information Technology,Internet Services & Infrastructure,"Cambridge, Massachusetts",2007/7/12,1086222,1998
+266,AIZ.US,Assurant,Financials,Multi-line Insurance,"Atlanta, Georgia",2007/4/10,1267238,1892
+267,HST.US,Host Hotels & Resorts,Real Estate,Hotel & Resort REITs,"Bethesda, Maryland",2007/3/20,1070750,1993
+268,CHRW.US,C.H. Robinson,Industrials,Air Freight & Logistics,"Eden Prairie, Minnesota",2007/3/2,1043277,1905
+269,RL.US,Ralph Lauren Corporation,Consumer Discretionary,"Apparel, Accessories & Luxury Goods","New York City, New York",2007/2/2,1037038,1967
+270,AVB.US,AvalonBay Communities,Real Estate,Multi-Family Residential REITs,"Arlington, Virginia",2007/1/10,915912,1978
+271,CTSH.US,Cognizant,Information Technology,IT Consulting & Other Services,"Teaneck, New Jersey",2006/11/17,1058290,1994
+272,CBRE.US,CBRE Group,Real Estate,Real Estate Services,"Dallas, Texas",2006/11/10,1138118,1906
+273,FIS.US,Fidelity National Information Services,Financials,Transaction & Payment Processing Services,"Jacksonville, Florida",2006/11/10,1136893,1968
+274,CME.US,CME Group,Financials,Financial Exchanges & Data,"Chicago, Illinois",2006/8/11,1156375,1848
+275,KIM.US,Kimco Realty,Real Estate,Retail REITs,"Jericho, New York",2006/4/4,879101,1958
+276,GOOG.US,Alphabet Inc. (Class C),Communication Services,Interactive Media & Services,"Mountain View, California",2006/4/3,1652044,1998
+277,BXP.US,"BXP, Inc.",Real Estate,Office REITs,"Boston, Massachusetts",2006/4/3,1037540,1970
+278,VRSN.US,Verisign,Information Technology,Internet Services & Infrastructure,"Reston, Virginia",2006/2/1,1014473,1995
+279,EL.US,Estée Lauder Companies (The),Consumer Staples,Personal Care Products,"New York City, New York",2006/1/5,1001250,1946
+280,AMZN.US,Amazon,Consumer Discretionary,Broadline Retail,"Seattle, Washington",2005/11/18,1018724,1994
+281,LEN.US,Lennar,Consumer Discretionary,Homebuilding,"Miami, Florida",2005/10/4,920760,1954
+282,AMP.US,Ameriprise Financial,Financials,Asset Management & Custody Banks,"Minneapolis, Minnesota",2005/10/3,820027,1894
+283,PSA.US,Public Storage,Real Estate,Self-Storage REITs,"Glendale, California",2005/8/19,1393311,1972
+284,TSN.US,Tyson Foods,Consumer Staples,Packaged Foods & Meats,"Springdale, Arkansas",2005/8/10,100493,1935
+285,STZ.US,Constellation Brands,Consumer Staples,Distillers & Vintners,"Rochester, New York",2005/7/1,16918,1945
+286,DHI.US,D. R. Horton,Consumer Discretionary,Homebuilding,"Arlington, Texas",2005/6/22,882184,1978
+287,LH.US,Labcorp,Health Care,Health Care Services,"Burlington, North Carolina",2004/11/1,920148,1978
+288,TPR.US,"Tapestry, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods","New York City, New York",2004/9/1,1116132,2017
+289,TMO.US,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services,"Waltham, Massachusetts",2004/8/3,97745,2006 (1902)
+290,GILD.US,Gilead Sciences,Health Care,Biotechnology,"Foster City, California",2004/7/1,882095,1987
+291,VTRS.US,Viatris,Health Care,Pharmaceuticals,"Pittsburgh, Pennsylvania",2004/4/23,1792044,1961
+292,MTB.US,M&T Bank,Financials,Regional Banks,"Buffalo, New York",2004/2/23,36270,1856
+293,BIIB.US,Biogen,Health Care,Biotechnology,"Cambridge, Massachusetts",2003/11/13,875045,1978
+294,PLD.US,Prologis,Real Estate,Industrial REITs,"San Francisco, California",2003/7/17,1045609,1983
+295,GEN.US,Gen Digital,Information Technology,Systems Software,"Tempe, Arizona",2003/3/25,849399,1982
+296,MKC.US,McCormick & Company,Consumer Staples,Packaged Foods & Meats,"Hunt Valley, Maryland",2003/3/20,63754,1889
+297,STT.US,State Street Corporation,Financials,Asset Management & Custody Banks,"Boston, Massachusetts",2003/3/14,93751,1792
+298,VLO.US,Valero Energy,Energy,Oil & Gas Refining & Marketing,"San Antonio, Texas",2002/12/20,1035002,1980
+299,DGX.US,Quest Diagnostics,Health Care,Health Care Services,"Secaucus, New Jersey",2002/12/12,1022079,1967
+300,CMCSA.US,Comcast,Communication Services,Cable & Satellite,"Philadelphia, Pennsylvania",2002/11/19,1166691,1963
+301,TRV.US,Travelers Companies (The),Financials,Property & Casualty Insurance,"New York City, New York",2002/8/21,86312,1853
+302,ELV.US,Elevance Health,Health Care,Managed Health Care,"Indianapolis, Indiana",2002/7/25,1156039,2014 (1946)
+303,EBAY.US,eBay Inc.,Consumer Discretionary,Broadline Retail,"San Jose, California",2002/7/22,1065088,1995
+304,EA.US,Electronic Arts,Communication Services,Interactive Home Entertainment,"Redwood City, California",2002/7/22,712515,1982
+305,GS.US,Goldman Sachs,Financials,Investment Banking & Brokerage,"New York City, New York",2002/7/22,886982,1869
+306,PFG.US,Principal Financial Group,Financials,Life & Health Insurance,"Des Moines, Iowa",2002/7/22,1126328,1879
+307,PRU.US,Prudential Financial,Financials,Life & Health Insurance,"Newark, New Jersey",2002/7/22,1137774,1875
+308,UPS.US,United Parcel Service,Industrials,Air Freight & Logistics,"Sandy Springs, Georgia",2002/7/22,1090727,1907
+309,SPG.US,Simon Property Group,Real Estate,Retail REITs,"Indianapolis, Indiana",2002/6/26,1063761,2003
+310,WAT.US,Waters Corporation,Health Care,Life Sciences Tools & Services,"Milford, Massachusetts",2002/1/2,1000697,1958
+311,EQR.US,Equity Residential,Real Estate,Multi-Family Residential REITs,"Chicago, Illinois",2001/12/3,906107,1969
+312,NVDA.US,Nvidia,Information Technology,Semiconductors,"Santa Clara, California",2001/11/30,1045810,1993
+313,PPL.US,PPL Corporation,Utilities,Electric Utilities,"Allentown, Pennsylvania",2001/10/1,922224,1920
+314,COR.US,Cencora,Health Care,Health Care Distributors,"Conshohocken, Pennsylvania",2001/8/30,1140859,1985
+315,ZBH.US,Zimmer Biomet,Health Care,Health Care Equipment,"Warsaw, Indiana",2001/8/7,1136869,1927
+316,FI.US,Fiserv,Financials,Transaction & Payment Processing Services,"Brookfield, Wisconsin",2001/4/2,798354,1984
+317,TXN.US,Texas Instruments,Information Technology,Semiconductors,"Dallas, Texas",2001/3/12,97476,1930
+318,CTAS.US,Cintas,Industrials,Diversified Support Services,"Mason, Ohio",2001/3/1,723254,1929
+319,SYK.US,Stryker Corporation,Health Care,Health Care Equipment,"Kalamazoo, Michigan",2000/12/12,310764,1941
+320,MET.US,MetLife,Financials,Life & Health Insurance,"New York City, New York",2000/12/11,1099219,1868
+321,INTU.US,Intuit,Information Technology,Application Software,"Mountain View, California",2000/12/5,896878,1983
+322,EOG.US,EOG Resources,Energy,Oil & Gas Exploration & Production,"Houston, Texas",2000/11/2,821189,1999
+323,NI.US,NiSource,Utilities,Multi-Utilities,"Merrillville, Indiana",2000/11/2,1111711,1912
+324,DVN.US,Devon Energy,Energy,Oil & Gas Exploration & Production,"Oklahoma City, Oklahoma",2000/8/30,1090012,1971
+325,SBUX.US,Starbucks,Consumer Discretionary,Restaurants,"Seattle, Washington",2000/6/7,829224,1971
+326,A.US,Agilent Technologies,Health Care,Life Sciences Tools & Services,"Santa Clara, California",2000/6/5,1090872,1999
+327,ROK.US,Rockwell Automation,Industrials,Electrical Components & Equipment,"Milwaukee, Wisconsin",2000/3/12,1024478,1903
+328,USB.US,U.S. Bancorp,Financials,Diversified Banks,"Minneapolis, Minnesota",1999/11/1,36104,1968
+329,ADI.US,Analog Devices,Information Technology,Semiconductors,"Wilmington, Massachusetts",1999/10/12,6281,1965
+330,PNW.US,Pinnacle West Capital,Utilities,Multi-Utilities,"Phoenix, Arizona",1999/10/4,764622,1985
+331,QCOM.US,Qualcomm,Information Technology,Semiconductors,"San Diego, California",1999/7/22,804328,1985
+332,VMC.US,Vulcan Materials Company,Materials,Construction Materials,"Birmingham, Alabama",1999/6/30,1396009,1909
+333,BBY.US,Best Buy,Consumer Discretionary,Computer & Electronics Retail,"Richfield, Minnesota",1999/6/29,764478,1966
+334,NTAP.US,NetApp,Information Technology,"Technology Hardware, Storage & Peripherals","San Jose, California",1999/6/25,1002047,1992
+335,AFL.US,Aflac,Financials,Life & Health Insurance,"Columbus, Georgia",1999/5/28,4977,1955
+336,MCK.US,McKesson Corporation,Health Care,Health Care Distributors,"Irving, Texas",1999/1/13,927653,1833
+337,CCL.US,Carnival,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","Miami, Florida",1998/12/22,815097,1972
+338,DHR.US,Danaher Corporation,Health Care,Life Sciences Tools & Services,"Washington, D.C.",1998/11/18,313616,1969
+339,AES.US,AES Corporation,Utilities,Independent Power Producers & Energy Traders,"Arlington, Virginia",1998/10/2,874761,1981
+340,PAYX.US,Paychex,Industrials,Human Resource & Employment Services,"Penfield, New York",1998/10/1,723531,1971
+341,WM.US,Waste Management,Industrials,Environmental & Facilities Services,"Houston, Texas",1998/8/31,823768,1968
+342,RF.US,Regions Financial Corporation,Financials,Regional Banks,"Birmingham, Alabama",1998/8/28,1281761,1971
+343,COF.US,Capital One,Financials,Consumer Finance,"Tysons Corner, Virginia",1998/7/1,927628,1994
+344,MCO.US,Moody's Corporation,Financials,Financial Exchanges & Data,"New York City, New York",1998/7/1,1059556,1909
+345,MAR.US,Marriott International,Consumer Discretionary,"Hotels, Resorts & Cruise Lines","Bethesda, Maryland",1998/5/29,1048286,1927
+346,BEN.US,Franklin Resources,Financials,Asset Management & Custody Banks,"San Mateo, California",1998/4/30,38777,1947
+347,NTRS.US,Northern Trust,Financials,Asset Management & Custody Banks,"Chicago, Illinois",1998/1/30,73124,1889
+348,OMC.US,Omnicom Group,Communication Services,Advertising,"New York City, New York",1997/12/31,29989,1986
+349,CINF.US,Cincinnati Financial,Financials,Property & Casualty Insurance,"Fairfield, Ohio",1997/12/18,20286,1950
+350,TFC.US,Truist Financial,Financials,Diversified Banks,"Charlotte, North Carolina",1997/12/4,92230,1872
+351,FE.US,FirstEnergy,Utilities,Electric Utilities,"Akron, Ohio",1997/11/28,1031296,1997
+352,YUM.US,Yum! Brands,Consumer Discretionary,Restaurants,"Louisville, Kentucky",1997/10/6,1041061,1997
+353,KLAC.US,KLA Corporation,Information Technology,Semiconductor Materials & Equipment,"Milpitas, California",1997/9/30,319201,1975/1977 (1997)
+354,HBAN.US,Huntington Bancshares,Financials,Regional Banks,"Columbus, Ohio; Detroit, Michigan",1997/8/28,49196,1866
+355,PGR.US,Progressive Corporation,Financials,Property & Casualty Insurance,"Mayfield Village, Ohio",1997/8/4,80661,1937
+356,APA.US,APA Corporation,Energy,Oil & Gas Exploration & Production,"Houston, Texas",1997/7/28,1841666,1954
+357,EFX.US,Equifax,Industrials,Research & Consulting Services,"Atlanta, Georgia",1997/6/19,33185,1899
+358,SCHW.US,Charles Schwab Corporation,Financials,Investment Banking & Brokerage,"Westlake, Texas",1997/6/2,316709,1971
+359,CAH.US,Cardinal Health,Health Care,Health Care Distributors,"Dublin, Ohio",1997/5/27,721371,1971
+360,ADBE.US,Adobe Inc.,Information Technology,Application Software,"San Jose, California",1997/5/5,796343,1982
+361,AZO.US,AutoZone,Consumer Discretionary,Automotive Retail,"Memphis, Tennessee",1997/1/2,866787,1979
+362,AON.US,Aon plc,Financials,Insurance Brokers,"London, United Kingdom",1996/4/23,315293,1982 (1919)
+363,FITB.US,Fifth Third Bancorp,Financials,Regional Banks,"Cincinnati, Ohio",1996/3/29,35527,1858
+364,ALL.US,Allstate,Financials,Property & Casualty Insurance,"Northbrook, Illinois",1995/7/13,899051,1931
+365,DRI.US,Darden Restaurants,Consumer Discretionary,Restaurants,"Orlando, Florida",1995/5/31,940944,1938
+366,L.US,Loews Corporation,Financials,Multi-line Insurance,"New York City, New York",1995/5/31,60086,1959
+367,BK.US,BNY Mellon,Financials,Asset Management & Custody Banks,"New York City, New York",1995/3/31,1390777,1784
+368,AMAT.US,Applied Materials,Information Technology,Semiconductor Materials & Equipment,"Santa Clara, California",1995/3/16,6951,1967
+369,GLW.US,Corning Inc.,Information Technology,Electronic Components,"Corning, New York",1995/2/27,24741,1851
+370,BSX.US,Boston Scientific,Health Care,Health Care Equipment,"Marlborough, Massachusetts",1995/2/24,885725,1979
+371,PSKY.US,Paramount Skydance Corporation,Communication Services,Movies & Entertainment,"Los Angeles, California",1994/9/30,2041610,2025 (Paramount Pictures 1912)
+372,MU.US,Micron Technology,Information Technology,Semiconductors,"Boise, Idaho",1994/9/27,723125,1978
+373,LUV.US,Southwest Airlines,Industrials,Passenger Airlines,"Dallas, Texas",1994/7/1,92380,1967
+374,UNH.US,UnitedHealth Group,Health Care,Managed Health Care,"Eden Prairie, Minnesota",1994/7/1,731766,1977
+375,MSFT.US,Microsoft,Information Technology,Systems Software,"Redmond, Washington",1994/6/1,789019,1975
+376,KEY.US,KeyCorp,Financials,Regional Banks,"Cleveland, Ohio",1994/3/1,91576,1825
+377,EMN.US,Eastman Chemical Company,Materials,Specialty Chemicals,"Kingsport, Tennessee",1994/1/1,915389,1920
+378,CSCO.US,Cisco,Information Technology,Communications Equipment,"San Jose, California",1993/12/1,858877,1984
+379,COST.US,Costco,Consumer Staples,Consumer Staples Merchandise Retail,"Issaquah, Washington",1993/10/1,909832,1976
+380,MS.US,Morgan Stanley,Financials,Investment Banking & Brokerage,"New York City, New York",1993/7/29,895421,1935
+381,IPG.US,Interpublic Group of Companies (The),Communication Services,Advertising,"New York City, New York",1992/10/1,51644,1961 (1930)
+382,LIN.US,Linde plc,Materials,Industrial Gases,"Guildford, United Kingdom",1992/7/1,1707925,1879
+383,AMGN.US,Amgen,Health Care,Biotechnology,"Thousand Oaks, California",1992/1/2,318154,1980
+384,AEE.US,Ameren,Utilities,Multi-Utilities,"St. Louis, Missouri",1991/9/19,1002910,1902
+385,ADSK.US,Autodesk,Information Technology,Application Software,"San Francisco, California",1989/12/1,769397,1982
+386,K.US,Kellanova,Consumer Staples,Packaged Foods & Meats,"Chicago, Illinois",1989/9/11,55067,1906
+387,ORCL.US,Oracle Corporation,Information Technology,Application Software,"Austin, Texas",1989/8/31,1341439,1977
+388,GL.US,Globe Life,Financials,Life & Health Insurance,"McKinney, Texas",1989/4/30,320335,1900
+389,ECL.US,Ecolab,Materials,Specialty Chemicals,"Saint Paul, Minnesota",1989/1/31,31462,1923
+390,NKE.US,"Nike, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods","Washington County, Oregon",1988/11/30,320187,1964
+391,C.US,Citigroup,Financials,Diversified Banks,"New York City, New York",1988/5/31,831001,1998
+392,PNC.US,PNC Financial Services,Financials,Diversified Banks,"Pittsburgh, Pennsylvania",1988/4/30,713676,1845
+393,HD.US,Home Depot (The),Consumer Discretionary,Home Improvement Retail,"Atlanta, Georgia",1988/3/31,354950,1978
+394,AVY.US,Avery Dennison,Materials,Paper & Plastic Packaging Products & Materials,"Mentor, Ohio",1987/12/31,8818,1935
+395,MMC.US,Marsh McLennan,Financials,Insurance Brokers,"New York City, New York",1987/8/31,62709,1905
+396,SYY.US,Sysco,Consumer Staples,Food Distributors,"Houston, Texas",1986/12/31,96021,1969
+397,MDT.US,Medtronic,Health Care,Health Care Equipment,"Dublin, Ireland",1986/10/31,1613103,1949
+398,ITW.US,Illinois Tool Works,Industrials,Industrial Machinery & Supplies & Components,"Glenview, Illinois",1986/2/28,49826,1912
+399,PH.US,Parker Hannifin,Industrials,Industrial Machinery & Supplies & Components,"Cleveland, Ohio",1985/11/30,76334,1917
+400,DOV.US,Dover Corporation,Industrials,Industrial Machinery & Supplies & Components,"Downers Grove, Illinois",1985/10/31,29905,1955
+401,TJX.US,TJX Companies,Consumer Discretionary,Apparel Retail,"Framingham, Massachusetts",1985/9/30,109198,1987
+402,CNP.US,CenterPoint Energy,Utilities,Multi-Utilities,"Houston, Texas",1985/7/31,1130310,1882
+403,RVTY.US,Revvity,Health Care,Health Care Equipment,"Waltham, Massachusetts",1985/5/31,31791,1937
+404,APD.US,Air Products,Materials,Industrial Gases,"Upper Macungie Township, Pennsylvania",1985/4/30,2969,1940
+405,NUE.US,Nucor,Materials,Steel,"Charlotte, North Carolina",1985/4/30,73309,1940
+406,BALL.US,Ball Corporation,Materials,"Metal, Glass & Plastic Containers","Broomfield, Colorado",1984/10/31,9389,1880
+407,HAS.US,Hasbro,Consumer Discretionary,Leisure Products,"Pawtucket, Rhode Island",1984/9/30,46080,1923
+408,PHM.US,PulteGroup,Consumer Discretionary,Homebuilding,"Atlanta, Georgia",1984/4/30,822416,1956
+409,LOW.US,Lowe's,Consumer Discretionary,Home Improvement Retail,"Mooresville, North Carolina",1984/2/29,60667,1904/1946/1959
+410,T.US,AT&T,Communication Services,Integrated Telecommunication Services,"Dallas, Texas",1983/11/30,732717,1983 (1885)
+411,VZ.US,Verizon,Communication Services,Integrated Telecommunication Services,"New York City, New York",1983/11/30,732712,1983 (1877)
+412,CAG.US,Conagra Brands,Consumer Staples,Packaged Foods & Meats,"Chicago, Illinois",1983/8/31,23217,1919
+413,AAPL.US,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals","Cupertino, California",1982/11/30,320193,1977
+414,BF.B.US,Brown–Forman,Consumer Staples,Distillers & Vintners,"Louisville, Kentucky",1982/10/31,14693,1870
+415,SNA.US,Snap-on,Industrials,Industrial Machinery & Supplies & Components,"Kenosha, Wisconsin",1982/9/30,91440,1920
+416,SWK.US,Stanley Black & Decker,Industrials,Industrial Machinery & Supplies & Components,"New Britain, Connecticut",1982/9/30,93556,1843
+417,WMT.US,Walmart,Consumer Staples,Consumer Staples Merchandise Retail,"Bentonville, Arkansas",1982/8/31,104169,1962
+418,MAS.US,Masco,Industrials,Building Products,"Livonia, Michigan",1981/6/30,62996,1929
+419,GWW.US,W. W. Grainger,Industrials,Industrial Machinery & Supplies & Components,"Lake Forest, Illinois",1981/6/30,277135,1927
+420,ADP.US,Automatic Data Processing,Industrials,Human Resource & Employment Services,"Roseland, New Jersey",1981/3/31,8670,1949
+421,FDX.US,FedEx,Industrials,Air Freight & Logistics,"Memphis, Tennessee",1980/12/31,1048911,1971
+422,PCAR.US,Paccar,Industrials,Construction Machinery & Heavy Transportation Equipment,"Bellevue, Washington",1980/12/31,75362,1905
+423,AIG.US,American International Group,Financials,Multi-line Insurance,"New York City, New York",1980/3/31,5272,1919
+424,WY.US,Weyerhaeuser,Real Estate,Timber REITs,"Seattle, Washington",1979/10/1,106535,1900
+425,TXT.US,Textron,Industrials,Aerospace & Defense,"Providence, Rhode Island",1978/12/31,217346,1923
+426,INTC.US,Intel,Information Technology,Semiconductors,"Santa Clara, California",1976/12/31,50863,1968
+427,TGT.US,Target Corporation,Consumer Staples,Consumer Staples Merchandise Retail,"Minneapolis, Minnesota",1976/12/31,27419,1902
+428,AXP.US,American Express,Financials,Consumer Finance,"New York City, New York",1976/6/30,4962,1850
+429,BAC.US,Bank of America,Financials,Diversified Banks,"Charlotte, North Carolina",1976/6/30,70858,1998 (1923 / 1874)
+430,CI.US,Cigna,Health Care,Health Care Services,"Bloomfield, Connecticut",1976/6/30,1739940,1982
+431,DUK.US,Duke Energy,Utilities,Electric Utilities,"Charlotte, North Carolina",1976/6/30,1326160,1904
+432,TAP.US,Molson Coors Beverage Company,Consumer Staples,Brewers,"Chicago, Illinois",1976/6/30,24545,"2005 (Molson 1786, Coors 1873)"
+433,NEE.US,NextEra Energy,Utilities,Multi-Utilities,"Juno Beach, Florida",1976/6/30,753308,1984 (1925)
+434,DIS.US,Walt Disney Company (The),Communication Services,Movies & Entertainment,"Burbank, California",1976/6/30,1744489,1923
+435,WFC.US,Wells Fargo,Financials,Diversified Banks,"San Francisco, California",1976/6/30,72971,1852
+436,IFF.US,International Flavors & Fragrances,Materials,Specialty Chemicals,"New York City, New York",1976/3/31,51253,1958 (1889)
+437,JPM.US,JPMorgan Chase,Financials,Diversified Banks,"New York City, New York",1975/6/30,19617,2000 (1799 / 1871)
+438,WMB.US,Williams Companies,Energy,Oil & Gas Storage & Transportation,"Tulsa, Oklahoma",1975/3/31,107263,1908
+439,HPQ.US,HP Inc.,Information Technology,"Technology Hardware, Storage & Peripherals","Palo Alto, California",1974/12/31,47217,1939 (2015)
+440,GPC.US,Genuine Parts Company,Consumer Discretionary,Distributors,"Atlanta, Georgia",1973/12/31,40987,1925
+441,JNJ.US,Johnson & Johnson,Health Care,Pharmaceuticals,"New Brunswick, New Jersey",1973/6/30,200406,1886
+442,BAX.US,Baxter International,Health Care,Health Care Equipment,"Deerfield, Illinois",1972/9/30,10456,1931
+443,BDX.US,Becton Dickinson,Health Care,Health Care Equipment,"Franklin Lakes, New Jersey",1972/9/30,10795,1897
+444,LLY.US,Lilly (Eli),Health Care,Pharmaceuticals,"Indianapolis, Indiana",1970/12/31,59478,1876
+445,MCD.US,McDonald's,Consumer Discretionary,Restaurants,"Chicago, Illinois",1970/6/30,63908,1940
+446,NEM.US,Newmont,Materials,Gold,"Denver, Colorado",1969/6/30,1164727,1921
+447,CLX.US,Clorox,Consumer Staples,Household Products,"Oakland, California",1969/3/31,21076,1913
+448,CMI.US,Cummins,Industrials,Construction Machinery & Heavy Transportation Equipment,"Columbus, Indiana",1965/3/31,26172,1919
+449,EMR.US,Emerson Electric,Industrials,Electrical Components & Equipment,"Ferguson, Missouri",1965/3/31,32604,1890
+450,SHW.US,Sherwin-Williams,Materials,Specialty Chemicals,"Cleveland, Ohio",1964/6/30,89800,1866
+451,MMM.US,3M,Industrials,Industrial Conglomerates,"Saint Paul, Minnesota",1957/3/4,66740,1902
+452,ABT.US,Abbott Laboratories,Health Care,Health Care Equipment,"North Chicago, Illinois",1957/3/4,1800,1888
+453,MO.US,Altria,Consumer Staples,Tobacco,"Richmond, Virginia",1957/3/4,764180,1985
+454,AEP.US,American Electric Power,Utilities,Electric Utilities,"Columbus, Ohio",1957/3/4,4904,1906
+455,ADM.US,Archer Daniels Midland,Consumer Staples,Agricultural Products & Services,"Chicago, Illinois",1957/3/4,7084,1902
+456,BA.US,Boeing,Industrials,Aerospace & Defense,"Arlington, Virginia",1957/3/4,12927,1916
+457,BMY.US,Bristol Myers Squibb,Health Care,Pharmaceuticals,"New York City, New York",1957/3/4,14272,1989 (1887)
+458,CPB.US,Campbell's Company (The),Consumer Staples,Packaged Foods & Meats,"Camden, New Jersey",1957/3/4,16732,1869
+459,CAT.US,Caterpillar Inc.,Industrials,Construction Machinery & Heavy Transportation Equipment,"Irving, Texas",1957/3/4,18230,1925
+460,CVX.US,Chevron Corporation,Energy,Integrated Oil & Gas,"Houston, Texas",1957/3/4,93410,1879
+461,CMS.US,CMS Energy,Utilities,Multi-Utilities,"Jackson, Michigan",1957/3/4,811156,1886
+462,KO.US,Coca-Cola Company (The),Consumer Staples,Soft Drinks & Non-alcoholic Beverages,"Atlanta, Georgia",1957/3/4,21344,1886
+463,CL.US,Colgate-Palmolive,Consumer Staples,Household Products,"New York City, New York",1957/3/4,21665,1806
+464,COP.US,ConocoPhillips,Energy,Oil & Gas Exploration & Production,"Houston, Texas",1957/3/4,1163165,2002
+465,ED.US,Consolidated Edison,Utilities,Multi-Utilities,"New York City, New York",1957/3/4,1047862,1823
+466,CSX.US,CSX Corporation,Industrials,Rail Transportation,"Jacksonville, Florida",1957/3/4,277948,1980
+467,CVS.US,CVS Health,Health Care,Health Care Services,"Woonsocket, Rhode Island",1957/3/4,64803,1996
+468,DE.US,Deere & Company,Industrials,Agricultural & Farm Machinery,"Moline, Illinois",1957/3/4,315189,1837
+469,DTE.US,DTE Energy,Utilities,Multi-Utilities,"Detroit, Michigan",1957/3/4,936340,1995
+470,ETN.US,Eaton Corporation,Industrials,Electrical Components & Equipment,"Dublin, Ireland",1957/3/4,1551182,1911
+471,EIX.US,Edison International,Utilities,Electric Utilities,"Rosemead, California",1957/3/4,827052,1886
+472,ETR.US,Entergy,Utilities,Electric Utilities,"New Orleans, Louisiana",1957/3/4,65984,1913
+473,EXC.US,Exelon,Utilities,Electric Utilities,"Chicago, Illinois",1957/3/4,1109357,2000
+474,XOM.US,ExxonMobil,Energy,Integrated Oil & Gas,"Irving, Texas",1957/3/4,34088,1999
+475,F.US,Ford Motor Company,Consumer Discretionary,Automobile Manufacturers,"Dearborn, Michigan",1957/3/4,37996,1903
+476,GE.US,GE Aerospace,Industrials,Aerospace & Defense,"Evendale, Ohio",1957/3/4,40545,1892
+477,GD.US,General Dynamics,Industrials,Aerospace & Defense,"Falls Church, Virginia",1957/3/4,40533,1899
+478,GIS.US,General Mills,Consumer Staples,Packaged Foods & Meats,"Golden Valley, Minnesota",1957/3/4,40704,1856
+479,HAL.US,Halliburton,Energy,Oil & Gas Equipment & Services,"Houston, Texas",1957/3/4,45012,1919
+480,HIG.US,Hartford (The),Financials,Property & Casualty Insurance,"Hartford, Connecticut",1957/3/4,874766,1810
+481,HSY.US,Hershey Company (The),Consumer Staples,Packaged Foods & Meats,"Hershey, Pennsylvania",1957/3/4,47111,1894
+482,HON.US,Honeywell,Industrials,Industrial Conglomerates,"Charlotte, North Carolina",1957/3/4,773840,1906
+483,IBM.US,IBM,Information Technology,IT Consulting & Other Services,"Armonk, New York",1957/3/4,51143,1911
+484,IP.US,International Paper,Materials,Paper & Plastic Packaging Products & Materials,"Memphis, Tennessee",1957/3/4,51434,1898
+485,KMB.US,Kimberly-Clark,Consumer Staples,Household Products,"Irving, Texas",1957/3/4,55785,1872
+486,KR.US,Kroger,Consumer Staples,Food Retail,"Cincinnati, Ohio",1957/3/4,56873,1883
+487,LMT.US,Lockheed Martin,Industrials,Aerospace & Defense,"Bethesda, Maryland",1957/3/4,936468,1995
+488,MRK.US,Merck & Co.,Health Care,Pharmaceuticals,"Kenilworth, New Jersey",1957/3/4,310158,1891
+489,MSI.US,Motorola Solutions,Information Technology,Communications Equipment,"Chicago, Illinois",1957/3/4,68505,1928 (2011)
+490,NSC.US,Norfolk Southern,Industrials,Rail Transportation,"Atlanta, Georgia",1957/3/4,702165,1881/1894 (1980)
+491,NOC.US,Northrop Grumman,Industrials,Aerospace & Defense,"West Falls Church, Virginia",1957/3/4,1133421,"1994 (Northrop 1939, Grumman 1930)"
+492,OXY.US,Occidental Petroleum,Energy,Oil & Gas Exploration & Production,"Houston, Texas",1957/3/4,797468,1920
+493,PEP.US,PepsiCo,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,"Purchase, New York",1957/3/4,77476,1898
+494,PFE.US,Pfizer,Health Care,Pharmaceuticals,"New York City, New York",1957/3/4,78003,1849
+495,PPG.US,PPG Industries,Materials,Specialty Chemicals,"Pittsburgh, Pennsylvania",1957/3/4,79879,1883
+496,PG.US,Procter & Gamble,Consumer Staples,Personal Care Products,"Cincinnati, Ohio",1957/3/4,80424,1837
+497,PEG.US,Public Service Enterprise Group,Utilities,Electric Utilities,"Newark, New Jersey",1957/3/4,788784,1903
+498,RTX.US,RTX Corporation,Industrials,Aerospace & Defense,"Waltham, Massachusetts",1957/3/4,101829,1922
+499,SPGI.US,S&P Global,Financials,Financial Exchanges & Data,"New York City, New York",1957/3/4,64040,1917
+500,SLB.US,Schlumberger,Energy,Oil & Gas Equipment & Services,"Houston, Texas",1957/3/4,87347,1926
+501,SO.US,Southern Company,Utilities,Electric Utilities,"Atlanta, Georgia",1957/3/4,92122,1945
+502,UNP.US,Union Pacific Corporation,Industrials,Rail Transportation,"Omaha, Nebraska",1957/3/4,100885,1862
+503,XEL.US,Xcel Energy,Utilities,Multi-Utilities,"Minneapolis, Minnesota",1957/3/4,72903,1909

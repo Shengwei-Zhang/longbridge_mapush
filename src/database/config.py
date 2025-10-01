@@ -17,6 +17,7 @@ DATABASE_CONFIG = {
     "timeout": 30.0,  # 连接超时时间（秒）
     "check_same_thread": False,  # 允许多线程访问
     "isolation_level": None,  # 自动提交模式
+    "foreign_keys": True,  # 启用外键约束
 }
 
 # 表配置

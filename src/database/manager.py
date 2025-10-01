@@ -41,6 +41,10 @@ class DatabaseManager:
                 isolation_level=DATABASE_CONFIG["isolation_level"]
             )
             conn.row_factory = sqlite3.Row  # 使结果可以通过列名访问
+            
+            # 启用外键约束
+            if DATABASE_CONFIG.get("foreign_keys", False):
+                conn.execute("PRAGMA foreign_keys = ON")
             yield conn
         except Exception as e:
             if conn:

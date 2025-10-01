@@ -116,6 +116,54 @@ class LongPortAdapter:
            
         return rows
 
+    def get_candlesticks(self, symbol: str, period: Period = Period.Day, count: int = 1000, adjust_type: AdjustType = AdjustType.NoAdjust) -> List[Dict[str, Any]]:
+        """
+        获取K线数据
+        
+        Args:
+            symbol: 股票代码
+            period: 时间周期，默认为日线
+            count: 数据条数，默认1000
+            adjust_type: 复权类型，默认不复权
+            
+        Returns:
+            K线数据列表
+        """
+        if hasattr(self.qc, "candlesticks"):
+            resp = self.qc.candlesticks(symbol, period, count, adjust_type)
+        else:
+            raise AttributeError("QuoteContext has no 'candlesticks' method")
+
+        # 处理K线数据
+        if not isinstance(resp, list):
+            resp = [resp]
+
+        rows: List[Dict[str, Any]] = []
+        for d in resp:
+            # 处理K线数据对象
+            timestamp = getattr(d, 'timestamp', None)
+            open_price = getattr(d, 'open', None)
+            high = getattr(d, 'high', None)
+            low = getattr(d, 'low', None)
+            close = getattr(d, 'close', None)
+            volume = getattr(d, 'volume', None)
+            turnover = getattr(d, 'turnover', None)
+            trade_session = getattr(d, 'trade_session', None)
+            
+            rows.append({
+                "symbol": symbol,
+                "timestamp": timestamp,
+                "open": open_price,
+                "high": high,
+                "low": low,
+                "close": close,
+                "volume": volume,
+                "turnover": turnover,
+                "trade_session": trade_session,
+            })
+           
+        return rows
+
 
 
 
