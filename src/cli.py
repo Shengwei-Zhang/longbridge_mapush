@@ -8,6 +8,36 @@ sys.path.append(str(Path(__file__).parent))
 from database.cli import main as db_cli_main
 
 
+def show_help():
+    """显示帮助信息"""
+    print("=" * 60)
+    print("📈 LB Listen API - 股票筛选和监听系统")
+    print("=" * 60)
+    print()
+    print("🚀 快速开始:")
+    print("  python -m src.main run                    # 运行股票筛选")
+    print("  python -m src.main stocks_update          # 更新股票基本信息")
+    print("  python -m src.main k_update               # 更新K线数据")
+    print()
+    print("📋 可用命令:")
+    print("  run                    # 运行股票筛选和监听")
+    print("  stocks_update          # 更新股票基本信息到数据库")
+    print("  k_update               # 更新K线数据到最新日期")
+    print("  db                     # 数据库管理工具")
+    print()
+    print("💡 使用示例:")
+    print("  python -m src.main run --TEST_SYMBOLS=True     # 测试模式")
+    print("  python -m src.main k_update --market hk        # 更新港股K线")
+    print("  python -m src.main k_update --days 7           # 更新最近7天")
+    print()
+    print("📖 更多帮助:")
+    print("  python -m src.main run --help              # 查看运行命令帮助")
+    print("  python -m src.main k_update --help         # 查看K线更新帮助")
+    print("  python -m src.main db --help               # 查看数据库管理帮助")
+    print()
+    print("=" * 60)
+
+
 def parse_args():
     """解析命令行参数"""
     parser = argparse.ArgumentParser(description='股票筛选和监听API')
@@ -81,9 +111,5 @@ def process_args():
         return None, None
     
     else:
-        # 默认显示帮助
-        print("使用 'python -m src.cli run' 运行股票筛选")
-        print("使用 'python -m src.cli stocks_update' 更新股票基本信息")
-        print("使用 'python -m src.cli k_update' 更新K线数据到最新日期")
-        print("使用 'python -m src.cli db --help' 查看数据库管理命令")
+        # 没有匹配的命令，返回None表示不执行任何操作
         return None, None
