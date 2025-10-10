@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # src/database/__init__.py
 """
 数据库模块

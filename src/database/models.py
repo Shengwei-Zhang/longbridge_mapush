@@ -25,10 +25,15 @@ class StockInfo:
     dividend_yield: Optional[str] = None
     stock_derivatives: Optional[List[int]] = None
     board: Optional[str] = None
+    list_time: Optional[str] = None
+    delisting_time: Optional[str] = None
+    created_at: Optional[str] = None
     updated_at: Optional[str] = None
 
     def __post_init__(self):
         """初始化后处理"""
+        if self.created_at is None:
+            self.created_at = datetime.now().isoformat()
         if self.updated_at is None:
             self.updated_at = datetime.now().isoformat()
 

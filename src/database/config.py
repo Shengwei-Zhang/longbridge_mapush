@@ -23,7 +23,7 @@ DATABASE_CONFIG = {
 # 表配置
 TABLES = {
     "stock_info": {
-        "name": "stocks_info",
+        "name": "stocks_static_info",
         "columns": {
             "symbol": "TEXT PRIMARY KEY NOT NULL",
             "name_cn": "TEXT",
@@ -167,9 +167,9 @@ TABLES = {
 
 # 索引配置
 INDEXES = {
-    "stock_info_exchange": "CREATE INDEX IF NOT EXISTS idx_stock_info_exchange ON stocks_info(exchange)",
-    "stock_info_board": "CREATE INDEX IF NOT EXISTS idx_stock_info_board ON stocks_info(board)",
-    "stock_info_currency": "CREATE INDEX IF NOT EXISTS idx_stock_info_currency ON stocks_info(currency)",
+    "stock_info_exchange": "CREATE INDEX IF NOT EXISTS idx_stock_info_exchange ON stocks_static_info(exchange)",
+    "stock_info_board": "CREATE INDEX IF NOT EXISTS idx_stock_info_board ON stocks_static_info(board)",
+    "stock_info_currency": "CREATE INDEX IF NOT EXISTS idx_stock_info_currency ON stocks_static_info(currency)",
     "trade_data_symbol": "CREATE INDEX IF NOT EXISTS idx_trade_data_symbol ON trade_data(symbol)",
     "trade_data_trade_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_trade_date ON trade_data(trade_date)",
     "trade_data_symbol_date": "CREATE INDEX IF NOT EXISTS idx_trade_data_symbol_date ON trade_data(symbol, trade_date)",

@@ -5,6 +5,7 @@ from src.longport_client import get_quotes_data, get_static_info_data
 from src.screener import filter_stocks, output_results
 from src.database.service import get_stock_service
 from src.database.migrations import initialize_database
+from src.database.kline_updater import KlineDataUpdater
 import logging
 
 logger = logging.getLogger(__name__)
@@ -82,5 +83,43 @@ def stocks_update():
         
     except Exception as e:
         logger.error(f"更新股票静态信息失败: {e}")
+        import traceback
+        logger.error(f"错误详情: {traceback.format_exc()}")
+
+
+def kline_update(market='all', days=30):
+    """
+    更新K线数据到最新日期
+    
+    Args:
+        market: 要更新的市场 ('hk': 港股, 'us': 美股, 'all': 全部)
+        days: 更新最近N天的数据
+    """
+    try:
+        # 1) 确保数据库已初始化
+        if not initialize_database():
+            logger.error("数据库初始化失败，无法更新K线数据")
+            return
+        
+        logger.info(f"开始更新K线数据 - 市场: {market}, 天数: {days}")
+        
+        # 2) 创建K线数据更新器
+        updater = KlineDataUpdater()
+        
+        # 3) 根据市场选择更新相应的数据
+        if market in ['hk', 'all']:
+            logger.info("开始更新港股K线数据...")
+            hk_success, hk_fail = updater.update_hk_kline_data(days=days)
+            logger.info(f"港股K线数据更新完成: 成功 {hk_success} 条，失败 {hk_fail} 条")
+        
+        if market in ['us', 'all']:
+            logger.info("开始更新美股K线数据...")
+            us_success, us_fail = updater.update_us_kline_data(days=days)
+            logger.info(f"美股K线数据更新完成: 成功 {us_success} 条，失败 {us_fail} 条")
+        
+        logger.info("K线数据更新完成！")
+        
+    except Exception as e:
+        logger.error(f"更新K线数据失败: {e}")
         import traceback
         logger.error(f"错误详情: {traceback.format_exc()}")

@@ -61,8 +61,8 @@ class DatabaseManager:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
-                # 创建stocks_info表
-                stock_table_config = TABLES["stocks_info"]
+                # 创建stocks_static_info表
+                stock_table_config = TABLES["stock_info"]
                 stock_columns_sql = ", ".join([
                     f"{col} {definition}" 
                     for col, definition in stock_table_config["columns"].items()
@@ -77,7 +77,7 @@ class DatabaseManager:
                 """
                 
                 cursor.execute(create_stock_table_sql)
-                logger.info("创建stocks_info表成功")
+                logger.info("创建stocks_static_info表成功")
                 
                 # 创建trade_data表
                 trade_table_config = TABLES["trade_data"]
@@ -158,7 +158,7 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 
                 # 检查是否已存在
-                cursor.execute("SELECT symbol FROM stocks_info WHERE symbol = ?", (stock.symbol,))
+                cursor.execute("SELECT symbol FROM stocks_static_info WHERE symbol = ?", (stock.symbol,))
                 if cursor.fetchone():
                     logger.warning(f"股票 {stock.symbol} 已存在，将更新")
                     return self.update_stock(stock)
@@ -174,7 +174,7 @@ class DatabaseManager:
                 columns_str = ", ".join(columns)
                 
                 sql = f"""
-                INSERT INTO stocks_info ({columns_str}, created_at, updated_at)
+                INSERT INTO stocks_static_info ({columns_str}, created_at, updated_at)
                 VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
                 """
                 
@@ -208,7 +208,7 @@ class DatabaseManager:
                 columns_str = ", ".join(columns)
                 
                 sql = f"""
-                INSERT OR REPLACE INTO stocks_info ({columns_str}, created_at, updated_at)
+                INSERT OR REPLACE INTO stocks_static_info ({columns_str}, created_at, updated_at)
                 VALUES ({placeholders}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
                 """
                 
@@ -252,7 +252,7 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 
                 # 检查是否存在
-                cursor.execute("SELECT symbol FROM stocks_info WHERE symbol = ?", (stock.symbol,))
+                cursor.execute("SELECT symbol FROM stocks_static_info WHERE symbol = ?", (stock.symbol,))
                 if not cursor.fetchone():
                     logger.warning(f"股票 {stock.symbol} 不存在，将插入")
                     return self.insert_stock(stock)
@@ -266,7 +266,7 @@ class DatabaseManager:
                 
                 set_clause = ", ".join([f"{col} = ?" for col in columns])
                 sql = f"""
-                UPDATE stocks_info 
+                UPDATE stocks_static_info 
                 SET {set_clause}, updated_at = CURRENT_TIMESTAMP
                 WHERE symbol = ?
                 """
@@ -290,7 +290,7 @@ class DatabaseManager:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
-                sql = "SELECT * FROM stocks_info WHERE symbol = ?"
+                sql = "SELECT * FROM stocks_static_info WHERE symbol = ?"
                 cursor.execute(sql, (symbol,))
                 row = cursor.fetchone()
                 
@@ -314,7 +314,7 @@ class DatabaseManager:
                 where_clause, params = filter_obj.to_sql_where()
                 limit_clause = filter_obj.to_sql_limit()
                 
-                sql = f"SELECT * FROM stocks_info WHERE {where_clause} ORDER BY symbol{limit_clause}"
+                sql = f"SELECT * FROM stocks_static_info WHERE {where_clause} ORDER BY symbol{limit_clause}"
                 cursor.execute(sql, params)
                 rows = cursor.fetchall()
                 
@@ -330,7 +330,7 @@ class DatabaseManager:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
-                cursor.execute("DELETE FROM stocks_info WHERE symbol = ?", (symbol,))
+                cursor.execute("DELETE FROM stocks_static_info WHERE symbol = ?", (symbol,))
                 conn.commit()
                 
                 if cursor.rowcount > 0:
@@ -351,11 +351,11 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 
                 if filter_obj is None:
-                    sql = "SELECT COUNT(*) FROM stocks_info"
+                    sql = "SELECT COUNT(*) FROM stocks_static_info"
                     cursor.execute(sql)
                 else:
                     where_clause, params = filter_obj.to_sql_where()
-                    sql = f"SELECT COUNT(*) FROM stocks_info WHERE {where_clause}"
+                    sql = f"SELECT COUNT(*) FROM stocks_static_info WHERE {where_clause}"
                     cursor.execute(sql, params)
                 
                 return cursor.fetchone()[0]
@@ -423,8 +423,8 @@ class DatabaseManager:
                 cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
                 tables = [row[0] for row in cursor.fetchall()]
                 
-                # 获取stocks_info表统计信息
-                cursor.execute("SELECT COUNT(*) FROM stocks_info")
+                # 获取stocks_static_info表统计信息
+                cursor.execute("SELECT COUNT(*) FROM stocks_static_info")
                 stock_count = cursor.fetchone()[0]
                 
                 # 获取数据库文件大小

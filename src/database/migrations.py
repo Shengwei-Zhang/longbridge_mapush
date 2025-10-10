@@ -141,15 +141,12 @@ class DatabaseMigration:
             {
                 "version": 2,
                 "description": "添加索引优化查询性能",
-                "sql": list(INDEXES.values())
+                "function": self._create_indexes_for_existing_tables
             },
             {
                 "version": 3,
                 "description": "添加时间戳字段",
-                "sql": [
-                    "ALTER TABLE stocks_info ADD COLUMN created_at TEXT DEFAULT CURRENT_TIMESTAMP",
-                    "ALTER TABLE stocks_info ADD COLUMN updated_at TEXT DEFAULT CURRENT_TIMESTAMP"
-                ]
+                "function": self._add_timestamp_columns
             },
             {
                 "version": 4,
@@ -214,8 +211,8 @@ class DatabaseMigration:
                 "version": 9,
                 "description": "添加上市时间和退市时间字段",
                 "sql": [
-                    "ALTER TABLE stocks_info ADD COLUMN list_time TEXT",
-                    "ALTER TABLE stocks_info ADD COLUMN delisting_time TEXT"
+                    "ALTER TABLE stocks_static_info ADD COLUMN list_time TEXT",
+                    "ALTER TABLE stocks_static_info ADD COLUMN delisting_time TEXT"
                 ]
             },
             {
@@ -273,7 +270,7 @@ class DatabaseMigration:
                 ])
                 
                 create_new_table_sql = f"""
-                CREATE TABLE stocks_info_new (
+                CREATE TABLE stocks_static_info_new (
                     {columns_sql}
                 )
                 """
@@ -281,7 +278,7 @@ class DatabaseMigration:
                 
                 # 2. 复制数据到新表（排除要删除的列）
                 copy_data_sql = """
-                INSERT INTO stocks_info_new (
+                INSERT INTO stocks_static_info_new (
                     symbol, name_cn, name_en, name_hk, exchange, currency,
                     lot_size, total_shares, circulating_shares, hk_shares,
                     eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
@@ -292,19 +289,19 @@ class DatabaseMigration:
                     lot_size, total_shares, circulating_shares, hk_shares,
                     eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
                     created_at, updated_at
-                FROM stocks_info
+                FROM stocks_static_info
                 """
                 cursor.execute(copy_data_sql)
                 
                 # 3. 删除旧表
-                cursor.execute("DROP TABLE stocks_info")
+                cursor.execute("DROP TABLE stocks_static_info")
                 
                 # 4. 重命名新表
-                cursor.execute("ALTER TABLE stocks_info_new RENAME TO stocks_info")
+                cursor.execute("ALTER TABLE stocks_static_info_new RENAME TO stocks_static_info")
                 
                 # 5. 重新创建索引
                 for index_sql in INDEXES.values():
-                    if "stocks_info" in index_sql:
+                    if "stocks_static_info" in index_sql:
                         cursor.execute(index_sql)
                 
                 conn.commit()
@@ -328,7 +325,7 @@ class DatabaseMigration:
                 ])
                 
                 create_new_table_sql = f"""
-                CREATE TABLE stocks_info_new (
+                CREATE TABLE stocks_static_info_new (
                     {columns_sql},
                     updated_at TEXT
                 )
@@ -337,7 +334,7 @@ class DatabaseMigration:
                 
                 # 2. 复制数据到新表（排除 created_at 列）
                 copy_data_sql = """
-                INSERT INTO stocks_info_new (
+                INSERT INTO stocks_static_info_new (
                     symbol, name_cn, name_en, name_hk, exchange, currency,
                     lot_size, total_shares, circulating_shares, hk_shares,
                     eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
@@ -348,19 +345,19 @@ class DatabaseMigration:
                     lot_size, total_shares, circulating_shares, hk_shares,
                     eps, eps_ttm, bps, dividend_yield, stock_derivatives, board,
                     updated_at
-                FROM stocks_info
+                FROM stocks_static_info
                 """
                 cursor.execute(copy_data_sql)
                 
                 # 3. 删除旧表
-                cursor.execute("DROP TABLE stocks_info")
+                cursor.execute("DROP TABLE stocks_static_info")
                 
                 # 4. 重命名新表
-                cursor.execute("ALTER TABLE stocks_info_new RENAME TO stocks_info")
+                cursor.execute("ALTER TABLE stocks_static_info_new RENAME TO stocks_static_info")
                 
                 # 5. 重新创建索引
                 for index_sql in INDEXES.values():
-                    if "stocks_info" in index_sql:
+                    if "stocks_static_info" in index_sql:
                         cursor.execute(index_sql)
                 
                 conn.commit()
@@ -632,6 +629,73 @@ class DatabaseMigration:
                 
         except Exception as e:
             logger.error(f"创建stocks_static_info表失败: {e}")
+            return False
+    
+    def _create_indexes_for_existing_tables(self, db_manager=None) -> bool:
+        """为存在的表创建索引"""
+        try:
+            with self.db_manager.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 获取所有存在的表
+                cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
+                existing_tables = [row[0] for row in cursor.fetchall()]
+                
+                # 只为存在的表创建索引
+                for index_name, index_sql in INDEXES.items():
+                    try:
+                        # 检查索引SQL中引用的表是否存在
+                        table_name = None
+                        for table in existing_tables:
+                            if table in index_sql:
+                                table_name = table
+                                break
+                        
+                        if table_name:
+                            cursor.execute(index_sql)
+                            logger.info(f"成功创建索引: {index_name}")
+                        else:
+                            logger.info(f"跳过索引 {index_name}，因为引用的表不存在")
+                            
+                    except Exception as e:
+                        logger.warning(f"创建索引 {index_name} 失败: {e}")
+                        continue
+                
+                conn.commit()
+                logger.info("索引创建完成")
+                return True
+                
+        except Exception as e:
+            logger.error(f"创建索引失败: {e}")
+            return False
+    
+    def _add_timestamp_columns(self, db_manager=None) -> bool:
+        """添加时间戳字段（如果不存在）"""
+        try:
+            with self.db_manager.get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # 检查created_at列是否存在
+                cursor.execute("PRAGMA table_info(stocks_static_info)")
+                columns = [row[1] for row in cursor.fetchall()]
+                
+                if 'created_at' not in columns:
+                    cursor.execute("ALTER TABLE stocks_static_info ADD COLUMN created_at TEXT DEFAULT CURRENT_TIMESTAMP")
+                    logger.info("成功添加created_at列")
+                else:
+                    logger.info("created_at列已存在，跳过")
+                
+                if 'updated_at' not in columns:
+                    cursor.execute("ALTER TABLE stocks_static_info ADD COLUMN updated_at TEXT DEFAULT CURRENT_TIMESTAMP")
+                    logger.info("成功添加updated_at列")
+                else:
+                    logger.info("updated_at列已存在，跳过")
+                
+                conn.commit()
+                return True
+                
+        except Exception as e:
+            logger.error(f"添加时间戳字段失败: {e}")
             return False
 
 

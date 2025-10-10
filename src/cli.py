@@ -31,6 +31,18 @@ def parse_args():
     # 更新股票基本信息
     stocks_update_parser = subparsers.add_parser('stocks_update', help='更新股票基本信息')
     
+    # 更新K线数据
+    k_update_parser = subparsers.add_parser('k_update', help='更新K线数据到最新日期')
+    k_update_parser.add_argument('--market', 
+                                type=str, 
+                                choices=['hk', 'us', 'all'],
+                                default='all',
+                                help='指定要更新的市场 (hk: 港股, us: 美股, all: 全部)')
+    k_update_parser.add_argument('--days', 
+                                type=int, 
+                                default=30,
+                                help='更新最近N天的数据 (默认30天)')
+    
     # 数据库管理
     db_parser = subparsers.add_parser('db', help='数据库管理')
     db_parser.add_argument('db_args', nargs='*', help='数据库命令参数')
@@ -56,6 +68,10 @@ def process_args():
         # 处理股票信息更新命令
         return 'stocks_update', None
     
+    elif args.command == 'k_update':
+        # 处理K线数据更新命令
+        return 'k_update', {'market': args.market, 'days': args.days}
+    
     elif args.command == 'db':
         # 处理数据库命令
         # 重新构建数据库命令的参数
@@ -68,5 +84,6 @@ def process_args():
         # 默认显示帮助
         print("使用 'python -m src.cli run' 运行股票筛选")
         print("使用 'python -m src.cli stocks_update' 更新股票基本信息")
+        print("使用 'python -m src.cli k_update' 更新K线数据到最新日期")
         print("使用 'python -m src.cli db --help' 查看数据库管理命令")
         return None, None
