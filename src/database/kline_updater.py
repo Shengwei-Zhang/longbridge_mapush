@@ -76,7 +76,7 @@ class KlineDataUpdater:
         """获取单只股票的K线数据"""
         try:
             # 使用longport的candlesticks方法
-            resp = self.lp_client.qc.candlesticks(symbol, Period.Day, count, AdjustType.NoAdjust)
+            resp = self.lp_client.qc.candlesticks(symbol, Period.Day, count, AdjustType.ForwardAdjust)
             
             rows: List[Dict[str, Any]] = []
             for candle in resp:

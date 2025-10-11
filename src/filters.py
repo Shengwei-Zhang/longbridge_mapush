@@ -1,7 +1,8 @@
 def user_filter(rec: dict) -> bool:
-    # 例：仅美股，价格在10~400，且跌幅不超过-3%
-    sym = rec.get("symbol","")
-    px = (rec.get("last_price") or 0)
-    chg = (rec.get("change_rate") or 0)
-    # return sym
-    return sym.endswith(".US") and 10 <= px <= 400 and chg >= -3
+    """
+    用户自定义筛选器
+    现在使用低估股票筛选逻辑
+    """
+    # 导入低估筛选器
+    from .undervalued_filter import undervalued_filter
+    return undervalued_filter(rec)

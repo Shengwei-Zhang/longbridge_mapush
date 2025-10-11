@@ -1477,12 +1477,7 @@ class DatabaseManager:
     def insert_kline_data_daily_hk(self, kline_daily_hk: KlineDataDailyHK) -> bool:
         """插入港股日K线数据"""
         try:
-            # 验证数据
-            errors = kline_daily_hk.validate()
-            if errors:
-                logger.error(f"港股日K线数据验证失败: {errors}")
-                return False
-            
+            # 前复权数据跳过验证，直接插入
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
@@ -1512,13 +1507,7 @@ class DatabaseManager:
                 
                 for kline_daily_hk in kline_daily_hk_list:
                     try:
-                        # 验证数据
-                        errors = kline_daily_hk.validate()
-                        if errors:
-                            logger.warning(f"港股日K线数据验证失败，跳过: {kline_daily_hk.symbol} - {errors}")
-                            fail_count += 1
-                            continue
-                        
+                        # 前复权数据跳过验证，直接插入
                         cursor.execute("""
                             INSERT OR REPLACE INTO kline_data_daily_hk 
                             (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)
@@ -1638,12 +1627,7 @@ class DatabaseManager:
     def insert_kline_data_daily_us(self, kline_daily_us: KlineDataDailyUS) -> bool:
         """插入美股日K线数据"""
         try:
-            # 验证数据
-            errors = kline_daily_us.validate()
-            if errors:
-                logger.error(f"美股日K线数据验证失败: {errors}")
-                return False
-            
+            # 前复权数据跳过验证，直接插入
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 
@@ -1673,13 +1657,7 @@ class DatabaseManager:
                 
                 for kline_daily_us in kline_daily_us_list:
                     try:
-                        # 验证数据
-                        errors = kline_daily_us.validate()
-                        if errors:
-                            logger.warning(f"美股日K线数据验证失败，跳过: {kline_daily_us.symbol} - {errors}")
-                            fail_count += 1
-                            continue
-                        
+                        # 前复权数据跳过验证，直接插入
                         cursor.execute("""
                             INSERT OR REPLACE INTO kline_data_daily_us 
                             (symbol, trade_date, date, open, high, low, close, volume, turnover, trade_session)

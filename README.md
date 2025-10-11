@@ -17,6 +17,7 @@
 
 - 📊 **多市场支持**：支持美股（NASDAQ100、SP500）和港股
 - 🔍 **智能筛选**：基于价格、涨跌幅、成交量等多维度筛选股票
+- 📅 **高价区间后低价区间分析**：统计高价区间结束后处于低价区间的总天数，提供更深入的投资参考
 - 📱 **实时通知**：通过 Telegram 发送筛选结果
 - 📈 **K 线数据管理**：支持港美股 K 线数据的导入、更新和分析
 - ⚡ **批量处理**：支持大量股票的批量行情获取
@@ -64,7 +65,7 @@ TELEGRAM_CHAT_ID=your_chat_id
 
 ```bash
 # 测试系统是否正常工作
-python -m src.main --TEST_SYMBOLS=True
+python -m src.main run --TEST_SYMBOLS=True
 ```
 
 ## ⚙️ 安装配置
@@ -109,6 +110,29 @@ PRINT_SYMBOLS_ONLY = False
 
 ## 📖 使用指南
 
+### 可用命令
+
+系统提供以下主要命令：
+
+```bash
+# 股票筛选相关
+python -m src.main run                    # 运行股票筛选（基于数据库）
+python -m src.main run --TEST_SYMBOLS=True   # 测试模式筛选
+python -m src.main run --TEST_SYMBOLS=False  # 正常模式筛选
+
+# 数据更新相关
+python -m src.main stocks_update          # 更新股票基本信息到数据库
+python -m src.main k_update               # 更新K线数据到最新日期
+python -m src.main k_update --market hk   # 仅更新港股K线数据
+python -m src.main k_update --market us   # 仅更新美股K线数据
+python -m src.main k_update --days 7      # 更新最近7天的K线数据
+
+# 帮助信息
+python -m src.main --help                 # 显示所有命令帮助
+python -m src.main run --help             # 显示运行命令帮助
+python -m src.main k_update --help        # 显示K线更新帮助
+```
+
 ### 基本工作流程
 
 ```bash
@@ -119,7 +143,7 @@ python -m src.main stocks_update
 python -m src.main k_update
 
 # 3. 运行股票筛选
-python -m src.main
+python -m src.main run
 ```
 
 ### 股票筛选
@@ -128,13 +152,13 @@ python -m src.main
 
 ```bash
 # 使用数据库中的股票列表进行筛选
-python -m src.main
+python -m src.main run
 
 # 使用测试模式（仅使用测试股票）
-python -m src.main --TEST_SYMBOLS=True
+python -m src.main run --TEST_SYMBOLS=True
 
 # 使用正常模式（使用完整股票列表）
-python -m src.main --TEST_SYMBOLS=False
+python -m src.main run --TEST_SYMBOLS=False
 
 # 查看帮助信息
 python -m src.main --help
@@ -144,17 +168,55 @@ python -m src.main --help
 
 系统支持多种筛选条件：
 
-- **价格筛选**：最小/最大价格
-- **涨跌幅筛选**：最小/最大涨跌幅
-- **成交量筛选**：最小/最大成交量
-- **表达式筛选**：自定义筛选表达式
+- **低估股票筛选**：识别当前价格低于历史高价 20%以上的盈利股票
+- **盈利能力分析**：基于每股收益(EPS)、每股净资产(BPS)等财务指标
+- **历史价格分析**：对比当前价格与历史最高价格
+- **Telegram 推送**：自动推送筛选结果到 Telegram
+
+#### 低价区间股票筛选逻辑
+
+系统会自动筛选出符合以下条件的股票：
+
+1. **价格条件**：当前价格处于低价区间内（最高均价的 20%-30%）
+2. **盈利条件**：具有盈利能力（每股收益>0 或每股净资产>0）
+3. **数据完整性**：具有完整的历史价格和财务数据
+
+**筛选算法**：
+
+1. **获取历史数据**：从数据库获取过去 365 天的所有收盘价格
+2. **计算历史最高价**：找到期间内的最高收盘价格
+3. **确定最高价区间**：找到最高价下 5%范围内的所有价格点
+4. **计算最高均价**：计算最高价区间的平均价格
+5. **确定低价区间**：最高均价的 20%-30%作为低价区间
+6. **统计高价区间后低价区间天数**：计算高价区间结束日期之后所有处于低价区间的总天数
+7. **筛选股票**：当前价格在低价区间内且具有盈利能力的股票
+
+**数据来源**：
+
+- **股票列表**：从 `stocks_static_info` 表获取所有股票代码
+- **当前价格**：从 `kline_data_daily_hk` 或 `kline_data_daily_us` 表获取最新收盘价
+- **历史价格**：从 K 线数据表查询 365 天内的所有收盘价格
+- **财务数据**：从 `stocks_static_info` 表获取每股收益、每股净资产等数据
+
+筛选结果会包含：
+
+- 股票名称和代码
+- 当前价格（来自数据库 K 线数据）
+- 涨跌幅（相对于前一日收盘价）
+- 历史最高价格
+- 最高价区间均价
+- 低价区间范围
+- 最高价区间天数
+- **高价区间后低价区间天数**（新增功能）
+- 相对历史最高的比例
+- 每股收益(TTM)和每股净资产（保留两位小数）
 
 #### 运行示例
 
 **测试模式输出：**
 
 ```bash
-$ python -m src.main --TEST_SYMBOLS=True
+$ python -m src.main run --TEST_SYMBOLS=True
 [Config] 命令行设置 TEST_SYMBOLS = True
 [Config] 使用测试符号模式，将请求 4 个 FALLBACK_SYMBOLS: ['700.HK', 'BABA.US', 'AAPL.US', 'NVDA.US']
 [Quotes] fetched 4 rows
@@ -260,7 +322,7 @@ lb_listen_api/
 python -m src.test_longport
 
 # 测试特定股票数据
-python -m src.main --TEST_SYMBOLS=True
+python -m src.main run --TEST_SYMBOLS=True
 ```
 
 ### 数据管理
@@ -354,6 +416,13 @@ PRINT_SYMBOLS_ONLY = True  # 仅打印股票列表
 - 如果遇到权限问题，尝试使用 `pip install --user`
 
 ## 📝 更新日志
+
+### v1.4.0 - 低价区间天数分析功能
+
+- ✅ 新增股票高价区间后低价区间天数统计功能
+- ✅ 在筛选结果中显示高价区间后低价区间天数信息
+- ✅ 优化财务数据显示格式（保留两位小数）
+- ✅ 完善筛选算法的数据统计维度
 
 ### v1.3.0 - K 线数据管理功能
 

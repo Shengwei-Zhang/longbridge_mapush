@@ -3,8 +3,7 @@ from __future__ import annotations
 from typing import List, Dict, Any, Iterable
 import time
 
-from longport.openapi import Config, QuoteContext
-from longport.openapi import Period, AdjustType
+from longport.openapi import Config, QuoteContext, Period, AdjustType
 import src.config as config
 
 
@@ -116,7 +115,7 @@ class LongPortAdapter:
            
         return rows
 
-    def get_candlesticks(self, symbol: str, period: Period = Period.Day, count: int = 1000, adjust_type: AdjustType = AdjustType.NoAdjust) -> List[Dict[str, Any]]:
+    def get_candlesticks(self, symbol: str, period: Period = Period.Day, count: int = 1000, adjust_type: AdjustType = AdjustType.ForwardAdjust) -> List[Dict[str, Any]]:
         """
         获取K线数据
         
@@ -124,7 +123,7 @@ class LongPortAdapter:
             symbol: 股票代码
             period: 时间周期，默认为日线
             count: 数据条数，默认1000
-            adjust_type: 复权类型，默认不复权
+            adjust_type: 复权类型，1=前复权，0=不复权，默认前复权
             
         Returns:
             K线数据列表
@@ -333,7 +332,7 @@ def get_stock_static_info(symbols: List[str], client: LongPortAdapter) -> List[D
     return all_rows
 
 
-def get_candlesticks_data(symbol: str, period: Period = Period.Day, count: int = 1000, adjust_type: AdjustType = AdjustType.NoAdjust) -> List[Dict[str, Any]]:
+def get_candlesticks_data(symbol: str, period: Period = Period.Day, count: int = 1000, adjust_type: AdjustType = AdjustType.ForwardAdjust) -> List[Dict[str, Any]]:
     """
     获取K线数据
     
@@ -341,7 +340,7 @@ def get_candlesticks_data(symbol: str, period: Period = Period.Day, count: int =
         symbol: 股票代码
         period: 时间周期，默认为日线
         count: 数据条数，默认1000
-        adjust_type: 复权类型，默认不复权
+        adjust_type: 复权类型，1=前复权，0=不复权，默认前复权
         
     Returns:
         K线数据列表

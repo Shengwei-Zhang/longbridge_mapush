@@ -83,33 +83,78 @@ def screen_stocks(
 def _format_pretty(rows: List[QuoteRow]) -> str:
     """把筛选后的行情格式化成推送文本"""
     if not rows:
-        return "（无符合条件的标的）"
+        return "📊 *低价区间股票筛选结果*\n\n（无符合条件的标的）"
 
-    parts: List[str] = ["📈 *每日港美股精选行情* 📉\n"]
+    parts: List[str] = ["📊 *低价区间股票筛选结果* 📈\n"]
+    parts.append("发现以下股票当前价格处于低价区间且具有盈利能力：\n")
+    
     for r in rows:
+        
+        
         sym = r.get("symbol") or r.get("code")
         price = r.get("last_done") or r.get("last_price")
         change = r.get("change_rate")
-
+        undervalued_ratio = r.get("undervalued_ratio", 0)
+        historical_high = r.get("historical_high", 0)
+        peak_zone_avg = r.get("peak_zone_avg", 0)
+        low_range_min = r.get("low_range_min", 0)
+        low_range_max = r.get("low_range_max", 0)
+        peak_zone_days = r.get("peak_zone_days", 0)
+        low_price_range_days = r.get("low_price_range_days", 0)
+        eps_ttm = r.get("eps_ttm")
+        eps = r.get("eps")
+        bps = r.get("bps")
+        name_cn = r.get("name_cn")
+        name_en = r.get("name_en")
+        
+        # 选择显示名称
+        display_name = name_cn or name_en or sym
+        
         emoji = "📈" if (change or 0) >= 0 else "📉"
-        parts.append(f"*{sym}*")
-        parts.append(f"`  - 最新价: {price}`")
-        parts.append(f"`  - 涨跌幅: {change:+.2f}%` {emoji}\n")
+        parts.append(f"*{display_name} ({sym})*")
+        parts.append(f"`  💰 当前价格: {price:.2f}`")
+        parts.append(f"`  📊 涨跌幅: {change:+.2f}%` {emoji}")
+        parts.append(f"`  🏔️ 历史最高: {historical_high:.2f}`")
+        parts.append(f"`  📈 最高价区间均价: {peak_zone_avg:.2f}`")
+        parts.append(f"`  📉 低价区间: [{low_range_min:.2f}, {low_range_max:.2f}]`")
+        parts.append(f"`  📅 最高价区间天数: {peak_zone_days}天`")
+        parts.append(f"`  📅 高价区间后低价区间天数: {low_price_range_days}天`")
+        parts.append(f"`  📊 相对历史最高: {undervalued_ratio:.2f}%`")
+        
+        # 显示财务指标
+        if eps_ttm:
+            parts.append(f"`  💵 每股收益(TTM): {float(eps_ttm):.2f}`")
+        elif eps:
+            parts.append(f"`  💵 每股收益: {float(eps):.2f}`")
+        
+        if bps:
+            parts.append(f"`  📋 每股净资产: {float(bps):.2f}`")
+        
+        parts.append("")  # 空行分隔
 
     return "\n".join(parts)
 
 
 def filter_stocks(quotes):
-    """筛选股票"""
-    cli_filter = _build_cli_filter(
-        min_price=None, max_price=None,
-        min_change=None, max_change=None,
-        min_turnover=None, max_turnover=None,
-    )
-    expr_filter = _build_expr_filter(None)
-    user_filter = _load_user_filter()
+    """筛选股票（基于行情数据）"""
+    # 使用低估股票筛选器
+    from .undervalued_filter import UndervaluedStockFilter
     
-    return screen_stocks(quotes, cli_filter, expr_filter, user_filter)
+    filter_instance = UndervaluedStockFilter()
+    undervalued_stocks = filter_instance.filter_undervalued_stocks(quotes, undervalued_threshold=-20.0)
+    
+    return undervalued_stocks
+
+
+def filter_stocks_from_database(symbols):
+    """从数据库筛选股票（新逻辑：低价区间筛选）"""
+    # 使用低估股票筛选器
+    from .undervalued_filter import UndervaluedStockFilter
+    
+    filter_instance = UndervaluedStockFilter()
+    undervalued_stocks = filter_instance.filter_undervalued_stocks_from_database(symbols)
+    
+    return undervalued_stocks
 
 
 def output_results(rows):
@@ -119,5 +164,10 @@ def output_results(rows):
     print(msg)
     print("---------------------------------")
     
-    # ok = send_telegram_message(msg)
-    # print("Telegram 发送成功" if ok else "Telegram 发送失败")
+    # 启用Telegram推送
+    try:
+        from .notifiers.telegram import send_telegram_message
+        ok = send_telegram_message(msg)
+        print("Telegram 发送成功" if ok else "Telegram 发送失败")
+    except Exception as e:
+        print(f"Telegram 推送失败: {e}")

@@ -13,41 +13,51 @@ logger = logging.getLogger(__name__)
 
 def run(test_symbols=None, sync_to_db=True):
     """
-    主运行函数
+    主运行函数 - 基于数据库的低估股票筛选
     
     Args:
         test_symbols: 是否使用测试股票列表
-        sync_to_db: 是否同步数据到数据库
+        sync_to_db: 是否同步数据到数据库（现在不使用）
     """
-    # 1) 获取股票列表
-    symbols = get_symbols_list(test_symbols)
+    try:
+        # 1) 确保数据库已初始化
+        if not initialize_database():
+            logger.error("数据库初始化失败，无法进行股票筛选")
+            return
+        
+        # 2) 获取股票列表
+        symbols = get_symbols_list(test_symbols)
+        if not symbols:
+            logger.warning("未获取到任何股票代码")
+            return
+        
+        logger.info(f"获取到 {len(symbols)} 个股票代码，开始进行低估股票筛选")
+        
+        # 3) 直接从数据库筛选低估股票（不再调用LongPort API）
+        rows = filter_stocks_from_database(symbols)
+        
+        # 4) 输出结果
+        output_results(rows)
+        
+    except Exception as e:
+        logger.error(f"运行股票筛选失败: {e}")
+        import traceback
+        logger.error(f"错误详情: {traceback.format_exc()}")
+
+
+def filter_stocks_from_database(symbols):
+    """
+    直接从数据库筛选低估股票
     
-    # 2) 检查是否仅打印符号列表
-    if getattr(config, "PRINT_SYMBOLS_ONLY", False):
-        return
+    Args:
+        symbols: 股票代码列表
+        
+    Returns:
+        筛选出的低估股票列表
+    """
+    from src.screener import filter_stocks_from_database as screener_filter
     
-    # 3) 获取行情数据
-    quotes = get_quotes_data(symbols)
-    
-    # 4) 同步数据到数据库（如果启用）
-    if sync_to_db:
-        try:
-            # 确保数据库已初始化
-            if not initialize_database():
-                logger.warning("数据库初始化失败，跳过数据同步")
-            else:
-                # 同步股票数据到数据库
-                stock_service = get_stock_service()
-                success_count, fail_count = stock_service.sync_stock_data(quotes)
-                logger.info(f"数据同步完成: 成功 {success_count} 条，失败 {fail_count} 条")
-        except Exception as e:
-            logger.error(f"数据同步失败: {e}")
-    
-    # 5) 筛选股票
-    rows = filter_stocks(quotes)
-    
-    # 6) 输出结果
-    output_results(rows)
+    return screener_filter(symbols)
 
 
 def stocks_update():

@@ -156,7 +156,7 @@ class HKHistoryKlineImporter:
             resp = self.lp_client.qc.history_candlesticks_by_offset(
                 symbol, 
                 Period.Day, 
-                AdjustType.NoAdjust, 
+                AdjustType.ForwardAdjust, 
                 False,  # direction=False，向历史方向查询
                 count, 
                 start_date
