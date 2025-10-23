@@ -19,6 +19,7 @@
 - 🔍 **智能筛选**：基于价格、涨跌幅、成交量等多维度筛选股票
 - 📅 **高价区间后低价区间分析**：统计高价区间结束后处于低价区间的总天数，提供更深入的投资参考
 - 📱 **实时通知**：通过 Telegram 发送筛选结果
+- 🚨 **涨跌幅预警**：按市值分组自动推送日/周/月/季跌幅预警
 - 📈 **K 线数据管理**：支持港美股 K 线数据的导入、更新和分析
 - ⚡ **批量处理**：支持大量股票的批量行情获取
 - 🧪 **测试模式**：支持使用测试股票列表进行开发调试
@@ -64,7 +65,7 @@ TELEGRAM_CHAT_ID=your_chat_id
 ### 4. 运行测试
 
 ```bash
-# 测试系统是否正常工作
+# 测试系统是否正常工作（包含跌幅预警推送）
 python -m src.main run --TEST_SYMBOLS=True
 ```
 
@@ -115,22 +116,26 @@ PRINT_SYMBOLS_ONLY = False
 系统提供以下主要命令：
 
 ```bash
-# 股票筛选相关
-python -m src.main run                    # 运行股票筛选（基于数据库）
-python -m src.main run --TEST_SYMBOLS=True   # 测试模式筛选
-python -m src.main run --TEST_SYMBOLS=False  # 正常模式筛选
+# 股票筛选相关（已集成跌幅预警推送）
+python -m src.main run                         # 运行股票筛选 + 跌幅预警
+python -m src.main run --TEST_SYMBOLS=True     # 测试模式筛选
+python -m src.main run --TEST_SYMBOLS=False    # 正常模式筛选
+
+# 跌幅预警（单独触发）
+python -m src.main notify_drops                # 仅推送跌幅预警
+python -m src.main notify_drops --limit 20     # 限制最多推送20条
 
 # 数据更新相关
-python -m src.main stocks_update          # 更新股票基本信息到数据库
-python -m src.main k_update               # 更新K线数据到最新日期
-python -m src.main k_update --market hk   # 仅更新港股K线数据
-python -m src.main k_update --market us   # 仅更新美股K线数据
-python -m src.main k_update --days 7      # 更新最近7天的K线数据
+python -m src.main stocks_update               # 更新股票基本信息到数据库
+python -m src.main k_update                    # 更新K线数据到最新日期
+python -m src.main k_update --market hk        # 仅更新港股K线数据
+python -m src.main k_update --market us        # 仅更新美股K线数据
+python -m src.main k_update --days 7           # 更新最近7天的K线数据
 
 # 帮助信息
-python -m src.main --help                 # 显示所有命令帮助
-python -m src.main run --help             # 显示运行命令帮助
-python -m src.main k_update --help        # 显示K线更新帮助
+python -m src.main --help                      # 显示所有命令帮助
+python -m src.main run --help                  # 显示运行命令帮助
+python -m src.main k_update --help             # 显示K线更新帮助
 ```
 
 ### 基本工作流程
@@ -142,7 +147,7 @@ python -m src.main stocks_update
 # 2. 更新K线数据（可选）
 python -m src.main k_update
 
-# 3. 运行股票筛选
+# 3. 运行股票筛选（自动包含涨跌幅预警推送）
 python -m src.main run
 ```
 
@@ -227,6 +232,44 @@ $ python -m src.main run --TEST_SYMBOLS=True
 ---------------------------------
 ```
 
+### 涨跌幅预警（市值分组）
+
+系统会根据最新收盘价计算市值并分组，对满足阈值的标的推送跌幅预警：
+
+- 市值分组（港股，以港币计价）：
+
+  - 巨型股：≥3000 亿港币
+  - 大盘股：1000-3000 亿港币
+  - 中盘股：500-1000 亿港币
+
+- 市值分组（美股，以美元计价）：
+
+  - 巨型股：≥2000 亿美金
+  - 大盘股：1000-2000 亿美金
+  - 中盘股：500-1000 亿美金
+
+- 跌幅阈值（满足任一即推送）：
+
+  - 巨型股：日 -3%，周 -7%，月 -15%，季 -20%
+  - 大盘股：日 -5%，周 -10%，月 -20%，季 -25%
+  - 中盘股：日 -7%，周 -15%，月 -25%，季 -50%
+
+- 推送内容说明：
+  - 市值以“亿”为单位，保留两位小数（如：3000.00 亿美金）
+  - 展示最新收盘价和日期
+  - 展示历史高位价格和日期
+  - 跌幅百分比均带负号
+
+示例输出：
+
+```
+AAPL.US 苹果公司 (巨型股)
+市值: 3000.00亿美金
+最新价格: 150.25 (2025-01-20)
+历史高位: 180.50 (2024-12-15)
+跌幅: 日 -3.2% | 周 -7.8% | 月 -15.5% | 季 -20.1%
+```
+
 ### K 线数据管理
 
 #### 更新 K 线数据
@@ -298,6 +341,7 @@ lb_listen_api/
 │   ├── filters.py                         # 筛选器定义
 │   ├── notifiers/
 │   │   └── telegram.py                    # Telegram 通知器
+│   │   └── market_drop_notifier.py        # 市值分组跌幅预警
 │   └── database/                          # 数据库管理模块
 │       ├── manager.py                     # 数据库管理器
 │       ├── models.py                      # 数据模型

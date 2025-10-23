@@ -1,6 +1,9 @@
 # src/notifiers/telegram.py
 import requests
+from typing import List, Dict, Any
 from .. import config
+from ..database.manager import DatabaseManager
+from ..utils import DropThresholds
 
 def send_telegram_message(message: str) -> bool:
     token = (config.TELEGRAM_BOT_TOKEN or "").strip()
@@ -32,3 +35,273 @@ def send_telegram_message(message: str) -> bool:
     except Exception as e:
         print(f"发送 Telegram 消息时发生网络错误: {e}")
         return False
+
+
+def build_drop_alert_message(symbol: str, name: str, size_class: str, currency: str, market_cap: float, 
+                           drops_info: Dict[str, Dict[str, Any]], latest_price: float, latest_date: str, 
+                           th: DropThresholds) -> str:
+    """构建跌幅预警消息"""
+    size_map = {"mega": "巨型股", "large": "大盘股", "mid": "中盘股"}
+    
+    # 简化市值表达，用亿为单位
+    if currency == "HKD":
+        market_cap_yi = market_cap / 1e8  # 港币：亿港币
+        market_cap_str = f"{market_cap_yi:.2f}亿港币"
+    else:  # USD
+        market_cap_yi = market_cap / 1e8  # 美元：亿美金
+        market_cap_str = f"{market_cap_yi:.2f}亿美金"
+    
+    # 构造显示文本（使用 Markdown）。无法设置红色字体，改用粗体+红点强调。
+    parts = [
+        f"{symbol} {name or ''} ({size_map.get(size_class, size_class)})",
+        f"市值: {market_cap_str}",
+        f"最新价格: {latest_price:.2f} ({latest_date})",
+    ]
+    # 构建周期跌幅并标注触发
+    d = drops_info
+    def fmt_drop(label: str, key: str, threshold: float) -> str:
+        val = float(d.get(key, {}).get("drop", 0.0) or 0.0)
+        text = f"{label} -{val}%"
+        if val >= threshold:
+            return f"*🔴{text}*"
+        return text
+
+    drops_line = " | ".join([
+        fmt_drop("近1日", "daily", th.daily),
+        fmt_drop("近5日", "weekly", th.weekly),
+        fmt_drop("近30日", "monthly", th.monthly),
+        fmt_drop("近120日", "quarterly", th.quarterly),
+        fmt_drop("近180日", "half_year", th.half_year),
+        fmt_drop("近360日", "yearly", th.yearly),
+    ])
+    parts.append(f"跌幅: {drops_line}")
+
+    # 只显示最大周期（优先级：近360日→近180日→近120日→近30日→近5日→近1日）的峰值价与日期
+    peak_priority = [
+        ("近360日", "yearly"),
+        ("近180日", "half_year"),
+        ("近120日", "quarterly"),
+        ("近30日", "monthly"),
+        ("近5日", "weekly"),
+        ("近1日", "daily"),
+    ]
+    peak_text = ""
+    for label, key in peak_priority:
+        info = d.get(key, {})
+        p = float(info.get("peak_price", 0.0) or 0.0)
+        dt = str(info.get("peak_date", "") or "")
+        if p > 0 and dt:
+            peak_text = f"{label}峰值: {p:.2f}({dt})"
+            break
+    if peak_text:
+        parts.append(peak_text)
+    return "\n".join(parts)
+
+
+def get_stock_market_analysis(symbol: str) -> Dict[str, Any]:
+    """获取单个股票的市值分析信息"""
+    from ..utils import classify_market_cap_hk, classify_market_cap_us, thresholds_for_class, latest_market_cap, latest_drops_for_symbol
+    
+    try:
+        db = DatabaseManager()
+        market = "hk" if symbol.endswith(".HK") else ("us" if symbol.endswith(".US") else None)
+        if market is None:
+            return None
+            
+        # 获取市值信息
+        cap_info = latest_market_cap(db, symbol, market)
+        if not cap_info:
+            return None
+        market_cap, currency = cap_info
+        
+        # 市值分类
+        size_class = classify_market_cap_hk(market_cap) if market == "hk" else classify_market_cap_us(market_cap)
+        if size_class is None:
+            return None
+            
+        # 获取跌幅信息
+        drops_info = latest_drops_for_symbol(db, symbol, market)
+        if not drops_info:
+            return None
+            
+        # 获取阈值
+        th = thresholds_for_class(size_class)
+        
+        # 获取最新价格和日期
+        latest = db.get_latest_kline_data_daily_hk(symbol) if market == "hk" else db.get_latest_kline_data_daily_us(symbol)
+        if not latest:
+            return None
+            
+        # 获取股票信息
+        stock = db.get_stock(symbol)
+        
+        return {
+            "symbol": symbol,
+            "name": stock.name_cn or stock.name_en or "" if stock else "",
+            "size_class": size_class,
+            "currency": currency or "",
+            "market_cap": market_cap,
+            "drops_info": drops_info,
+            "latest_price": latest.close,
+            "latest_date": latest.trade_date,
+            "thresholds": th
+        }
+        
+    except Exception as e:
+        print(f"分析 {symbol} 失败: {e}")
+        return None
+
+
+def send_market_drop_alerts(limit: int = 20) -> List[str]:
+    """发送市场跌幅预警消息（分批推送）"""
+    import time
+    
+    try:
+        # 使用筛选器获取触发预警的股票
+        from ..filters import market_drop_filter
+        
+        db = DatabaseManager()
+        stocks = db.get_stocks()
+        alerts = []
+        count = 0
+        
+        for stock in stocks:
+            if count >= limit:
+                break
+                
+            # 构建股票数据用于筛选
+            stock_data = {
+                'symbol': stock.symbol,
+                'name_cn': stock.name_cn,
+                'name_en': stock.name_en
+            }
+            
+            # 使用筛选器检查是否触发预警
+            if market_drop_filter(stock_data):
+                # 获取详细分析信息
+                analysis = get_stock_market_analysis(stock.symbol)
+                if analysis:
+                    alerts.append(analysis)
+                    count += 1
+        
+        if not alerts:
+            print("当前无符合跌幅阈值的股票")
+            return []
+        
+        # 按10只股票一组进行分批推送
+        batch_size = 10
+        total_batches = (len(alerts) + batch_size - 1) // batch_size
+        
+        print(f"\n----------- 跌幅预警推送 -----------")
+        print(f"共发现 {len(alerts)} 只股票触发跌幅预警，将分 {total_batches} 批推送")
+        print("---------------------------------")
+        
+        sent_messages = []
+        
+        for i in range(0, len(alerts), batch_size):
+            batch_alerts = alerts[i:i + batch_size]
+            batch_num = i // batch_size + 1
+            
+            # 构建批次消息
+            message = build_batch_drop_alert_message(batch_alerts, batch_num, total_batches)
+            
+            print(f"\n----------- 第 {batch_num}/{total_batches} 批跌幅预警 -----------")
+            print(f"本批次包含 {len(batch_alerts)} 只股票")
+            print("---------------------------------")
+            
+            # 发送消息
+            if send_telegram_message(message):
+                sent_messages.append(message)
+                print(f"第 {batch_num} 批跌幅预警发送成功")
+            else:
+                print(f"第 {batch_num} 批跌幅预警发送失败")
+            
+            # 如果不是最后一批，添加延迟避免请求过于频繁
+            if batch_num < total_batches:
+                print("等待2秒后发送下一批...")
+                time.sleep(2)
+        
+        print(f"共发送 {len(sent_messages)} 批跌幅预警")
+        return sent_messages
+        
+    except Exception as e:
+        print(f"发送跌幅预警失败: {e}")
+        return []
+
+
+def build_batch_drop_alert_message(alerts: List[Dict[str, Any]], batch_num: int, total_batches: int) -> str:
+    """构建批次跌幅预警消息"""
+    if not alerts:
+        return "📉 *跌幅预警*\n\n（无符合条件的标的）"
+    
+    parts = [f"📉 *跌幅预警* (第 {batch_num}/{total_batches} 批)\n"]
+    parts.append(f"本批次发现 {len(alerts)} 只股票触发跌幅预警：\n")
+    
+    for alert in alerts:
+        symbol = alert["symbol"]
+        name = alert["name"]
+        size_class = alert["size_class"]
+        currency = alert["currency"]
+        market_cap = alert["market_cap"]
+        drops_info = alert["drops_info"]
+        latest_price = alert["latest_price"]
+        latest_date = alert["latest_date"]
+        th = alert["thresholds"]
+        
+        size_map = {"mega": "巨型股", "large": "大盘股", "mid": "中盘股"}
+        
+        # 简化市值表达，用亿为单位
+        if currency == "HKD":
+            market_cap_yi = market_cap / 1e8  # 港币：亿港币
+            market_cap_str = f"{market_cap_yi:.2f}亿港币"
+        else:  # USD
+            market_cap_yi = market_cap / 1e8  # 美元：亿美金
+            market_cap_str = f"{market_cap_yi:.2f}亿美金"
+        
+        # 构造显示文本
+        parts.append(f"*{symbol} {name or ''} ({size_map.get(size_class, size_class)})*")
+        parts.append(f"市值: {market_cap_str}")
+        parts.append(f"最新价格: {latest_price:.2f} ({latest_date})")
+        
+        # 构建周期跌幅并标注触发
+        d = drops_info
+        def fmt_drop(label: str, key: str, threshold: float) -> str:
+            val = float(d.get(key, {}).get("drop", 0.0) or 0.0)
+            text = f"{label} -{val}%"
+            if val >= threshold:
+                return f"*🔴{text}*"
+            return text
+
+        drops_line = " | ".join([
+            fmt_drop("近1日", "daily", th.daily),
+            fmt_drop("近5日", "weekly", th.weekly),
+            fmt_drop("近30日", "monthly", th.monthly),
+            fmt_drop("近120日", "quarterly", th.quarterly),
+            fmt_drop("近180日", "half_year", th.half_year),
+            fmt_drop("近360日", "yearly", th.yearly),
+        ])
+        parts.append(f"跌幅: {drops_line}")
+
+        # 只显示最大周期（优先级：近360日→近180日→近120日→近30日→近5日→近1日）的峰值价与日期
+        peak_priority = [
+            ("近360日", "yearly"),
+            ("近180日", "half_year"),
+            ("近120日", "quarterly"),
+            ("近30日", "monthly"),
+            ("近5日", "weekly"),
+            ("近1日", "daily"),
+        ]
+        peak_text = ""
+        for label, key in peak_priority:
+            info = d.get(key, {})
+            p = float(info.get("peak_price", 0.0) or 0.0)
+            dt = str(info.get("peak_date", "") or "")
+            if p > 0 and dt:
+                peak_text = f"{label}峰值: {p:.2f}({dt})"
+                break
+        if peak_text:
+            parts.append(peak_text)
+        
+        parts.append("")  # 空行分隔
+    
+    return "\n".join(parts)

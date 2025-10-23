@@ -15,15 +15,16 @@ def show_help():
     print("=" * 60)
     print()
     print("🚀 快速开始:")
-    print("  python -m src.main run                    # 运行股票筛选")
+    print("  python -m src.main run                    # 运行股票筛选 + 跌幅预警推送")
     print("  python -m src.main stocks_update          # 更新股票基本信息")
     print("  python -m src.main k_update               # 更新K线数据")
     print()
     print("📋 可用命令:")
-    print("  run                    # 运行股票筛选和监听")
+    print("  run                    # 运行股票筛选和监听（包含跌幅预警）")
     print("  stocks_update          # 更新股票基本信息到数据库")
     print("  k_update               # 更新K线数据到最新日期")
     print("  db                     # 数据库管理工具")
+    print("  notify_drops           # 单独推送市值分组跌幅预警")
     print()
     print("💡 使用示例:")
     print("  python -m src.main run --TEST_SYMBOLS=True     # 测试模式")
@@ -76,6 +77,10 @@ def parse_args():
     # 数据库管理
     db_parser = subparsers.add_parser('db', help='数据库管理')
     db_parser.add_argument('db_args', nargs='*', help='数据库命令参数')
+
+    # 市值跌幅推送
+    notify_parser = subparsers.add_parser('notify_drops', help='推送市值分组跌幅预警')
+    notify_parser.add_argument('--limit', type=int, default=None, help='最多推送条数（可选）')
     
     return parser.parse_args()
 
@@ -109,6 +114,9 @@ def process_args():
         sys.argv = [sys.argv[0]] + db_args
         db_cli_main()
         return None, None
+    
+    elif args.command == 'notify_drops':
+        return 'notify_drops', {'limit': getattr(args, 'limit', None)}
     
     else:
         # 没有匹配的命令，返回None表示不执行任何操作

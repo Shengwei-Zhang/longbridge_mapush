@@ -2,10 +2,11 @@
 import src.config as config
 from src.universe import get_symbols_list, get_symbols_from_database
 from src.longport_client import get_quotes_data, get_static_info_data
-from src.screener import filter_stocks, output_results
+from src.screener import filter_stocks, output_results, check_market_drops
 from src.database.service import get_stock_service
 from src.database.migrations import initialize_database
 from src.database.kline_updater import KlineDataUpdater
+from src.notifiers.market_drop_notifier import notify_market_drops
 import logging
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,9 @@ def run(test_symbols=None, sync_to_db=True):
         
         # 4) 输出结果
         output_results(rows)
+        
+        # 5) 检查并推送跌幅预警
+        check_market_drops()
         
     except Exception as e:
         logger.error(f"运行股票筛选失败: {e}")
@@ -131,5 +135,18 @@ def kline_update(market='all', days=30):
         
     except Exception as e:
         logger.error(f"更新K线数据失败: {e}")
+        import traceback
+        logger.error(f"错误详情: {traceback.format_exc()}")
+
+
+def notify_drops(limit: int | None = None):
+    """
+    推送市值分组跌幅预警
+    """
+    try:
+        msgs = notify_market_drops(limit=limit)
+        logger.info(f"已推送 {len(msgs)} 条跌幅预警")
+    except Exception as e:
+        logger.error(f"推送跌幅预警失败: {e}")
         import traceback
         logger.error(f"错误详情: {traceback.format_exc()}")
