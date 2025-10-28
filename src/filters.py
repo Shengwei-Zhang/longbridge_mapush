@@ -51,13 +51,14 @@ def market_drop_filter(rec: dict) -> bool:
         th = thresholds_for_class(size_class)
         
         # 检查是否触发任何跌幅阈值
+        # 注意：跌幅为负数，所以使用 <= 比较（例如：-5.0 <= -3.0 为 True）
         triggered = (
-            (drops_info.get("daily", {}).get("drop", 0) >= th.daily) or
-            (drops_info.get("weekly", {}).get("drop", 0) >= th.weekly) or
-            (drops_info.get("monthly", {}).get("drop", 0) >= th.monthly) or
-            (drops_info.get("quarterly", {}).get("drop", 0) >= th.quarterly) or
-            (drops_info.get("half_year", {}).get("drop", 0) >= th.half_year) or
-            (drops_info.get("yearly", {}).get("drop", 0) >= th.yearly)
+            (drops_info.get("daily", {}).get("drop", 0) <= -th.daily) or
+            (drops_info.get("weekly", {}).get("drop", 0) <= -th.weekly) or
+            (drops_info.get("monthly", {}).get("drop", 0) <= -th.monthly) or
+            (drops_info.get("quarterly", {}).get("drop", 0) <= -th.quarterly) or
+            (drops_info.get("half_year", {}).get("drop", 0) <= -th.half_year) or
+            (drops_info.get("yearly", {}).get("drop", 0) <= -th.yearly)
         )
         
         return triggered

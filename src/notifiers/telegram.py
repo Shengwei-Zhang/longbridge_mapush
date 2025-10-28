@@ -61,8 +61,16 @@ def build_drop_alert_message(symbol: str, name: str, size_class: str, currency: 
     d = drops_info
     def fmt_drop(label: str, key: str, threshold: float) -> str:
         val = float(d.get(key, {}).get("drop", 0.0) or 0.0)
-        text = f"{label} -{val}%"
-        if val >= threshold:
+        # 正确显示正负号
+        if val > 0:
+            text = f"{label} +{val:.2f}%"
+        elif val < 0:
+            text = f"{label} {val:.2f}%"  # val已经是负数，不需要再加负号
+        else:
+            text = f"{label} {val:.2f}%"
+        
+        # 检查是否触发阈值：跌幅为负数，所以使用 <= 比较
+        if val <= -threshold:
             return f"*🔴{text}*"
         return text
 
@@ -267,8 +275,16 @@ def build_batch_drop_alert_message(alerts: List[Dict[str, Any]], batch_num: int,
         d = drops_info
         def fmt_drop(label: str, key: str, threshold: float) -> str:
             val = float(d.get(key, {}).get("drop", 0.0) or 0.0)
-            text = f"{label} -{val}%"
-            if val >= threshold:
+            # 正确显示正负号
+            if val > 0:
+                text = f"{label} +{val:.2f}%"
+            elif val < 0:
+                text = f"{label} {val:.2f}%"  # val已经是负数，不需要再加负号
+            else:
+                text = f"{label} {val:.2f}%"
+            
+            # 检查是否触发阈值：跌幅为负数，所以使用 <= 比较
+            if val <= -threshold:
                 return f"*🔴{text}*"
             return text
 

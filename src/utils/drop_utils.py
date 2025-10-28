@@ -16,7 +16,20 @@ def percent_drop(from_price: float, to_price: float) -> float:
     """计算跌幅百分比"""
     if from_price is None or to_price is None or from_price <= 0:
         return 0.0
-    return round((from_price - to_price) / from_price * 100.0, 2)
+    # 计算涨跌幅：(当前价格 - 历史价格) / 历史价格 * 100
+    # 当当前价格 < 历史价格时，结果为负数（下跌）
+    # 当当前价格 > 历史价格时，结果为正数（上涨）
+    return round((to_price - from_price) / from_price * 100.0, 2)
+
+
+def calculate_daily_change_rate(current_close: float, prev_close: float) -> float:
+    """计算日涨跌幅（当前收盘价相对于前一日收盘价）"""
+    if prev_close is None or current_close is None or prev_close <= 0:
+        return 0.0
+    # 计算日涨跌幅：(当前收盘价 - 前一日收盘价) / 前一日收盘价 * 100
+    # 当当前收盘价 < 前一日收盘价时，结果为负数（下跌）
+    # 当当前收盘价 > 前一日收盘价时，结果为正数（上涨）
+    return round((current_close - prev_close) / prev_close * 100.0, 2)
 
 
 def compute_current_period_windows(trade_dates: List[str]) -> Dict[str, Tuple[str, str]]:
@@ -87,32 +100,50 @@ def latest_drops_for_symbol(db: DatabaseManager, symbol: str, market: str) -> Op
     if latest_close is None:
         return None
     result: Dict[str, Dict[str, Any]] = {}
-    # 计算每个周期内的最高价（含当期）
+    
+    # 特殊处理日涨跌幅：使用前一日收盘价对比当前收盘价
+    if "daily" in windows:
+        if len(trade_dates) >= 2:
+            prev_date = trade_dates[-2]  # 前一个交易日
+            prev_close = close_map.get(prev_date)
+            if prev_close is not None and prev_close > 0:
+                daily_change = calculate_daily_change_rate(latest_close, prev_close)
+                result["daily"] = {
+                    "drop": daily_change, 
+                    "peak_price": latest_close, 
+                    "peak_date": latest_date,
+                    "prev_close": prev_close,
+                    "prev_date": prev_date
+                }
+            else:
+                result["daily"] = {"drop": 0.0, "peak_price": latest_close, "peak_date": latest_date}
+        else:
+            result["daily"] = {"drop": 0.0, "peak_price": latest_close, "peak_date": latest_date}
+    
+    # 计算其他周期内的最高收盘价跌幅（含当期）
     for period, (start_d, end_d) in windows.items():
-        # 找到窗口内的最高价及其日期（若有相同最高价，取最后一次出现的日期）
-        max_high = 0.0
+        if period == "daily":
+            continue  # 日涨跌幅已经在上面处理了
+            
+        # 找到窗口内的最高收盘价及其日期（若有相同最高收盘价，取最后一次出现的日期）
+        max_close = 0.0
         peak_date: Optional[str] = None
         for d in trade_dates:
             if start_d <= d <= end_d:
-                h = high_map.get(d) or 0.0
-                if h > max_high or (h == max_high and h > 0 and (peak_date is not None)):
-                    max_high = h
+                c = close_map.get(d) or 0.0
+                if c > max_close or (c == max_close and c > 0 and (peak_date is not None)):
+                    max_close = c
                     peak_date = d
-        if max_high <= 0 or peak_date is None:
+        if max_close <= 0 or peak_date is None:
             result[period] = {"drop": 0.0, "peak_price": 0.0, "peak_date": ""}
             continue
 
-        # 只有在最高价之后才计算跌幅：
-        # - 对于日周期，允许同一交易日（收盘视为在当日最高价之后）
-        # - 其他周期，需要严格在最高价日期之后才计算
-        if period == "daily":
-            can_compute = end_d >= peak_date
-        else:
-            can_compute = end_d > peak_date
+        # 只有在最高收盘价之后才计算跌幅
+        can_compute = end_d > peak_date
 
         if not can_compute:
-            result[period] = {"drop": 0.0, "peak_price": max_high, "peak_date": peak_date}
+            result[period] = {"drop": 0.0, "peak_price": max_close, "peak_date": peak_date}
             continue
 
-        result[period] = {"drop": percent_drop(max_high, latest_close), "peak_price": max_high, "peak_date": peak_date}
+        result[period] = {"drop": percent_drop(max_close, latest_close), "peak_price": max_close, "peak_date": peak_date}
     return result
