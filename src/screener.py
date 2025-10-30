@@ -162,18 +162,14 @@ def output_results(rows):
     import time
     
     if not rows:
-        print("\n----------- 低价区间股票筛选结果 -----------")
-        print("无符合条件的股票")
-        print("---------------------------------")
+        print("低价区间筛选：无符合条件的股票")
         return
     
     # 按10只股票一组进行分批推送
     batch_size = 10
     total_batches = (len(rows) + batch_size - 1) // batch_size
     
-    print(f"\n----------- 低价区间股票筛选结果 -----------")
-    print(f"共发现 {len(rows)} 只股票，将分 {total_batches} 批推送")
-    print("---------------------------------")
+    # 不在命令行输出详情，仅最终输出简要总结
     
     # 启用Telegram推送
     try:
@@ -186,19 +182,17 @@ def output_results(rows):
             # 构建批次消息
             msg = _format_pretty_batch(batch_rows, batch_num, total_batches)
             
-            print(f"\n----------- 第 {batch_num}/{total_batches} 批推送 -----------")
-            print(msg)
-            print("---------------------------------")
-            
             # 发送消息
             ok = send_telegram_message(msg)
-            print(f"第 {batch_num} 批 Telegram 发送{'成功' if ok else '失败'}")
+            if not ok:
+                print(f"第 {batch_num} 批 Telegram 发送失败")
             
             # 如果不是最后一批，添加延迟避免请求过于频繁
             if batch_num < total_batches:
-                print("等待2秒后发送下一批...")
                 time.sleep(2)
                 
+        # 最终一次性简要总结
+        print(f"低价区间筛选：发现 {len(rows)} 只，已发送 {total_batches} 批")
     except Exception as e:
         print(f"Telegram 推送失败: {e}")
 
@@ -260,14 +254,7 @@ def check_market_drops():
     """检查并推送市值分组跌幅预警"""
     try:
         from .notifiers.market_drop_notifier import notify_market_drops
-        msgs = notify_market_drops(limit=20)  # 限制最多20条
-        if msgs:
-            print(f"\n----------- 跌幅预警推送 -----------")
-            print(f"已推送 {len(msgs)} 条跌幅预警")
-            print("---------------------------------")
-        else:
-            print("\n----------- 跌幅预警检查 -----------")
-            print("当前无符合跌幅阈值的股票")
-            print("---------------------------------")
+        # 统一由下层与 Telegram 发送逻辑输出一次性摘要
+        notify_market_drops(limit=20)
     except Exception as e:
         print(f"跌幅预警检查失败: {e}")

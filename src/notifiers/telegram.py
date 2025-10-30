@@ -20,7 +20,7 @@ def send_telegram_message(message: str) -> bool:
     try:
         r = requests.post(url, json=payload, timeout=10)
         if r.status_code == 200 and r.json().get("ok"):
-            print("消息成功发送到 Telegram！")
+            # 成功不输出详情，保持命令行简洁
             return True
         # 常见报错提示
         if r.status_code == 404:
@@ -193,16 +193,14 @@ def send_market_drop_alerts(limit: int = 20) -> List[str]:
                     count += 1
         
         if not alerts:
-            print("当前无符合跌幅阈值的股票")
+            # 无符合项时不输出详情，由上层统一打印简要总结
             return []
         
         # 按10只股票一组进行分批推送
         batch_size = 10
         total_batches = (len(alerts) + batch_size - 1) // batch_size
         
-        print(f"\n----------- 跌幅预警推送 -----------")
-        print(f"共发现 {len(alerts)} 只股票触发跌幅预警，将分 {total_batches} 批推送")
-        print("---------------------------------")
+        # 不输出批次和详情，仅在结尾输出简要总结
         
         sent_messages = []
         
@@ -213,23 +211,19 @@ def send_market_drop_alerts(limit: int = 20) -> List[str]:
             # 构建批次消息
             message = build_batch_drop_alert_message(batch_alerts, batch_num, total_batches)
             
-            print(f"\n----------- 第 {batch_num}/{total_batches} 批跌幅预警 -----------")
-            print(f"本批次包含 {len(batch_alerts)} 只股票")
-            print("---------------------------------")
-            
             # 发送消息
             if send_telegram_message(message):
                 sent_messages.append(message)
-                print(f"第 {batch_num} 批跌幅预警发送成功")
             else:
+                # 保留失败提示，便于排查
                 print(f"第 {batch_num} 批跌幅预警发送失败")
             
             # 如果不是最后一批，添加延迟避免请求过于频繁
             if batch_num < total_batches:
-                print("等待2秒后发送下一批...")
                 time.sleep(2)
         
-        print(f"共发送 {len(sent_messages)} 批跌幅预警")
+        # 输出一次性简要总结
+        print(f"跌幅预警：发现 {len(alerts)} 只，已发送 {len(sent_messages)} 批")
         return sent_messages
         
     except Exception as e:
