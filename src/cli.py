@@ -80,7 +80,6 @@ def parse_args():
 
     # 市值跌幅推送
     notify_parser = subparsers.add_parser('notify_drops', help='推送市值分组跌幅预警')
-    notify_parser.add_argument('--limit', type=int, default=None, help='最多推送条数（可选）')
     
     return parser.parse_args()
 
@@ -116,7 +115,7 @@ def process_args():
         return None, None
     
     elif args.command == 'notify_drops':
-        return 'notify_drops', {'limit': getattr(args, 'limit', None)}
+        return 'notify_drops', None
     
     else:
         # 没有匹配的命令，返回None表示不执行任何操作

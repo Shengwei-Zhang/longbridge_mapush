@@ -139,12 +139,12 @@ def kline_update(market='all', days=30):
         logger.error(f"错误详情: {traceback.format_exc()}")
 
 
-def notify_drops(limit: int | None = None):
+def notify_drops():
     """
     推送市值分组跌幅预警
     """
     try:
-        msgs = notify_market_drops(limit=limit)
+        msgs = notify_market_drops()
         logger.info(f"已推送 {len(msgs)} 条跌幅预警")
     except Exception as e:
         logger.error(f"推送跌幅预警失败: {e}")

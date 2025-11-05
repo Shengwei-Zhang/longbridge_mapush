@@ -28,7 +28,7 @@ if __name__ == "__main__":
                 kline_update(market=sync_to_db.get('market', 'all'), days=sync_to_db.get('days', 30))
             elif test_symbols == 'notify_drops':
                 # 推送市值分组跌幅预警
-                notify_drops(limit=sync_to_db.get('limit'))
+                notify_drops()
             else:
                 # 执行正常的股票筛选
                 run(test_symbols=test_symbols, sync_to_db=sync_to_db)

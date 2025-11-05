@@ -158,12 +158,43 @@ def filter_stocks_from_database(symbols):
 
 
 def output_results(rows):
-    """输出和推送结果"""
+    """输出和推送结果
+    
+    不限制股票数量，推送所有符合条件的股票，每批次10只
+    """
     import time
     
     if not rows:
         print("低价区间筛选：无符合条件的股票")
         return
+    
+    # 按市场类型和市值排序：先推送美股，再推送港股，各自按市值降序
+    from src.database.manager import DatabaseManager
+    from src.utils import latest_market_cap
+    
+    db = DatabaseManager()
+    
+    def get_sort_key(row: QuoteRow) -> tuple:
+        """获取排序键：返回 (市场权重, -市值)"""
+        symbol = row.get("symbol", "")
+        market = "hk" if symbol.endswith(".HK") else ("us" if symbol.endswith(".US") else None)
+        
+        # 判断市场类型：美股权重0（排前面），港股权重1（排后面）
+        market_weight = 1 if symbol.endswith(".HK") else 0
+        
+        # 获取市值
+        if market:
+            cap_info = latest_market_cap(db, symbol, market)
+            if cap_info:
+                market_cap, _ = cap_info
+                # 市值降序：使用负值，这样市值大的排在前面
+                return (market_weight, -market_cap)
+        
+        # 如果无法获取市值，排在最后
+        return (market_weight, 0)
+    
+    # 对结果进行排序
+    rows.sort(key=get_sort_key)
     
     # 按10只股票一组进行分批推送
     batch_size = 10
@@ -255,6 +286,7 @@ def check_market_drops():
     try:
         from .notifiers.market_drop_notifier import notify_market_drops
         # 统一由下层与 Telegram 发送逻辑输出一次性摘要
-        notify_market_drops(limit=20)
+        # 不限制数量，推送所有触发预警的股票
+        notify_market_drops()
     except Exception as e:
         print(f"跌幅预警检查失败: {e}")

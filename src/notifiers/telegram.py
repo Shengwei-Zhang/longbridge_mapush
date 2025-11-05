@@ -160,8 +160,10 @@ def get_stock_market_analysis(symbol: str) -> Dict[str, Any]:
         return None
 
 
-def send_market_drop_alerts(limit: int = 20) -> List[str]:
-    """发送市场跌幅预警消息（分批推送）"""
+def send_market_drop_alerts() -> List[str]:
+    """发送市场跌幅预警消息（分批推送）
+    推送所有触发预警的股票，每批次10只
+    """
     import time
     
     try:
@@ -171,12 +173,9 @@ def send_market_drop_alerts(limit: int = 20) -> List[str]:
         db = DatabaseManager()
         stocks = db.get_stocks()
         alerts = []
-        count = 0
         
+        # 先收集所有触发预警的股票（不要提前break）
         for stock in stocks:
-            if count >= limit:
-                break
-                
             # 构建股票数据用于筛选
             stock_data = {
                 'symbol': stock.symbol,
@@ -190,7 +189,24 @@ def send_market_drop_alerts(limit: int = 20) -> List[str]:
                 analysis = get_stock_market_analysis(stock.symbol)
                 if analysis:
                     alerts.append(analysis)
-                    count += 1
+        
+        # 按市场类型和市值排序：
+        # 1. 先推送美股，再推送港股
+        # 2. 美股和港股内部都按市值降序排序
+        def get_sort_key(analysis: Dict[str, Any]) -> tuple:
+            """获取排序键：返回 (市场权重, -市值)"""
+            symbol = analysis.get("symbol", "")
+            market_cap = analysis.get("market_cap", 0.0)
+            
+            # 判断市场类型：美股权重0（排前面），港股权重1（排后面）
+            market_weight = 1 if symbol.endswith(".HK") else 0
+            
+            # 市值降序：使用负值，这样市值大的排在前面
+            # 返回元组：(市场权重, -市值)，先按市场权重排序，再按市值降序
+            return (market_weight, -market_cap)
+        
+        # 按市场类型和市值排序
+        alerts.sort(key=get_sort_key)
         
         if not alerts:
             # 无符合项时不输出详情，由上层统一打印简要总结

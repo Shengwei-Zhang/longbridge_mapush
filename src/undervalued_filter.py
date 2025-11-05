@@ -129,13 +129,13 @@ class UndervaluedStockFilter:
             logger.warning(f"解析财务数据失败: {e}")
             return False
     
-    # def get_all_close_prices(self, symbol: str, days: int = 365) -> List[Tuple[str, float]]:
-    def get_all_close_prices(self, symbol: str) -> List[Tuple[str, float]]:
+    def get_all_close_prices(self, symbol: str, days: int = 1000) -> List[Tuple[str, float]]:
         """
-        获取股票的所有收盘价格数据
+        获取股票的收盘价格数据（最近N天，不足N天则获取所有数据）
         
         Args:
             symbol: 股票代码
+            days: 获取最近N天的数据，默认1000天。如果数据不足N天，则返回所有数据
             
         Returns:
             包含(日期, 收盘价)元组的列表，按日期升序排列
@@ -150,24 +150,96 @@ class UndervaluedStockFilter:
                 logger.warning(f"不支持的股票代码格式: {symbol}")
                 return []
             
-            
             with self.db_manager.get_connection() as conn:
                 cursor = conn.cursor()
                 
-                sql = f"""
-                SELECT trade_date, close
+                # 首先获取最新交易日期，用于计算起始日期
+                sql_latest = f"""
+                SELECT MAX(trade_date) as latest_date
                 FROM {table_name}
                 WHERE symbol = ? 
                 AND close IS NOT NULL
-                ORDER BY trade_date ASC
                 """
+                cursor.execute(sql_latest, (symbol,))
+                latest_result = cursor.fetchone()
                 
-                cursor.execute(sql, (symbol,))
+                if not latest_result or not latest_result[0]:
+                    logger.warning(f"未找到 {symbol} 的交易日期数据")
+                    return []
+                
+                latest_date_str = latest_result[0]
+                try:
+                    # 解析最新日期
+                    latest_date = datetime.strptime(latest_date_str, '%Y-%m-%d')
+                    # 计算起始日期（往前推days天）
+                    start_date = latest_date - timedelta(days=days)
+                    start_date_str = start_date.strftime('%Y-%m-%d')
+                except (ValueError, TypeError) as e:
+                    logger.error(f"解析日期失败: {latest_date_str}, 错误: {e}")
+                    # 如果日期解析失败，使用所有数据
+                    start_date_str = None
+                
+                # 查询数据：如果能够计算起始日期，则限制日期范围；否则获取所有数据
+                if start_date_str:
+                    # 先查询总数据量，判断是否足够1000天
+                    sql_count = f"""
+                    SELECT COUNT(*) as total_count
+                    FROM {table_name}
+                    WHERE symbol = ? 
+                    AND close IS NOT NULL
+                    AND trade_date >= ?
+                    """
+                    cursor.execute(sql_count, (symbol, start_date_str))
+                    count_result = cursor.fetchone()
+                    total_count = count_result[0] if count_result else 0
+                    
+                    # 如果数据量足够，使用限制日期范围的查询
+                    if total_count >= days:
+                        sql = f"""
+                        SELECT trade_date, close
+                        FROM {table_name}
+                        WHERE symbol = ? 
+                        AND close IS NOT NULL
+                        AND trade_date >= ?
+                        ORDER BY trade_date ASC
+                        """
+                        cursor.execute(sql, (symbol, start_date_str))
+                    else:
+                        # 数据不足1000天，获取所有数据
+                        # 先查询所有数据的总量
+                        sql_all_count = f"""
+                        SELECT COUNT(*) as all_count
+                        FROM {table_name}
+                        WHERE symbol = ? 
+                        AND close IS NOT NULL
+                        """
+                        cursor.execute(sql_all_count, (symbol,))
+                        all_count_result = cursor.fetchone()
+                        all_count = all_count_result[0] if all_count_result else 0
+                        
+                        sql = f"""
+                        SELECT trade_date, close
+                        FROM {table_name}
+                        WHERE symbol = ? 
+                        AND close IS NOT NULL
+                        ORDER BY trade_date ASC
+                        """
+                        cursor.execute(sql, (symbol,))
+                        logger.info(f"{symbol} 数据不足{days}天（从{start_date_str}开始仅{total_count}条），获取所有历史数据（共{all_count}条）")
+                else:
+                    # 日期解析失败，获取所有数据
+                    sql = f"""
+                    SELECT trade_date, close
+                    FROM {table_name}
+                    WHERE symbol = ? 
+                    AND close IS NOT NULL
+                    ORDER BY trade_date ASC
+                    """
+                    cursor.execute(sql, (symbol,))
+                
                 results = cursor.fetchall()
                 
                 if results:
-                    # print("results[0]",results[0],results[0][0],results[0][1])
-                    # exit()
                     return [(row[0], float(row[1])) for row in results]
                 else:
                     logger.warning(f"未找到 {symbol} 的收盘价格数据")
@@ -408,8 +480,8 @@ class UndervaluedStockFilter:
                 if not current_price:
                     continue
                 
-                # 获取所有收盘价格数据
-                close_prices = self.get_all_close_prices(symbol,)
+                # 获取收盘价格数据（最近1000天，不足则获取所有）
+                close_prices = self.get_all_close_prices(symbol, days=1000)
                 if not close_prices:
                     continue
                 

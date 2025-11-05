@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-美股K线数据数量低于1005个的股票导入脚本
+美股K线数据数量低于1020个的股票导入脚本
 专门用于导入K线数据数量不足的股票，补充完整的历史数据
-- 筛选K线数据少于1005条的股票
+- 筛选K线数据少于1020条的股票
 - 使用history_candlesticks_by_offset方法获取历史数据
 - 导入2010-06-01到数据库中每只股票最早时间的数据
 - 智能检测现有数据，避免重复导入
 - 支持前复权数据导入
+- 优化的批量导入逻辑，提高导入效率
 """
 
 import sys
@@ -46,13 +47,14 @@ class USLowKlineCountImporter:
         self.db_manager = DatabaseManager()
         self.lp_client = build_lp_client()
         
-    def get_us_stocks_with_low_kline_count(self, max_count: int = 1005) -> List[Dict[str, Any]]:
+    def get_us_stocks_with_low_kline_count(self, max_count: int = 1020) -> List[Dict[str, Any]]:
         """获取K线数据数量低于指定数量的美股股票"""
         try:
             with self.db_manager.get_connection() as conn:
                 cursor = conn.cursor()
                 
                 # 查询K线数据数量低于指定数量的美股股票
+                # 严格筛选：只选择美股（.US结尾且属于美股交易所）
                 sql = """
                 SELECT 
                     s.symbol,
@@ -64,7 +66,9 @@ class USLowKlineCountImporter:
                 FROM stocks_static_info s
                 LEFT JOIN kline_data_daily_us k ON s.symbol = k.symbol
                 WHERE s.symbol LIKE '%.US'
+                AND s.symbol NOT LIKE '%.HK'
                 AND s.exchange IN ('NASDAQ', 'NYSE', 'AMEX')
+                AND (s.exchange IS NOT NULL AND s.exchange != '')
                 GROUP BY s.symbol, s.name_en, s.exchange
                 HAVING COUNT(k.trade_date) < ?
                 ORDER BY kline_count ASC, s.symbol
@@ -92,7 +96,12 @@ class USLowKlineCountImporter:
             return []
     
     def get_kline_count_for_symbol(self, symbol: str) -> int:
-        """获取指定股票的K线数据数量"""
+        """获取指定股票的K线数据数量（仅美股）"""
+        # 验证是否为美股
+        if not symbol.endswith('.US'):
+            logger.warning(f"{symbol} 不是美股代码，跳过")
+            return 0
+            
         try:
             with self.db_manager.get_connection() as conn:
                 cursor = conn.cursor()
@@ -111,7 +120,12 @@ class USLowKlineCountImporter:
             return 0
     
     def get_existing_trade_dates(self, symbol: str) -> set:
-        """获取指定股票已存在的交易日期"""
+        """获取指定股票已存在的交易日期（仅美股）"""
+        # 验证是否为美股
+        if not symbol.endswith('.US'):
+            logger.warning(f"{symbol} 不是美股代码，跳过")
+            return set()
+            
         try:
             with self.db_manager.get_connection() as conn:
                 cursor = conn.cursor()
@@ -133,7 +147,12 @@ class USLowKlineCountImporter:
             return set()
     
     def get_earliest_trade_date(self, symbol: str) -> Optional[str]:
-        """获取数据库中某只股票的最早交易日期"""
+        """获取数据库中某只股票的最早交易日期（仅美股）"""
+        # 验证是否为美股
+        if not symbol.endswith('.US'):
+            logger.warning(f"{symbol} 不是美股代码，跳过")
+            return None
+            
         try:
             with self.db_manager.get_connection() as conn:
                 cursor = conn.cursor()
@@ -257,8 +276,13 @@ class USLowKlineCountImporter:
         )
     
     def import_single_stock_history(self, symbol: str, start_date: str = "2010-06-01") -> Tuple[int, int]:
-        """导入单只股票的历史K线数据"""
-        logger.info(f"开始导入 {symbol} 的历史K线数据...")
+        """导入单只股票的历史K线数据（仅美股）"""
+        # 验证是否为美股
+        if not symbol.endswith('.US'):
+            logger.error(f"{symbol} 不是美股代码，跳过导入")
+            return 0, 1
+            
+        logger.info(f"开始导入美股 {symbol} 的历史K线数据...")
         
         try:
             # 获取数据库中该股票的最早日期
@@ -287,19 +311,32 @@ class USLowKlineCountImporter:
             total_success = 0
             total_fail = 0
             
+            # 优化：使用更大的批次大小提高效率
+            batch_size = 1000
+            consecutive_empty = 0  # 连续空结果计数器
+            
             while current_date >= start_dt:
+                # 防止无限循环：如果连续多次没有数据，提前结束
+                if consecutive_empty >= 3:
+                    logger.info(f"{symbol} 连续多次未获取到数据，可能已达到历史最早日期，结束导入")
+                    break
+                
                 logger.info(f"{symbol} 查询日期: {current_date.strftime('%Y-%m-%d')}")
                 
                 # 获取历史K线数据
-                kline_data = self.get_history_candlesticks_by_offset(symbol, current_date, 1000)
+                kline_data = self.get_history_candlesticks_by_offset(symbol, current_date, batch_size)
                 
                 if not kline_data:
                     logger.warning(f"{symbol} 在 {current_date.strftime('%Y-%m-%d')} 没有获取到K线数据")
-                    current_date -= timedelta(days=1000)  # 向前跳转1000天
+                    consecutive_empty += 1
+                    current_date -= timedelta(days=batch_size)  # 向前跳转
                     continue
+                
+                consecutive_empty = 0  # 重置计数器
                 
                 # 转换为KlineDataDailyUS对象并检查重复
                 kline_objects = []
+                new_dates_count = 0
                 for data in kline_data:
                     try:
                         kline_obj = self.convert_to_kline_daily_us(data)
@@ -314,6 +351,8 @@ class USLowKlineCountImporter:
                             continue
                         
                         kline_objects.append(kline_obj)
+                        existing_dates.add(kline_obj.trade_date)  # 更新已存在日期集合
+                        new_dates_count += 1
                     except Exception as e:
                         logger.warning(f"转换K线数据失败 {symbol}: {e}")
                         continue
@@ -323,15 +362,23 @@ class USLowKlineCountImporter:
                     success_count, fail_count = self.db_manager.insert_kline_data_daily_us_batch(kline_objects)
                     total_success += success_count
                     total_fail += fail_count
-                    logger.info(f"{symbol} 批量插入: 成功 {success_count} 条，失败 {fail_count} 条")
+                    logger.info(f"{symbol} 批量插入: 成功 {success_count} 条，失败 {fail_count} 条，新增日期 {new_dates_count} 个")
+                else:
+                    logger.debug(f"{symbol} 本次查询到的数据都已存在，跳过插入")
                 
                 # 更新current_date为获取数据中的最早日期的前一天
                 if kline_data:
-                    earliest_trade_date = min(data["trade_date"] for data in kline_data if data["trade_date"])
-                    earliest_dt = datetime.strptime(earliest_trade_date, "%Y-%m-%d")
-                    current_date = earliest_dt - timedelta(days=1)
+                    # 获取所有有效的交易日期
+                    valid_dates = [data["trade_date"] for data in kline_data if data.get("trade_date")]
+                    if valid_dates:
+                        earliest_trade_date = min(valid_dates)
+                        earliest_dt = datetime.strptime(earliest_trade_date, "%Y-%m-%d")
+                        current_date = earliest_dt - timedelta(days=1)
+                    else:
+                        # 如果没有有效日期，向前跳转
+                        current_date -= timedelta(days=batch_size)
                 else:
-                    current_date -= timedelta(days=1000)  # 向前跳转1000天
+                    current_date -= timedelta(days=batch_size)
                 
                 # 添加延迟避免API限制
                 time.sleep(0.5)
@@ -343,7 +390,7 @@ class USLowKlineCountImporter:
             logger.error(f"导入 {symbol} 历史K线数据失败: {e}")
             return 0, 1
     
-    def import_all_low_kline_count_stocks(self, max_count: int = 1000, start_date: str = "2010-06-01", 
+    def import_all_low_kline_count_stocks(self, max_count: int = 1020, start_date: str = "2010-06-01", 
                                         max_stocks: int = None) -> Dict[str, Any]:
         """导入所有K线数据数量不足的股票"""
         logger.info("开始导入K线数据数量不足的美股...")
@@ -428,8 +475,9 @@ def main():
     # 询问用户参数
     print("\n请设置导入参数:")
     print("说明：脚本将导入K线数据数量不足的股票，补充完整的历史数据")
+    print("导入范围：2010-06-01 到数据库中每只股票最早时间的数据")
     print("\n选择导入条件:")
-    print("1. 导入K线数据少于1005条的股票 (推荐)")
+    print("1. 导入K线数据少于1020条的股票 (推荐)")
     print("2. 导入K线数据少于500条的股票")
     print("3. 自定义阈值")
     
@@ -439,9 +487,9 @@ def main():
         threshold = 500
     elif choice == "3":
         threshold = input("请输入K线数据数量阈值: ").strip()
-        threshold = int(threshold) if threshold else 1005
+        threshold = int(threshold) if threshold else 1020
     else:
-        threshold = 1005
+        threshold = 1020
     
     start_date = input("开始日期 (默认2010-06-01): ").strip()
     start_date = start_date if start_date else "2010-06-01"
